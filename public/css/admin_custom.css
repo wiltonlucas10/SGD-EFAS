@@ -1,0 +1,62 @@
+/*
+Cores PM
+
+Azul = #28689F
+Vermelho = #b71c1c
+Amarelo = #ffea00
+ */
+
+
+/* Navegação Lateral */
+.main-sidebar {
+  background-color: #FFF !important;
+}
+.nav-link.active{
+  /* color:red !important; */
+  /* background-color: #b71c1c !important; */
+  background-color: #28689F !important;
+  color:#FFF !important;
+}
+.nav-treeview .nav-item .nav-link{
+  background-color: rgba(0,0,0,.1) !important;
+  color:#212529 !important;
+}
+
+.nav-treeview .nav-item .nav-link.active{
+  background-color: #b71c1c !important;
+  color:#FFF !important;
+}
+
+/* FIM Navegação Lateral */
+
+/* Navegação Topo */
+.main-header {
+  background-color: #28689F !important;
+}
+.main-header ul li a{
+  color: #FFFFFF !important;
+}
+.user-footer a{
+  background-color: #28689F !important;
+}
+.user-header{
+  background-color: #28689F !important;
+}
+
+
+/* Fim Navegação Topo */
+
+.content-wrapper{
+  background-color: #EEE;
+}
+/* .bg-primary{
+  background-color: #28689F !important;
+} */
+.btn-primary{
+  background-color: #28689F !important;
+}
+
+
+.bg-primary{
+  background-color: #28689F !important;
+}
