@@ -78,7 +78,7 @@
           <div class="col-sm-12 col-md-2">
             <div class="form-group float-right">
               <br>
-              <button type="submit" href="#" class="btn btn-primary">Gerar relatório</button>
+              <button type="submit" href="#" class="btn btn-primary">Pesquisar</button>
             </div>
           </div>
         </div>

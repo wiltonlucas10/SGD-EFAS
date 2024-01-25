@@ -40,7 +40,7 @@
                   Data e Hora
                 </th>
                 <th>
-                  Descrição
+                  Titulo da Ata
                 </th>
                 <th>
 
@@ -50,10 +50,10 @@
             <tbody>
             @forelse($atas as $ata)
               <tr>
-                <td class="align-middle text-center">
+                <td class="align-middle">
                   {{ $ata->id }}
                 </td>
-                <td class="align-middle text-center">
+                <td class="align-middle">
                   {{ $ata->data_hora->format('d/m/Y H\Hi') }}
                 </td>
                 <td class="align-middle" style="text-transform: uppercase; ">
@@ -63,11 +63,9 @@
                 <td style="text-align:right;width:100px" class="align-middle">
                   <a href="#" class="button"><span class="fas fa-eye-open fa-lg"></span></a>
                   &nbsp
-                  <a href="{{ route('edit-ata', [$aac->id]) }}" class="button"><i class="fas fa-edit fa-lg text-dark"></i></a>
+                  <a href="{{ route('edit-ata', [$ata->id]) }}" class="button"><i class="fas fa-edit fa-lg text-dark"></i></a>
                   &nbsp
-                  @if ($aac->status->id == 2)
-                  <a href="{{ route('pdf-ata', [$aac->id])}}" target="_blank" class="button" data-toggle="tooltip" data-placement="top" title="Gerar PDF"><i class="fas fa-file-pdf fa-lg text-danger" ></i></a>
-                  @endif
+                  <a href="{{ route('pdf-ata', [$ata->id])}}" target="_blank" class="button" data-toggle="tooltip" data-placement="top" title="Gerar PDF"><i class="fas fa-file-pdf fa-lg text-danger" ></i></a>
                 </td>
               </tr>
             @empty

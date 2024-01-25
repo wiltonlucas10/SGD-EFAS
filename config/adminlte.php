@@ -354,24 +354,25 @@ return [
           ]
       ],
       [
-          'text'    => 'Atas',
-          'icon'    => 'fas fa-clipboard',
-          'can'     => 'read-ata',
-          'submenu' => [
-              [
-                  'icon' => 'fas fa-plus',
-                  'text' => 'Cadastrar',
-                  'route'   => 'new-ata',
-                  'can'  => 'create-ata'
-              ],
-              [
-                  'icon' => 'fas fa-clipboard-list',
-                  'text' => 'Listar',
-                  'route'   => 'atas',
-                  'can'  => 'read-ata'
-              ],
-          ],
-        ],
+            'text'    => 'Atas',
+            'icon'    => 'fas fa-clipboard',
+            'can'     => 'read-ata',
+            'submenu' => 
+            [
+                [
+                    'icon' => 'fas fa-plus',
+                    'text' => 'Cadastrar',
+                    'route'   => 'new-ata',
+                    'can'  => 'create-ata'
+                ],
+                [
+                    'icon' => 'fas fa-clipboard-list',
+                    'text' => 'Listar',
+                    'route'   => 'atas',
+                    'can'  => 'read-ata'
+                ]              
+            ]
+      ],
       [
           'text'       => 'Alterar Senha',
           'url'      => 'home/settings',

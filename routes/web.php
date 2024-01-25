@@ -153,8 +153,6 @@ Route::group(['prefix' => 'ata', 'middleware' => ['auth']], function(){
   Route::get('/', 'AtaController@index')->name('atas');
   Route::get('/new', 'AtaController@create')->name('new-ata');
   Route::get('/{id}', 'AtaController@edit')->name('edit-ata');
-  Route::get('/abrir/{id}', 'AtaController@abrirATA')->name('abrir-ata');
-  Route::get('/fechar/{id}', 'AtaController@fecharATA')->name('fechar-ata');
   Route::get('/pdf/{id}', 'AtaController@getPDF')->name('pdf-ata');
 
   Route::post('/', 'AtaController@store')->name('store-ata');
@@ -172,6 +170,7 @@ Route::group(['prefix' => 'mensagens', 'middleware' => ['auth']], function(){
   Route::post('/', 'MensagemController@store')->name('store-mensagem');
   Route::post('/send', 'MensagemController@send')->name('send-mensagem');
   Route::patch('/{id}', 'MensagemController@update')->name('update-mensagem');
+  
   Route::delete('/{id}', 'MensagemController@destroy')->name('delete-mensagem');
 });
 

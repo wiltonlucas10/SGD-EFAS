@@ -85,8 +85,8 @@
                 <div class="col-12">
                   <div class="form-group">
                     <select name="escalados[]" class="duallistbox" multiple="multiple" required>
-                      @forelse($militares as $m)
-                          <option value="{{ $m->fato_id }}"> Deve {{ str_pad($m->qtd, 2, 0, STR_PAD_LEFT) }} - {{ $m->user->nro_policia }} - {{$m->pgrad->sigla }} {{ $m->user->nome }} - {{ $m->pelotao->titulo }} </option>
+                      @forelse($militares->sortByDesc('qtd') as $m)
+                        <option value="{{ $m->fato_id }}" style="color: {{ $m->qtd > 4 ? 'red' : 'black' }}"> {{ $m->user->nro_policia }} - {{$m->pgrad->sigla }} {{ $m->user->nome }} - {{ $m->pelotao->titulo }} - Deve {{ str_pad($m->qtd, 2, 0, STR_PAD_LEFT) }}</option> 
                       @empty
                       <option value="0" disabled>Nenhum militar disponível</option>
                       @endforelse
@@ -96,7 +96,6 @@
                 </div>
                 <!-- /.col -->
               </div>
-
 
             <div class="row">
 

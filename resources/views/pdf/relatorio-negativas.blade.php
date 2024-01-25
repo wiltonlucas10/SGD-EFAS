@@ -3,7 +3,6 @@
        /* margin: 100px 25px 25px 25px; */
    }
   td{
-    padding: 10px 10px 10px 5px;
     text-align: center;
     font-size: 12px;
   }
@@ -12,6 +11,7 @@
     border-style: solid;
     border-width: thin;
     border-collapse: collapse;
+    height: 10%;
   }
   th, td {
     border: 1px solid #ddd;
@@ -25,7 +25,7 @@
   .cabecalho{
     display: block;
     width: 380px;
-    height: 150px;
+    height: 120px;
     float: left;
     text-align: center;
     margin-top: 15px;
@@ -100,7 +100,6 @@
     Gerado por {{ \Illuminate\Support\Facades\Auth::user()->militar->pgrad->sigla }}  {!! \App\Util::negritoFuncional( \Illuminate\Support\Facades\Auth::user()->militar->nome_completo, \Illuminate\Support\Facades\Auth::user()->nome ) !!} - {{ strftime('%d%H%M', strtotime('now')).''.ucwords(strftime('%b', strtotime('now'))).''.strftime('%y-', strtotime('now')).''.ucwords(strftime('%a', strtotime('now'))) }} - SGD EFSd
   </footer>
 
-
   <div class="container">
   <div class="header">
   <div class="logo-apm">
@@ -122,7 +121,7 @@
           <th colspan="7" style="text-align:center; text-transform:UPPERCASE"> <h4>Relatório de fatos acadêmicos negativos por discente</h4> </th>
         </tr>
         <tr>
-          <td colspan="7" style="text-align:right; font-size:10px"> De: {{ $data_inicio->format('d/m/Y') }} até: {{ $data_final->format('d/m/Y') }} @if($limit != null) limitado em {{ $limit }} registros @endif</td>
+          <td colspan="7" style="text-align:right; font-size:8px; padding: 10px 10px 10px 5px;"> De: {{ $data_inicio->format('d/m/Y') }} até: {{ $data_final->format('d/m/Y') }} @if($limit != null) limitado em {{ $limit }} registros @endif</td>
         </tr>
         <tr>
           <th></th>

@@ -84,12 +84,12 @@
                 <div class="col-12">
                   <div class="form-group">
                     <select name="escalados[]" class="duallistbox" multiple="multiple" required>
-                      @foreach($militaresEscalados as $m)
-                       <option selected value="{{ $m->fato_id }}"> @if($m->qtd > 0)Deve {{ str_pad(($m->qtd), 2, 0, STR_PAD_LEFT) }} - @endif {{ $m->user->nro_policia }} - {{$m->pgrad->sigla }} {{ $m->user->nome }} - {{ $m->pelotao->titulo }} </option>
+                      @foreach($militares->sortByDesc('qtd') as $m)
+                       <option selected value="{{ $m->fato_id }}" style="color: {{ $m->qtd > 4 ? 'red' : 'black' }}"> {{ $m->user->nro_policia }} - {{$m->pgrad->sigla }} {{ $m->user->nome }} - {{ $m->pelotao->titulo }} - @if($m->qtd > 0)Deve {{ str_pad(($m->qtd), 2, 0, STR_PAD_LEFT) }} @endif </option>
                       @endforeach
-                      @forelse($militares as $m)
+                      @forelse($militares->sortByDesc('qtd') as $m)
                           @if(!in_array($m->id, $id_escalados))
-                            <option value="{{ $m->fato_id }}"> Deve {{ str_pad($m->qtd, 2, 0, STR_PAD_LEFT) }} - {{ $m->user->nro_policia }} - {{$m->pgrad->sigla }} {{ $m->user->nome }} - {{ $m->pelotao->titulo }} </option>
+                            <option value="{{ $m->fato_id }}" style="color: {{ $m->qtd > 4 ? 'red' : 'black' }}"> {{ $m->user->nro_policia }} - {{$m->pgrad->sigla }} {{ $m->user->nome }} - {{ $m->pelotao->titulo }} - Deve {{ str_pad($m->qtd, 2, 0, STR_PAD_LEFT) }} </option>
                           @endif
                       @empty
                       <option value="0" disabled>Nenhum militar disponível</option>

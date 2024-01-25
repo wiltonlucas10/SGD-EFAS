@@ -8,7 +8,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Ata extends Model
 {
   use SoftDeletes;
-  protected $dates = ['data_hora', 'created_at', 'updated_at'];
+  protected $table = 'atas';
+
+  protected $dates = ['data_hora', 'created_at', 'updated_at', 'deleted_at'];
 
   public function redator()
   {
@@ -17,7 +19,7 @@ class Ata extends Model
 
   public function orador()
   {
-    return $this->belongsTo('App\User', 'user_id');
+    return $this->belongsTo('App\Militar', 'militar_id');
   }
 
   public function curso()

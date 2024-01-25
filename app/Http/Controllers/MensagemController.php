@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
-use App\User;
 use App\Mensagem;
 
 class MensagemController extends Controller
@@ -49,5 +48,12 @@ class MensagemController extends Controller
       // var_dump($msg->toArray());
       $msg->save();
       return redirect()->back()->with('success', 'Mensagem envidada com sucesso!');
+    }
+
+    public function destroy($id)
+    {
+      $msg = Mensagem::find($id);
+      if($msg != null)$msg->delete();
+      return redirect()->back();
     }
 }
