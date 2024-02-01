@@ -59,7 +59,7 @@
                 <img class="profile-user-img img-fluid img-circle"
                 id="foto"
                 style="margin:0 auto;"
-                src="{{ asset($monitor->getUrlFoto()) }}"
+                src="{{ $monitor->getUrlFoto() }}"
                 alt="User profile picture">
               </div>
               <div class="col-sm-12 col-md-10">

@@ -57,7 +57,7 @@
                  <form action="{{URL::to('upload/photo')}}" class="form-horizontal" method="POST" role="form" enctype="multipart/form-data">
                    <img class="profile-user-img img-fluid img-circle"
                       id="foto"
-                      src="{{ asset($user->militar->getUrlFoto()) }}"
+                      src="{{ $user->militar->getUrlFoto() }}"
                       alt="User profile picture">
                     <input type="file" name="foto" id="nova-foto">
                     <br><a id="btn-nova-foto" class="text-center btn btn-primary btn-sm" style="margin-top:5px; padding:0px 2px 0px 2px" href="#">Alterar foto <i class="fas fa-edit"></i></a>
@@ -1157,9 +1157,6 @@
               }
             }
           });
-
-
-
         }
     });
 </script>

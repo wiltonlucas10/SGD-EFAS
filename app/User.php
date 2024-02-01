@@ -65,7 +65,7 @@ class User extends Authenticatable
     public function adminlte_image()
     {
         if($this->militar != null){
-          return asset($this->militar->getUrlFoto());
+          return $this->militar->getUrlFoto();
         }
         return 'https://www.unipulse.tokyo/en/wp-content/plugins/all-in-one-seo-pack/images/default-user-image.png';
     }

@@ -12,11 +12,12 @@ class Militar extends Model
 {
 
   use SoftDeletes;
-  protected $dates = ['update_at','deleted_at', 'data_inclusao'];
+  protected $dates = ['update_at', 'deleted_at', 'data_inclusao'];
 
 
   protected $fillable = [
-    'id', 'nome_completo'
+    'id',
+    'nome_completo'
   ];
 
   public function user()
@@ -72,9 +73,16 @@ class Militar extends Model
   public function getUrlFoto()
   {
     $nro_policia = $this->user->nro_policia;
-    if(Storage::disk('local')->exists('public/avatar/'.$nro_policia.'.jpg')){
-      return Storage::disk('local')->url('public/avatar/'.$nro_policia.'.jpg');
-    }else{
+    if (Storage::disk('local')->exists('public/avatar/' . $nro_policia . '.jpg')) {
+
+      $imagePath = 'public/avatar/' . $nro_policia . '.jpg';
+      $imageData = base64_encode(Storage::disk('local')->get($imagePath));
+      $imageSrc = 'data:image/jpeg;base64,' . $imageData;
+
+      return $imageSrc;
+
+      //return Storage::disk('local')->url('public/avatar/'.$nro_policia.'.jpg');
+    } else {
       return asset('img/default-user-image.png');
     }
   }
@@ -87,12 +95,13 @@ class Militar extends Model
       $role_ids[] = $r->id;
     }
     $notifications = Notification::selectRaw('notifications.id, notifications.text, notifications.title')
-    ->where('created_at', '>', date('Y-m-d', strtotime(date('Y-m-d'). ' - 7 days')))
-    ->whereIn('notifications.role_id', $role_ids)->get();
+      ->where('created_at', '>', date('Y-m-d', strtotime(date('Y-m-d') . ' - 7 days')))
+      ->whereIn('notifications.role_id', $role_ids)->get();
     foreach ($notifications as $n) {
-      if(NotificationView::where('militar_id', Auth::user()->militar->id )->where('notification_id', $n->id)->first() == null){
-        return($n);
-      };
+      if (NotificationView::where('militar_id', Auth::user()->militar->id)->where('notification_id', $n->id)->first() == null) {
+        return ($n);
+      }
+      ;
     }
 
     return null;
@@ -110,13 +119,13 @@ class Militar extends Model
 
   public function getPelotoes()
   {
-      return ResponsavelPelotao::where('responsavel_id', $this->id)->get();
+    return ResponsavelPelotao::where('responsavel_id', $this->id)->get();
   }
 
   public function getPelotoesIds()
   {
     foreach ($this->getPelotoes() as $p) {
-      $pelotoes[] = $p->pelotao_id;// se não tem pega os pelotoes que é responsável
+      $pelotoes[] = $p->pelotao_id; // se não tem pega os pelotoes que é responsável
     }
     return $pelotoes;
   }
@@ -125,18 +134,18 @@ class Militar extends Model
   public static function discentes_efsd()
   {
     return Militar::selectRaw('militars.id, militars.pgrad_id, militars.pelotao_id, militars.user_id, militars.nome_completo')
-    ->join('users', 'users.id', '=', 'militars.user_id')
-    ->join('role_user', 'users.id', '=', 'role_user.user_id')
-    ->where('role_user.role_id', 1);
+      ->join('users', 'users.id', '=', 'militars.user_id')
+      ->join('role_user', 'users.id', '=', 'role_user.user_id')
+      ->where('role_user.role_id', 1);
   }
 
   //retorna todos os discentes
   public static function discentes($curso)
   {
     return Militar::selectRaw('militars.id, militars.pgrad_id, militars.pelotao_id, militars.user_id, militars.nome_completo')
-    ->join('users', 'users.id', '=', 'militars.user_id')
-    ->join('role_user', 'users.id', '=', 'role_user.user_id')
-    ->where('role_user.role_id', 1)
-    ->where('militars.curso_id', $curso);
+      ->join('users', 'users.id', '=', 'militars.user_id')
+      ->join('role_user', 'users.id', '=', 'role_user.user_id')
+      ->where('role_user.role_id', 1)
+      ->where('militars.curso_id', $curso);
   }
 }

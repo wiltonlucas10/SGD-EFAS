@@ -32,7 +32,7 @@ class RelatorioController extends Controller
       if(isset($request->data_inicio)){
         $data_inicio = $request->data_inicio;
       }else{
-        $data_inicio = '2020-02-11';
+        $data_inicio = $data_inicio = '2023-12-13';;
       }
 
       if(isset($request->data_final)){
@@ -153,7 +153,7 @@ class RelatorioController extends Controller
       if(isset($request->data_inicio)){
         $data_inicio = $request->data_inicio;
       }else{
-        $data_inicio = '2020-02-11';
+        $data_inicio = '2023-12-13';
       }
 
       if(isset($request->data_final)){

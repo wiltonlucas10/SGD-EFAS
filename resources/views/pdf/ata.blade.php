@@ -104,8 +104,7 @@ footer {
 
             <div class="cabecalho">
                 <p style="line-height: 1.0!important;"> 
-                    Polícia Militar de Minas Gerais
-                    <br> Academia de Polícia Militar
+                    Academia de Polícia Militar
                     <br> Escola de Formação de Soldados
                 </p>
             </div>
@@ -119,14 +118,14 @@ footer {
             <br>
             <div class="row">
                 <div class="col-12" style="text-align:center; text-decoration:underline;">
-                    <strong style="font-family: Arial, Helvetica, sans-serif;">Ata do Curso de Formação de Soldados 2024 Nº {{$ata->id}}</strong>
+                    <strong style="font-family: Arial, Helvetica, sans-serif;">ATA DE CHAMADA Nº {{$ata->id}} - CFSD 2024</strong>
                 </div>
             </div>
             <br>
             <div class="row">
                 <p class="pHeader"><strong>Local da Ata:</strong> <span class="spanHeader">{{$ata->local}}</span></p>
                 <p class="pHeader"><strong>Hora da Ata:</strong> <span class="spanHeader">{{$time}}</span></p>
-                <p class="pHeader"><strong>Reponsável pela Ata:</strong> <span class="spanHeader">{{$orador->user->nome}}, {{$orador->pgrad->sigla}} PM - {{$orador->user->nro_policia}}</span></p>
+                <!--<p class="pHeader"><strong>Reponsável pela Ata:</strong> <span class="spanHeader">{{$orador->user->nome}}, {{$orador->pgrad->sigla}} PM - {{$orador->user->nro_policia}}</span></p>-->
             </div>
             <br>
             <br>

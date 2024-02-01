@@ -172,6 +172,7 @@ Route::group(['prefix' => 'mensagens', 'middleware' => ['auth']], function(){
   Route::patch('/{id}', 'MensagemController@update')->name('update-mensagem');
   
   Route::delete('/{id}', 'MensagemController@destroy')->name('delete-mensagem');
+  Route::post('/', 'MensagemController@destroySelected')->name('delete-selected');
 });
 
 // Responsavel Pelotao

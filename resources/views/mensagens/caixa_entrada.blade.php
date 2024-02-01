@@ -38,7 +38,7 @@
       <thead>
         <tr>
           <th>
-            <input type="checkbox" id="mainCheckBox"  onchange="selectAllCheckboxes()"/>
+            <input type="checkbox" class="mainCheckBox" />
           </th>
           <th>
             Rementente
@@ -49,8 +49,11 @@
           <th>
             data
           </th>
-          <th>
-
+          <th style="text-align:center; padding-right: 0.75rem;">
+            @can('mensagens')
+            <a style="cursor: pointer; color: red;" class="button deleteSelected"><span
+                class="fas fa-trash fa-sm"></span></a>
+            @endcan
           </th>
         </tr>
       </thead>
@@ -58,7 +61,7 @@
         @forelse($msgs as $m)
         <tr style="@if($m->visualizacao == null)font-weight:bold;@endif">
           <td>
-            <input type="checkbox" class="checkbox" />
+            <input type="checkbox" class="subCheckBox" name="msg" value="<?php echo $m->id; ?>" />
           </td>
           <td>
             <a href="{{ route('view-mensagem', [$m->id]) }}" style="color:black">{{ $m->remetente->nome_completo }}, {{
@@ -122,7 +125,51 @@
       }
     });
 
+    $('.deleteSelected').click(function (e) {
+      e.preventDefault();
+      var checkboxes = document.getElementsByName("msg");
 
+      if (checkboxes.length > 0) {
+        if (confirm('Deseja excluir as mensagens selecionadas?')) {
+          var selectedValues = [];
+          for (var i = 0; i < checkboxes.length; i++) {
+            if (checkboxes[i].checked) {
+              selectedValues.push(checkboxes[i].value);
+            }
+          }
+
+          var csrfToken = $('meta[name="csrf-token"]').attr('content');
+          $.ajax({
+            type: 'POST',
+            url: '{{ route("delete-selected") }}',
+            data: {
+              selectedValues: selectedValues,
+              _token: csrfToken
+            },
+            success: function (response) {
+              if (response.success) {
+                location.reload();
+              }
+            },
+            error: function (error) {
+              console.error('Erro ao excluir: ', error);
+            }
+          });
+        }
+      }
+    });
+
+    $('.mainCheckBox').click(function () {
+      $('.subCheckBox').prop('checked', $(this).prop('checked'));
+    });
+
+    $('.subCheckBox').click(function () {
+      if ($('.subCheckBox:checked').length == $('.subCheckBox').length) {
+        $('.mainCheckBox').prop('checked', true);
+      } else {
+        $('.mainCheckBox').prop('checked', false);
+      }
+    });
 
   });
 </script>

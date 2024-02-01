@@ -41,7 +41,7 @@
             <tbody>
               @forelse($result as $row)
               <tr>
-                <td><img id="foto-testemunha" class="img-circle" src="{{ asset( $row->militar->getUrlFoto() ) }}" height="100px" alt="User Image"></td>
+                <td><img id="foto-testemunha" class="img-circle" src="{{ $row->militar->getUrlFoto() }}" height="100px" alt="User Image"></td>
                 <td> <a href="{{ route('profile-id', $row->militar->user->id) }}">{{ $row->militar->pgrad->sigla }} {!! \App\Util::negritoFuncional($row->militar->nome_completo, $row->militar->user->nome) !!}</a> </td>
                 <td>{{ $row->militar->pelotao->titulo }}</td>
                 <td>{{ $row->formacao_academica }}</td>

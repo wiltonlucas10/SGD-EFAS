@@ -146,14 +146,13 @@
               <div class="form-group">
                 <label>Sexo:</label>
                 <div class="input-group">
-
-                  <select class="js-tipo_fato form-control fp" name="sexo"   data-placeholder="Selecione o sexo.">
+                  <select class="js-tipo_fato form-control fp" name="sexo" data-placeholder="Selecione o sexo.">
                     @if($militar->sexo == 'm')
                      <option value="m" selected>Masculino</option>
-                     <option value="f" >Femino</option>
+                     <option value="f" >Feminino</option>
                     @else
                      <option value="m" >Masculino</option>
-                     <option value="f" selected>Femino</option>
+                     <option value="f" selected>Feminino</option>
                     @endif
                   </select>
                 </div>
