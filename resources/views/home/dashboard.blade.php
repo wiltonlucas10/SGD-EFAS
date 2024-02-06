@@ -121,6 +121,7 @@
         @if($notification != null)
           showMessage();
         @endif
+        
         function carregaGraficoSargentos() {
           @can('dashboard-coordenador')
           // <!-- Grafico sargentos -->
@@ -176,8 +177,6 @@
             barChartData.datasets[0] = temp1
             barChartData.datasets[1] = temp0
 
-
-
               var barChartCanvas = $('#barChartTurmas').get(0).getContext('2d')
               var barChartData = jQuery.extend(true, {}, areaChartData)
               var temp0 = areaChartData.datasets[0]
@@ -198,7 +197,6 @@
               })
           });
         }
-
-      })
+      });
     </script>
 @stop

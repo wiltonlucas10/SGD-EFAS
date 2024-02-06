@@ -10,8 +10,7 @@
   </div>
   <div class="card-body"><div class="chartjs-size-monitor"><div class="chartjs-size-monitor-expand"><div class=""></div></div><div class="chartjs-size-monitor-shrink"><div class=""></div></div></div>
     <canvas id="chart-pie-positivas-cas" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%; display: block; width: 533px;" width="533" height="250" class="chartjs-render-monitor"></canvas>
-    <span>TOTAL: {{ \App\Fato::where('tipo_fato_id', 1)->where('status_fato_id','<>', 3)->where('status_fato_id', '<>', 1)->count() }}</span>
-
+    <span>TOTAL: {{ \App\Fato::join('militars', 'militars.id', '=', 'fatos.comunicado_id')->where('militars.curso_id', is_null($user->militar)?'%':$user->militar->curso_id)->where('tipo_fato_id', 1)->where('status_fato_id','<>', 3)->where('status_fato_id', '<>', 1)->count() }}</span>
   </div>
   <!-- /.card-body -->
 </div>

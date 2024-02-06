@@ -69,6 +69,9 @@
                 Nível de acesso
               </th>
               <th>
+                Último acesso
+              </th>
+              <th>
 
               </th>
             </tr>
@@ -98,6 +101,9 @@
                 @empty
                   <p>Nenhuma permissão concedida</p>
                 @endforelse
+              </td>
+              <td>
+                {{ \Carbon\Carbon::parse($militar->user->last_login)->format('d/m/Y H:i:s') }}
               </td>
               <td style="text-align:right;">
                 <a href="#" class="button"><span class="fas fa-eye-open fa-lg"></span></a>

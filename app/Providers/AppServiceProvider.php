@@ -78,14 +78,14 @@ class AppServiceProvider extends ServiceProvider
 
           if(Gate::allows('validar-viagem')){
             $viagem = new Viagem();
-            $count = $viagem->countValidar();
+            $countViagem = $viagem->countValidar();
             $menuValidarViagem['text'] = 'Validar Viagem';
             $menuValidarViagem['topnav_right'] = true;
             $menuValidarViagem['route'] = 'validar-viagens';
             $menuValidarViagem['icon'] = 'far fa-calendar-check';
             $menuValidarViagem['label_color'] = 'warning';
-            if($fatocount > 0){
-              $menuValidarViagem['label'] = $count;
+            if($countViagem > 0){
+              $menuValidarViagem['label'] = $countViagem;
             }
             $event->menu->add( $menuValidarViagem );
           }

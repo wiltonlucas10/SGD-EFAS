@@ -43,8 +43,4 @@ class LoginController extends Controller
     {
       return 'nro_policia';
     }
-
-
-
-
 }

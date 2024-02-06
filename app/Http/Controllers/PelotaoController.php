@@ -11,6 +11,7 @@ use App\ResponsavelPelotao;
 use App\Pelotao;
 use App\CA;
 use App\Curso;
+use App\User;
 
 class PelotaoController extends Controller
 {
@@ -131,13 +132,17 @@ class PelotaoController extends Controller
 
     public function removerMilitarTurma(Request $request)
     {
-      $militar = Militar::find($request->militar_id);
-      $militar->pelotao_id = 37;
+      /*$militar->pelotao_id = 37;
       $militar->pgrad_id = 20;
-      $militar->save();
+      $militar->save();*/
+
+      $militar = Militar::find($request->militar_id);
+      $user_del = User::find($militar->user_id);
+      $user_del->delete();
+
       $role_user = \App\RoleUser::where('role_id', 1)->where('user_id', $militar->user_id)->first();
       $role_user->delete();
-      // print_r($militar->toArray());
+      
       return redirect()->back()->with('success', 'Militar removido da turma com sucesso!');
     }
 

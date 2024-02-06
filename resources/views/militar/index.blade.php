@@ -34,10 +34,12 @@
     <div class="card-body">
 
 
-      <table id="table-militares" class="table table-hover" width="100%">
+      <table id="table-militares" class="table table-hover" width="100%" style="margin-bottom: 30px;">
           <thead>
             <tr>
-              <th></th>
+              <th style="width: 6%;">
+                  
+              </th>
               <th>
                 Número PM
               </th>
@@ -51,17 +53,21 @@
                 Curso
               </th>
               <th>
+                Último Acesso
+              </th>
+              <th>
 
               </th>
             </tr>
             <tr>
               <form class="float-right" action="{{ route('militars') }}" method="get">
-
-                <th></th>
                 <th>
+                  
+                </th>
+                <th style="padding-left: 10px; width: 10%;">
                   <input class="form-control" type="text" name="nro_policia" value="{{ empty($nro_policia)?'':$nro_policia }}">
                 </th>
-                <th>
+                <th style="width: 12%;">
                   <select class="form-control" name="pelotao_id"  class="primary">
                     <option value="">TODOS..</option>
                     @forelse(\App\Pelotao::where('curso_id', 'like', is_null($curso)?'%':$curso)->get() as $p)
@@ -71,10 +77,10 @@
                     @endforelse
                   </select>
                 </th>
-                <th>
+                <th style="width: 30%;">
                   <input class="form-control" type="text" name="nome" value="{{ empty($nome)?'':$nome }}">
                 </th>
-                <th>
+                <th style="width:15%;">
                   @can('super-user')
                     <select class="form-control" name="curso"  class="primary">
                       <option value="">TODOS</option>
@@ -87,16 +93,20 @@
                   @endcan
                 </th>
                 <th>
-                  <button type="submit" class="btn btn-primary" name="button">Filtrar</button>
-                </th>
 
+                </th>
+                <th>
+                  <button type="submit" class="btn btn-primary" name="button" style="width:100%;">Filtrar</button>
+                </th>
               </form>
             </tr>
           </thead>
           <tbody>
           @forelse($militares as $militar)
             <tr>
-              <td><img class="img-circle img-bordered-sm center" src="{{ $militar->getUrlFoto() }}" style="height:50px;" alt="User Image"></td>
+              <td>
+                <img class="img-circle img-bordered-sm center" src="{{ $militar->getUrlFoto() }}" style="height:50px;" alt="User Image">
+              </td>
               <td>
                 <a href="{{ route('profile-id', ['id' => $militar->user->id ]) }}">{{ $militar->user->nro_policia }}</a>
               </td>
@@ -109,7 +119,10 @@
               <td>
                 {{ $militar->pelotao->curso->titulo }}
               </td>
-              <td  width="100px">
+              <td>
+                {{ \Carbon\Carbon::parse($militar->user->last_login)->format('d/m/Y H:i:s') }}
+              </td>
+              <td>
                 @can('resetar-senha')
                   <a  user_id="{{ $militar->user->id }}" data-toggle="tooltip" data-placement="top" title="Resetar senha" href="#" class="btn btn-default btn-resetar-senha float-right"><i class="fas fa-key"></i></a>
                 @endcan
@@ -128,8 +141,6 @@
           @endforelse
         </tbody>
       </table>
-
-
       {{ $militares->withQueryString()->links() }} Exibindo {{ $militares->count() }} registros
     </div>
   </div>

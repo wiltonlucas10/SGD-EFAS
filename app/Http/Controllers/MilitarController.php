@@ -405,5 +405,4 @@ class MilitarController extends Controller
     Auth::login($militar->user);
     return redirect()->back();
   }
-
 }

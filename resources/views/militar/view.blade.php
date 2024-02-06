@@ -203,7 +203,6 @@
           change = true;
         });
 
-
         $('#save-responsavel').on('click', function(){
 
           if(change){

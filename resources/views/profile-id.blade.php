@@ -85,6 +85,9 @@
                    <li class="list-group-item">
                      <b>Neutro</b> <a class="float-right">{{ $user->militar->countNeutros() }}</a>
                    </li>
+                   <li class="list-group-item">
+                     <b>Último acesso</b> <a class="float-right">{{ \Carbon\Carbon::parse($user->last_login)->format('d/m/Y H:i:s') }}</a>
+                   </li>
                    @endcan
                  @endif
                </ul>

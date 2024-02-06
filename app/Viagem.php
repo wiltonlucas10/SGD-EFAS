@@ -34,8 +34,12 @@ class Viagem extends Model
       ->count();
 
     }else{
-      $count = Viagem::where('status_viagem_id', 1)->count(); // se tiver mostra todos os fatos
+      $count = Viagem::where('status_viagem_id', 1)
+      ->join('militars', 'viagems.militar_id', '=', 'militars.id')
+      ->where('militars.curso_id', 'like', is_null($user->militar) || is_null($user->militar->curso_id)?'%':$user->militar->curso_id)
+      ->count(); // se tiver mostra todos os fatos
     }
+    
     if($count == 0) return null;
     return $count;
   }
