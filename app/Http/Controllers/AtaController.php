@@ -55,7 +55,6 @@ class AtaController extends Controller
 
     return view('forms.create-ata', compact('curso'));
   }
-
   public function store(Request $request)
   {
     if(Gate::denies('create-ata')) abort(403, 'Unauthorized');

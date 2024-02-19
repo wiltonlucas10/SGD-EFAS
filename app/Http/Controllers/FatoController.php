@@ -89,19 +89,21 @@ class FatoController extends Controller
     $status_fatos = StatusFato::all();
     $pelotoes = Pelotao::where('titulo', 'like', '%turma%')->where('curso_id', 'like', ($user->militar == null || $user->militar->curso_id == null) ? '%' : $user->militar->curso_id)->get();
 
-    return view('cfa.index', compact(
-      'fatos',
-      'search',
-      'tipos_fato',
-      'status_fatos',
-      'pelotoes',
-      'search_data',
-      'search_pelotao_id',
-      'search_tipo_fato_id',
-      'search_status_fato_id',
-      'search_comunicado',
-      'search_comunicante'
-    )
+    return view(
+      'cfa.index',
+      compact(
+        'fatos',
+        'search',
+        'tipos_fato',
+        'status_fatos',
+        'pelotoes',
+        'search_data',
+        'search_pelotao_id',
+        'search_tipo_fato_id',
+        'search_status_fato_id',
+        'search_comunicado',
+        'search_comunicante'
+      )
     );
   }
 
@@ -184,7 +186,6 @@ class FatoController extends Controller
 
   public function validarSave(Request $request)
   {
-
     try {
 
       DB::beginTransaction(); //marcador para iniciar transações
@@ -194,22 +195,22 @@ class FatoController extends Controller
       $fato->decisao_fato_id = $request['decisao_id'];
       $fato->despachante_id = $user->militar->id;
       $fato->data_despacho = date("Y/m/d H:i");
+
       //dados msg
-      $link = route('view-fato', ['id' => $fato->id]);
-      $msg->assunto = "Novo Fato Acadêmico";
-      $msg->remetente_id = $fato->comunicante_id;
-      $msg->destinatario_id = $fato->comunicado_id;
-      $msg->texto = "Você tem um novo fato acadêmico registrado, <a href=" . $link . ">click aqui</a> para ver mais.";
+      if($request['decisao_id'] != 10){
+        $link = route('view-fato', ['id' => $fato->id]);
+        $msg->assunto = "Novo Fato Acadêmico";
+        $msg->remetente_id = $fato->comunicante_id;
+        $msg->destinatario_id = $fato->comunicado_id;
+        $msg->texto = "Você tem um novo fato acadêmico registrado, <a href=" . $link . ">click aqui</a> para ver mais.";
+      }
+
       switch ($request['decisao_id']) {
         case 1: //ACAC/ACC
           $fato->status_fato_id = 6; //Fato será escalado para Atividade de Adequação de Comportamento.
-          // $msg->save();
           break;
         case 2: //Arquivar c/ Registro
           $fato->status_fato_id = 2;
-          // if($fato->tipo_fato == 1 || $fato->tipo_fato == 2){ //Se tipo de fato for positivo ou negativo envia msg
-          //   $msg->save();
-          // }
           break;
         case 3: //Arquivar s/ Registro
           $fato->status_fato_id = 3;
@@ -217,19 +218,25 @@ class FatoController extends Controller
         case 5: //Comunicar
           $fato->status_fato_id = 9;
           break;
+        case 7: //Excluir
+          $fato->status_fato_id = 10;
+          break;
         default:
           $fato->status_fato_id = 1; //aguardando decisao
           break;
       }
+
       $fato->save();
+      DB::commit();
 
-      DB::commit(); //validar as transações
-
-      $this->sendMessage($fato->comunicado_id);
-
-      return redirect()->back()->with('success', 'CFA despachado com sucesso!');
+      if($fato->status_fato_id != 10){
+        $this->sendMessage($fato->comunicado_id);
+        return redirect()->back()->with('success', 'CFA despachado com sucesso!');
+      }else{
+        return redirect()->back()->with('success', 'CFA excluída com sucesso!');
+      }
     } catch (\Exception $e) {
-      DB::rollback(); //reverter tudo, caso tenha acontecido algum erro.
+      DB::rollback();
       return back()->with('msg', $e);
     }
   }
@@ -237,21 +244,21 @@ class FatoController extends Controller
   public function sendMessage($comunicado_id)
   {
     $quantidade_fatos = Fato::where('comunicado_id', $comunicado_id)
-    ->where('tipo_fato_id', 2)
-    ->whereIn('status_fato_id', [2])
-    ->count();
+      ->where('tipo_fato_id', 2)
+      ->whereIn('status_fato_id', [2])
+      ->count();
 
     if ($quantidade_fatos >= 5) {
       $discente = Militar::find($comunicado_id);
 
       if ($discente) {
-        $nome = $discente->user->nro_policia . " " . $discente->pgrad->sigla . " " . 
-        $discente->user->nome . " - " . $discente->pelotao->titulo;
+        $nome = $discente->user->nro_policia . " " . $discente->pgrad->sigla . " " .
+          $discente->user->nome . " - " . $discente->pelotao->titulo;
 
         $destinatarios = RoleUser::with('user.militar')->whereIn('role_id', [7, 8, 999, 1020])->get();
 
         foreach ($destinatarios as $dest) {
-          if($dest->user && $dest->user->militar && $dest->user->militar->curso_id == $discente->curso_id) {
+          if ($dest->user && $dest->user->militar && $dest->user->militar->curso_id == $discente->curso_id) {
             $msg = new Mensagem();
             $msg->assunto = "Informação sobre discente.";
             $msg->remetente_id = 1789;
@@ -321,7 +328,6 @@ class FatoController extends Controller
     // $tipos_fato = array($tipo_fato, $tipo_fato2, $tipo_fato3);
     return view('cfa/form-create', compact('fato', 'tipos_fato', 'militares', 'curso'));
   }
-
   public function store(Request $request)
   {
 

@@ -141,17 +141,19 @@
                   @csrf
                   @method('POST')
                   <input type="hidden" name="fato_id" value="{{ $fato->id }}">
+
                   <select name="decisao_id">
                     @forelse($decisoes as $d)
                       @if(($fato->tipo_fato->titulo == 'Positivo' || $fato->tipo_fato->titulo == 'Neutro') && ($d->titulo == 'ACAC/ACC' || $d->titulo == 'Comunicar'))
                         &nbsp;
-                        @else
+                      @else
                         <option value="{{ $d->id }}">{{ $d->titulo }}</option>
                       @endif
                     @empty
                       <p> Nenhuma Decisão cadastrada.</p>
                     @endforelse
                   </select>
+                  
                   &nbsp;
 
                     <a class="validar btn
@@ -229,34 +231,10 @@
             });
       }
 
-      // $('#table-fatos').DataTable(
-      //   {
-      //       "language": {
-      //           "lengthMenu": "Exibindo _MENU_ registros por página",
-      //           "zeroRecords": "Nada encontrado",
-      //           "info": "Exibindo _PAGE_ de _PAGES_",
-      //           "infoEmpty": "Nenhum registro disponível",
-      //           "infoFiltered": "(Total de _MAX_ registros)",
-      //           "search": "Buscar:",
-      //           "previous": "Anterior",
-      //           "next": "Próxima",
-      //       },
-      //       "aaSorting": [[ 5, 'asc' ]],
-      //       "columnDefs": [
-      //         { "orderable": false, "targets": [6,7] },
-      //         { "visible": false, "targets": [0] }
-      //       ],
-      //   }
-      // );
       $('.validar').click(function(e){
-            e.preventDefault() // Don't post the form, unless confirmed
+            e.preventDefault()
             $(e.target).closest('form').submit();
-            // if (confirm('Tem certeza que quer excluir este Militar?')) {
-            //     // Post the form
-            //     $(e.target).closest('form').submit() // Post the surrounding form
-            // }
         });
-
     });
     </script>
 @stop

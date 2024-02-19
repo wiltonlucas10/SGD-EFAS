@@ -101,86 +101,79 @@
   @endif
 </div>
 
-
-    <div class="login-box">
-        <div class="card">
-          <div class="card-header" style="text-align:center; text-transform:UPPERCASE;">
-            <strong>Sistema de Gestão de Discentes - EFSD</strong>
-          </div>
-            <div class="card-body login-card-body">
-
-                  <!-- <div class="login-logo">
-                      <a href="{{ $dashboard_url }}">{!! config('adminlte.logo', '<b>Admin</b>LTE') !!}</a>
-                  </div> -->
-                <form action="{{ $login_url }}" method="post">
-                    {{ csrf_field() }}
-                    <div class="input-group mb-3">
-                        <input type="text" name="nro_policia" class="form-control {{ $errors->has('nro_policia') ? 'is-invalid' : '' }}" value="{{ old('nro_policia') }}" placeholder="Número PM" autofocus>
-                        <div class="input-group-append">
-                            <div class="input-group-text">
-                                <span class="fas fa-user "></span>
-                            </div>
-                        </div>
-                        @if ($errors->has('nro_policia'))
-                            <div class="invalid-feedback">
-                                {{ $errors->first('nro_policia') }}
-                            </div>
-                        @endif
-                    </div>
-                    <div class="input-group mb-3">
-                        <input type="password" name="password" class="form-control {{ $errors->has('password') ? 'is-invalid' : '' }}" placeholder="Senha">
-                        <div class="input-group-append">
-                            <div class="input-group-text">
-                                <span class="fas fa-lock "></span>
-                            </div>
-                        </div>
-                        @if ($errors->has('password'))
-                            <div class="invalid-feedback">
-                                {{ $errors->first('password') }}
-                            </div>
-                        @endif
-                    </div>
-                    <div class="row justify-content-md-center">
-
-                        <div class="col-6">
-                            <button type="submit" class="btn btn-primary btn-block btn-flat">
-                                Entrar
-                            </button>
-                        </div>
-                    </div>
-                    <div class="row">
-                      <div class="col-12" style="color:#000">
-                        <i class="fas fa-bullseye"></i>
-                          @switch(rand ( 1 , 3 ))
-                            @case(1)
-                              <strong style="text-align:left; font-size:14px">Missão</strong>
-                                <p style="text-align:justify; font-size:14px">
-                                    Promover a policia ostensiva e a preservação da ordem publica, valorizando as pessoas, contribuindo para a garantia de um ambiente seguro para se viver, trabalhar e empreender em Minas Gerais.
-                                </p>
-                            @break
-
-                            @case(2)
-                            <strong style="text-align:left; font-size:14px">Visão</strong>
-                              <p style="text-align:justify; font-size:14px">
-                                Ser uma instituição de Estado reconhecida pela excelência em gestão e inovação, exemplo de sustentabilidade e efetividade na prestação de serviços em segurança publica.
-                              </p>
-                            @break
-
-                            @case(3)
-                            <strong style="text-align:left; font-size:14px">Valores</strong>
-                              <p style="text-align:justify; font-size:14px">
-                                representatividade, respeito, lealdade, disciplina, ética, justiça e hierarquia.
-                              </p>
-                            @break
-                          @endswitch
-                      </div>
-                    </div>
-                </form>
-            </div>
+  <div class="login-box">
+      <div class="card">
+        <div class="card-header" style="text-align:center; text-transform:UPPERCASE;">
+          <strong>Sistema de Gestão de Discentes - EFSD</strong>
         </div>
-    </div>
+          <div class="card-body login-card-body">
+              <form action="{{ $login_url }}" method="post">
+                  {{ csrf_field() }}
+                  <div class="input-group mb-3">
+                      <input type="text" name="nro_policia" class="form-control {{ $errors->has('nro_policia') ? 'is-invalid' : '' }}" value="{{ old('nro_policia') }}" placeholder="Número PM" autofocus>
+                      <div class="input-group-append">
+                          <div class="input-group-text">
+                              <span class="fas fa-user "></span>
+                          </div>
+                      </div>
+                      @if ($errors->has('nro_policia'))
+                          <div class="invalid-feedback">
+                              {{ $errors->first('nro_policia') }}
+                          </div>
+                      @endif
+                  </div>
+                  <div class="input-group mb-3">
+                      <input type="password" name="password" class="form-control {{ $errors->has('password') ? 'is-invalid' : '' }}" placeholder="Senha">
+                      <div class="input-group-append">
+                          <div class="input-group-text">
+                              <span class="fas fa-lock "></span>
+                          </div>
+                      </div>
+                      @if ($errors->has('password'))
+                          <div class="invalid-feedback">
+                              {{ $errors->first('password') }}
+                          </div>
+                      @endif
+                  </div>
+                  <div class="row justify-content-md-center">
 
+                      <div class="col-6">
+                          <button type="submit" class="btn btn-primary btn-block btn-flat">
+                              Entrar
+                          </button>
+                      </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-12" style="color:#000">
+                      <i class="fas fa-bullseye"></i>
+                        @switch(rand ( 1 , 3 ))
+                          @case(1)
+                            <strong style="text-align:left; font-size:14px">Missão</strong>
+                              <p style="text-align:justify; font-size:14px">
+                                  Promover a policia ostensiva e a preservação da ordem publica, valorizando as pessoas, contribuindo para a garantia de um ambiente seguro para se viver, trabalhar e empreender em Minas Gerais.
+                              </p>
+                          @break
 
+                          @case(2)
+                          <strong style="text-align:left; font-size:14px">Visão</strong>
+                            <p style="text-align:justify; font-size:14px">
+                              Ser uma instituição de Estado reconhecida pela excelência em gestão e inovação, exemplo de sustentabilidade e efetividade na prestação de serviços em segurança publica.
+                            </p>
+                          @break
+
+                          @case(3)
+                          <strong style="text-align:left; font-size:14px">Valores</strong>
+                            <p style="text-align:justify; font-size:14px">
+                              representatividade, respeito, lealdade, disciplina, ética, justiça e hierarquia.
+                            </p>
+                          @break
+                        @endswitch
+                    </div>
+                  </div>
+              </form>
+          </div>
+      </div>
+  </div>
 @stop
 
 @section('adminlte_js')

@@ -48,9 +48,6 @@ class Viagem extends Model
   {
       return $this->belongsTo('App\Militar');
   }
-
-
-
   public function despachante()
   {
       return $this->belongsTo('App\Militar', 'despachante_id');

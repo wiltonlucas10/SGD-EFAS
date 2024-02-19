@@ -10,41 +10,14 @@
     <div class="card-body">
 
       <div class="row">
-        <!-- Inicio Turmas -->
-        <!-- <div class="col-12 col-sm-6 col-md-3">
-            <div class="info-box">
-              <span class="info-box-icon elevation-1" style="background-color:#1b5e20;color:#FFF"> <i class="fas fa-file-csv"></i></span>
-
-              <div class="info-box-content">
-                <strong><span class="info-box-text">Completa</span></strong>
-                <small><a href="#"> Baixar Modelo .CSV</a></small><br>
-                <small><a href="#"> Importar Dados</a></small>
-              </div>
-            </div>
-        </div> -->
-        <!-- FIM Turmas -->
-
-        <!-- Inicio Turmas -->
-        <!-- <div class="col-12 col-sm-6 col-md-3">
-            <div class="info-box">
-              <span class="info-box-icon elevation-1" style="background-color:#1b5e20;color:#FFF"> <i class="fas fa-users"></i></span>
-
-              <div class="info-box-content">
-                <strong><span class="info-box-text">Turmas / Pelotões</span></strong>
-                <small><a href="#"> Baixar Modelo .CSV</a></small><br>
-                <small><a href="#"> Importar Dados</a></small>
-              </div>
-            </div>
-        </div> -->
-        <!-- FIM Turmas -->
 
         <!-- Inicio Militares -->
         <div class="col-12 col-sm-6 col-md-3">
             <div class="info-box">
-              <span class="info-box-icon elevation-1" style="background-color:#1b5e20;color:#FFF"> <i class="fas fa-user-friends"></i></span>
+              <span class="info-box-icon elevation-1 box-icones" style="background-color:#1b5e20;color:#FFF"> <i class="fas fa-user-friends"></i></span>
 
               <div class="info-box-content">
-                <strong><span class="info-box-text">Militares</span></strong>
+                <strong><span class="info-box-text">MILITARES</span></strong>
                 <!-- <small><a href="{{ asset(Storage::disk('local')->url('public/import-modelo-militares.csv')) }}"> Baixar Modelo .CSV</a></small><br> -->
                 <small><a href="{{ asset('arquivos/import-modelo-militares.csv') }}"> Baixar Modelo .CSV</a></small><br>
 

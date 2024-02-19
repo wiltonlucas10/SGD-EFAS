@@ -81,6 +81,7 @@
     <script type="text/javascript">
     $(document).ready(function() {
       $('[data-toggle="tooltip"]').tooltip();
+
       $('table').DataTable({
             "language": {
                 "lengthMenu": "Exibindo _MENU_ registros por página",
@@ -97,6 +98,7 @@
               { "orderable": false, "targets": [5] }
             ],
         });
+
       $('.delete').click(function(e){
             e.preventDefault() // Don't post the form, unless confirmed
             if (confirm('Tem certeza que quer excluir este Militar?')) {

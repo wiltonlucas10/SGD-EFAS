@@ -123,7 +123,7 @@ return [
     |
     */
 
-    'sidebar_mini' => true,
+    'sidebar_mini' => true, //STI 2024
     'sidebar_collapse' => true,
     'sidebar_collapse_auto_size' => false,
     'sidebar_collapse_remember' => false,
@@ -408,7 +408,21 @@ return [
           'can'        => 'tutoriais',
           'route'      => 'tutoriais',
           'icon'       => 'fas fa-question'
-      ]
+      ],
+      [
+            'text'    => 'Justiça e Disciplina',
+            'icon'    => 'fas fa-balance-scale',
+            'can'     => 'exportar-csv-justica',
+            'submenu' => 
+            [
+                [
+                    'icon' => 'fas fa-download',
+                    'text' => 'Gerar CSV',
+                    'route'   => 'gerar-csv-justica',
+                    'can'  => 'exportar-csv-justica'
+                ]               
+            ]
+       ]
     ],
 
     /*

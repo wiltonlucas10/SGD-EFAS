@@ -29,7 +29,7 @@
           <div class="card-body">
             <div class="row">
               <div class="col-md-6 col-s-12 text"><strong>Data:</strong> {{ $fato->data_hora->format('d/m/Y H:i') }}</div>
-              <div class="col-md-6 col-s-12 text"><strong>Tipo de Fato:</strong> <span>{{ $fato->tipo_fato->titulo }}</span>  @can('editar-cfa-despachada')<a href="{{ route('edit-fato', $fato->id ) }}" class="btn btn-primary float-right"> <i class="fas fa-edit"></i></a>@endcan </div>
+              <div class="col-md-6 col-s-12 text"><strong>Tipo de Fato:</strong> <span>{{ $fato->tipo_fato->titulo }}</span>  @can('editar-cfa-despachada') <a href="{{ route('edit-fato', $fato->id ) }}" class="btn btn-primary float-right"> <i class="fas fa-edit"></i></a>@endcan </div>
             </div>
             <div class="row">
               <div class="col-md-6 col-s-12 text"><strong>Comunicado:</strong> {{ $fato->comunicado->nome_completo }}, {{ $fato->comunicado->pgrad->sigla }} </div>
@@ -53,7 +53,7 @@
 
             <div class="row">
               <div class="col-md-12 col-s-12 text"><hr> </div>
-              <div class="col-md-6 col-s-12 text"><strong>Status: </strong>{{ $fato->status->titulo }}
+              <div class="col-md-12 col-s-12 text"><strong>Status: </strong>{{ $fato->status->titulo }}
                 @if($fato->status->id == 6 && $fato->matricula_aac != null && Carbon\Carbon::parse($fato->matricula_aac->aac->data_hora) < Carbon\Carbon::parse(now()))
                 paga &nbsp;
                   @can('read-aac')
@@ -82,14 +82,14 @@
               <div class="col-md-6 col-s-12 text"><strong>Data despacho: </strong>{{ $fato->data_despacho->format('d/m/Y H:i') }}</div>
               @endif
               @if($fato->pergunta_comunicante != null)
-                <div class="col-md-6 col-s-12 text"><strong>Pergunta comunicante: </strong>{{ $fato->pergunta_comunicante }}</div>
-                <div class="col-md-6 col-s-12 text"><strong>Resposta ao comunicante: </strong>{{ $fato->resposta_comunicante }}</div>
+                <div class="col-md-12 col-s-12 text"><strong>Pergunta comunicante: </strong>{{ $fato->pergunta_comunicante }}</div>
+                <div class="col-md-12 col-s-12 text"><strong>Resposta ao comunicante: </strong>{{ $fato->resposta_comunicante }}</div>
 
               @endif
 
               @if($fato->pergunta_comunicado != null)
-                <div class="col-md-6 col-s-12 text"><strong>Pergunta comunicado: </strong>{{ $fato->pergunta_comunicado }}</div>
-                <div class="col-md-6 col-s-12 text"><strong>Resposta ao comunicado: </strong>{{ $fato->resposta_comunicado }}</div>
+                <div class="col-md-12 col-s-12 text"><strong>Pergunta comunicado: </strong>{{ $fato->pergunta_comunicado }}</div>
+                <div class="col-md-12 col-s-12 text"><strong>Resposta ao comunicado: </strong>{{ $fato->resposta_comunicado }}</div>
               @endif
             </div>
 

@@ -18,18 +18,6 @@
         @csrf
         <input type="hidden" name="curso" value="{{ $curso }}">
         <div class="row">
-
-
-          <!-- <div class="col-sm-12 col-md-2">
-            <div class="form-group">
-              <label for="data_inicio">Tipo fato: </label>
-              <select class="form-control" name="tipo_fato">
-                <option value="1">Positivo</option>
-                <option value="2">Negativo</option>
-              </select>
-            </div>
-          </div> -->
-
           <div class="col-sm-12 col-md-2">
             <div class="form-group">
               <label for="data_inicio">Data inicial: </label>

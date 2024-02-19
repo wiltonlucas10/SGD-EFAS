@@ -237,7 +237,9 @@ Route::group(['prefix' => 'viagens', 'middleware' => ['auth']], function(){
   Route::get('/destino/{id}', 'ViagemController@destino')->name('destino-viagem');
   Route::get('/retorno/{id}', 'ViagemController@retorno')->name('retorno-viagem');
   Route::get('/solicitar', 'ViagemController@solicitar')->name('new-viagem');
+  
   Route::get('/pdf/{id}', 'ViagemController@getPDF')->name('pdf-viagem');
+
   Route::post('/', 'ViagemController@store')->name('store-viagem');
   Route::post('/destino/{id}', 'ViagemController@store_destino')->name('store-destino');
   Route::post('/retorno/{id}', 'ViagemController@store_retorno')->name('store-retorno');
@@ -394,13 +396,22 @@ Route::group(['prefix' => 'imports', 'middleware' => ['auth']], function(){
   Route::get('/pelotoes', 'ImportController@pelotoesForm')->name('import-pelotoes');
 
 });
+
 Route::group(['prefix' => 'mapa_carga', 'middleware' => ['auth']], function(){
 
   Route::get('/', 'MCItemController@index')->name('mapa-carga');
 
 });
+
 Route::group(['prefix' => 'tutorial', 'middleware' => ['auth']], function(){
 
   Route::get('/', 'TutorialController@index')->name('tutoriais');
+
+});
+
+Route::group(['prefix' => 'justicadisciplina', 'middleware' => ['auth']], function(){
+
+  //Route::get('/', 'JusticaDisciplinaController@exportCSV')->name('exportar-csv-justica');
+  Route::get('/', 'JusticaDisciplinaController@gerarCSV')->name('gerar-csv-justica');
 
 });

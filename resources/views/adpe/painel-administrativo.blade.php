@@ -17,7 +17,7 @@
   <div class="col-12 col-sm-6 col-md-3">
     <a href="{{ route('adpe-campos') }}">
       <div class="info-box">
-        <span class="info-box-icon elevation-1" style="background-color:#1b5e20;color:#FFF">  <i class="fas fa-list"></i></i></span>
+        <span class="info-box-icon elevation-1 box-icones" style="background-color:#1b5e20;color:#FFF">  <i class="fas fa-list"></i></i></span>
 
         <div class="info-box-content">
           <span class="info-box-text">Itens Avaliados</span>
@@ -37,7 +37,7 @@
   <div class="col-12 col-sm-6 col-md-3">
     <a href="{{ route('adpe-settings') }}">
       <div class="info-box">
-        <span class="info-box-icon elevation-1" style="background-color:#616161 ;color:#FFF">  <i class="fas fa-cog"></i></i></span>
+        <span class="info-box-icon elevation-1 box-icones" style="background-color:#616161 ;color:#FFF">  <i class="fas fa-cog"></i></i></span>
 
         <div class="info-box-content">
           <span class="info-box-text">Configurações</span>

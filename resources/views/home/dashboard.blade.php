@@ -20,7 +20,7 @@
       <div class="col-12">
         <div class="card card-success">
           <div class="card-header">
-            <h3 class="card-title">Maiores lançamentos de CFAs - TOP 10</h3>
+            <h3 class="card-title">MAIORES LANÇAMENTOS DE CFAS - TOP 10</h3>
 
             <div class="card-tools">
               <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus"></i>
@@ -49,14 +49,11 @@
       @include('charts.js')
     @endCan
 
-
-
-
     <!-- Grafico sargentos -->
     <div class="col-12">
       <div class="card card-success">
         <div class="card-header" >
-          <h3 class="card-title">Fatos acadêmicos por turmas (Últimos 30 dias)</h3>
+          <h3 class="card-title">FATOS ACADÊMICOS POR TURMAS (ÚLTIMOS 30 DIAS)</h3>
 
           <div class="card-tools">
             <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus"></i>

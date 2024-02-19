@@ -5,10 +5,10 @@
   <!-- Inicio Militares -->
   <div class="col-12 col-sm-6 col-md-3">
       <div class="info-box">
-        <span class="info-box-icon bg-primary elevation-1">  <i class="fas fa-users"></i></span>
+        <span class="info-box-icon bg-primary elevation-1 box-icones">  <i class="fas fa-users"></i></span>
 
         <div class="info-box-content">
-          <span class="info-box-text">Militares</span>
+          <span class="info-box-text">MILITARES</span>
           <span class="info-box-number">
             {{ $militares->count() }}
             <small>cadastrados</small>
@@ -23,10 +23,10 @@
   <!-- Inicio Positivas -->
   <div class="col-12 col-sm-6 col-md-3">
       <div class="info-box">
-        <span class="info-box-icon bg-success elevation-1">  <i class="fas fa-thumbs-up"></i></span>
+        <span class="info-box-icon bg-success elevation-1 box-icones">  <i class="fas fa-thumbs-up"></i></span>
 
         <div class="info-box-content">
-          <span class="info-box-text">Positivas</span>
+          <span class="info-box-text">POSITIVAS</span>
           <span class="info-box-number">
             <?php
               $positivas = 0;
@@ -46,10 +46,10 @@
   <!-- Inicio Negativas -->
   <div class="col-12 col-sm-6 col-md-3">
       <div class="info-box">
-        <span class="info-box-icon bg-danger elevation-1">  <i class="fas fa-thumbs-down"></i></span>
+        <span class="info-box-icon bg-danger elevation-1 box-icones">  <i class="fas fa-thumbs-down"></i></span>
 
         <div class="info-box-content">
-          <span class="info-box-text">Negativas</span>
+          <span class="info-box-text">NEGATIVAS</span>
           <span class="info-box-number">
             <?php
               $negativas = 0;
@@ -70,10 +70,10 @@
   <!-- Inicio Negativas -->
   <div class="col-12 col-sm-6 col-md-3">
       <div class="info-box">
-        <span class="info-box-icon bg-secondary elevation-1">  <i class="fas fa-list"></i></span>
+        <span class="info-box-icon bg-secondary elevation-1 box-icones">  <i class="fas fa-list"></i></span>
 
         <div class="info-box-content">
-          <span class="info-box-text">Score</span>
+          <span class="info-box-text">SCORE</span>
           <span class="info-box-number">
             <?php
               echo ($positivas) - ($negativas *2);

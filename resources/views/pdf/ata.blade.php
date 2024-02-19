@@ -109,6 +109,7 @@ footer {
                 </p>
             </div>
         </div>
+
         <div style="clear: both;"></div>
 
         <div>
@@ -142,4 +143,5 @@ footer {
                 <p class="pBottom"><span class="spanHeader">{{$redator->nome}}, {{$redator->militar->pgrad->sigla}} PM  - {{$redator->nro_policia}}</span><br><strong>Redator da Ata</strong></p>
             </div>
         </div>
+    </div>
 </body>
