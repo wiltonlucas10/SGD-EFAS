@@ -176,9 +176,9 @@
                      <div class="row">
                        <div class="col-12">
                          @can('militar-manager')
-                          <a href="{{ route('editar-militar', $militar->id )}}" class="btn btn-default float-right" style="margin-bottom:10px" data-toggle="tooltip" data-placement="top" title="Editar dados"> Editar dados <i class="fas fa-edit"></i></a>
+                          <a href="{{ route('editar-militar', $militar->id )}}" class="btn btn-primary float-right" style="margin-bottom:10px" data-toggle="tooltip" data-placement="top" title="Editar dados"> Editar dados <i class="fas fa-edit"></i></a>
                          @else
-                          <a href="Javascript:void(0)" class="btn btn-default float-right editar-fichaPessoal" style="margin-bottom:10px" data-toggle="tooltip" data-placement="top" title="Editar dados"> Editar dados <i class="fas fa-edit"></i></a>
+                          <a href="Javascript:void(0)" class="btn btn-primary float-right editar-fichaPessoal" style="margin-bottom:10px" data-toggle="tooltip" data-placement="top" title="Editar dados"> Editar dados <i class="fas fa-edit"></i></a>
                          @endcan
                        </div>
                      </div>
@@ -645,7 +645,7 @@
                      <div class="row">
                        <div class="col-12">
 
-                          <a href="Javascript:void(0)" class="btn btn-default float-right editar-fichaPessoal" style="margin-bottom:10px" data-toggle="tooltip" data-placement="top" title="Editar dados"> Editar dados <i class="fas fa-edit"></i></a>
+                          <a href="Javascript:void(0)" class="btn btn-primary float-right editar-fichaPessoal" style="margin-bottom:10px" data-toggle="tooltip" data-placement="top" title="Editar dados"> Editar dados <i class="fas fa-edit"></i></a>
 
                        </div>
                      </div>
@@ -757,7 +757,7 @@
                        <input type="hidden" name="dados_id" value="{{ $militar->dados->id }}">
                          <div class="row">
                            <div class="col-12">
-                             <a href="Javascript:void(0)" class="btn btn-default float-right editar-fichaPessoal" style="margin-bottom:10px" data-toggle="tooltip" data-placement="top" title="Editar dados"> Editar dados <i class="fas fa-edit"></i></a>
+                             <a href="Javascript:void(0)" class="btn btn-primary float-right editar-fichaPessoal" style="margin-bottom:10px" data-toggle="tooltip" data-placement="top" title="Editar dados"> Editar dados <i class="fas fa-edit"></i></a>
                            </div>
                          </div>
                                          <!-- Armamento -->

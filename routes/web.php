@@ -12,7 +12,7 @@
 */
 
 Route::get('/', function () {
-    return redirect(route('login'));
+  return redirect(route('login'));
 });
 
 Auth::routes();
@@ -32,8 +32,7 @@ Route::get('/backup', 'BackupController@index')->name('bakup')->middleware('auth
 
 
 //Users
-Route::group([ 'prefix' => 'user', 'middleware' => ['auth']], function ()
-{
+Route::group(['prefix' => 'user', 'middleware' => ['auth']], function () {
   Route::get('/', 'UserController@index')->name('users');
   Route::get('/logoff', 'UserController@logoff')->name('logoff');
   Route::get('/new', 'UserController@newUser')->name('new-user');
@@ -48,8 +47,7 @@ Route::group([ 'prefix' => 'user', 'middleware' => ['auth']], function ()
 //Fim Users
 
 //Militares
-Route::group([ 'prefix' => 'militar', 'middleware' => ['auth']], function ()
-{
+Route::group(['prefix' => 'militar', 'middleware' => ['auth']], function () {
   Route::get('/', 'MilitarController@index')->name('militars');
   Route::get('/discentes/efsd', 'MilitarController@discentes')->name('discentes-efsd');
   Route::get('/lista/discentes', 'MilitarController@discentes')->name('lista-discentes');
@@ -74,7 +72,7 @@ Route::group([ 'prefix' => 'militar', 'middleware' => ['auth']], function ()
 //Fim Militares
 
 //Roles
-Route::group(['prefix' => 'role', 'middleware' => ['auth']], function(){
+Route::group(['prefix' => 'role', 'middleware' => ['auth']], function () {
   Route::get('/', 'RoleController@index')->name('roles');
   Route::get('/new', 'RoleController@create')->name('new-role');
   Route::get('/{id}', 'RoleController@edit')->name('edit-role');
@@ -84,7 +82,7 @@ Route::group(['prefix' => 'role', 'middleware' => ['auth']], function(){
 });
 
 // Permissions
-Route::group(['prefix' => 'permission', 'middleware' => ['auth']], function(){
+Route::group(['prefix' => 'permission', 'middleware' => ['auth']], function () {
   Route::get('/', 'PermissionController@index')->name('permissions');
   Route::get('/new', 'PermissionController@create')->name('new-permission');
   Route::get('/{id}', 'PermissionController@edit')->name('edit-permission');
@@ -96,7 +94,7 @@ Route::group(['prefix' => 'permission', 'middleware' => ['auth']], function(){
 
 
 // Curso
-Route::group(['prefix' => 'curso', 'middleware' => ['auth']], function(){
+Route::group(['prefix' => 'curso', 'middleware' => ['auth']], function () {
   Route::get('/', 'CursoController@index')->name('cursos');
   Route::get('/view/{id}', 'CursoController@view')->name('view-curso');
   Route::get('/new', 'CursoController@create')->name('new-curso');
@@ -107,7 +105,7 @@ Route::group(['prefix' => 'curso', 'middleware' => ['auth']], function(){
 });
 
 // Fato - CFA
-Route::group(['prefix' => 'fato', 'middleware' => ['auth']], function(){
+Route::group(['prefix' => 'fato', 'middleware' => ['auth']], function () {
   Route::get('/', 'FatoController@index')->name('fatos');
   Route::get('/validar', 'FatoController@validar')->name('validar-fato');
   Route::get('/read-validar', 'FatoController@validar')->name('read-validar-fato');
@@ -124,7 +122,7 @@ Route::group(['prefix' => 'fato', 'middleware' => ['auth']], function(){
 });
 
 // Aacs
-Route::group(['prefix' => 'aac', 'middleware' => ['auth']], function(){
+Route::group(['prefix' => 'aac', 'middleware' => ['auth']], function () {
   Route::get('/', 'AacController@index')->name('aacs');
   Route::get('/new', 'AacController@create')->name('new-aac');
   Route::get('/new-aac-col', 'AacController@createCol')->name('new-aac-col');
@@ -149,7 +147,7 @@ Route::group(['prefix' => 'aac', 'middleware' => ['auth']], function(){
 });
 
 // Ata
-Route::group(['prefix' => 'ata', 'middleware' => ['auth']], function(){
+Route::group(['prefix' => 'ata', 'middleware' => ['auth']], function () {
   Route::get('/', 'AtaController@index')->name('atas');
   Route::get('/new', 'AtaController@create')->name('new-ata');
   Route::get('/{id}', 'AtaController@edit')->name('edit-ata');
@@ -161,7 +159,7 @@ Route::group(['prefix' => 'ata', 'middleware' => ['auth']], function(){
 });
 
 // Mensagens
-Route::group(['prefix' => 'mensagens', 'middleware' => ['auth']], function(){
+Route::group(['prefix' => 'mensagens', 'middleware' => ['auth']], function () {
   Route::get('/', 'MensagemController@index')->name('mensagens');
   Route::get('/new', 'MensagemController@create')->name('new-mensagem');
   Route::get('/{id}', 'MensagemController@edit')->name('edit-mensagem');
@@ -170,13 +168,13 @@ Route::group(['prefix' => 'mensagens', 'middleware' => ['auth']], function(){
   Route::post('/', 'MensagemController@store')->name('store-mensagem');
   Route::post('/send', 'MensagemController@send')->name('send-mensagem');
   Route::patch('/{id}', 'MensagemController@update')->name('update-mensagem');
-  
+
   Route::delete('/{id}', 'MensagemController@destroy')->name('delete-mensagem');
   Route::post('/', 'MensagemController@destroySelected')->name('delete-selected');
 });
 
 // Responsavel Pelotao
-Route::group(['prefix' => 'responsavel', 'middleware' => ['auth']], function(){
+Route::group(['prefix' => 'responsavel', 'middleware' => ['auth']], function () {
   Route::get('/', 'PelotaoController@index')->name('responsaveis');
   Route::get('/new', 'PelotaoController@create')->name('new-responsavel');
   Route::get('/{id}', 'PelotaoController@edit')->name('edit-responsavel');
@@ -187,7 +185,7 @@ Route::group(['prefix' => 'responsavel', 'middleware' => ['auth']], function(){
 });
 
 // Gráficos
-Route::group(['prefix' => 'chart', 'middleware' => ['auth']], function(){
+Route::group(['prefix' => 'chart', 'middleware' => ['auth']], function () {
 
   Route::post('/pelotoes', 'ChartsController@byPelotoes')->name('chart-pelotoes');
   Route::post('/pelotoes30Dias', 'ChartsController@byPelotoes30Dias')->name('chart-pelotoes-30d');
@@ -199,7 +197,7 @@ Route::group(['prefix' => 'chart', 'middleware' => ['auth']], function(){
 });
 
 // Turmas
-Route::group(['prefix' => 'turma', 'middleware' => ['auth']], function(){
+Route::group(['prefix' => 'turma', 'middleware' => ['auth']], function () {
 
   Route::get('/', 'PelotaoController@pelotoes')->name('turmas');
   Route::get('/{id}', 'PelotaoController@pelotao')->name('turma');
@@ -221,7 +219,7 @@ Route::group(['prefix' => 'turma', 'middleware' => ['auth']], function(){
 });
 
 // Guia de viagens
-Route::group(['prefix' => 'viagens', 'middleware' => ['auth']], function(){
+Route::group(['prefix' => 'viagens', 'middleware' => ['auth']], function () {
 
   Route::get('/', 'ViagemController@index')->name('viagens');
   Route::get('/viagem/{id}', 'ViagemController@view')->name('viagem');
@@ -237,7 +235,7 @@ Route::group(['prefix' => 'viagens', 'middleware' => ['auth']], function(){
   Route::get('/destino/{id}', 'ViagemController@destino')->name('destino-viagem');
   Route::get('/retorno/{id}', 'ViagemController@retorno')->name('retorno-viagem');
   Route::get('/solicitar', 'ViagemController@solicitar')->name('new-viagem');
-  
+
   Route::get('/pdf/{id}', 'ViagemController@getPDF')->name('pdf-viagem');
 
   Route::post('/', 'ViagemController@store')->name('store-viagem');
@@ -247,7 +245,7 @@ Route::group(['prefix' => 'viagens', 'middleware' => ['auth']], function(){
 });
 
 // Relatórios
-Route::group(['prefix' => 'relatorios', 'middleware' => ['auth']], function(){
+Route::group(['prefix' => 'relatorios', 'middleware' => ['auth']], function () {
 
   Route::get('/', 'RelatorioController@index')->name('relatorios');
 
@@ -271,7 +269,7 @@ Route::group(['prefix' => 'relatorios', 'middleware' => ['auth']], function(){
 });
 
 // PDF
-Route::group(['prefix' => 'pdf', 'middleware' => ['auth']], function(){
+Route::group(['prefix' => 'pdf', 'middleware' => ['auth']], function () {
 
   Route::get('/', 'RelatorioController@index')->name('pdf');
 
@@ -285,14 +283,14 @@ Route::group(['prefix' => 'pdf', 'middleware' => ['auth']], function(){
 });
 
 // cidades
-Route::group(['prefix' => 'cidade', 'middleware' => ['auth']], function(){
+Route::group(['prefix' => 'cidade', 'middleware' => ['auth']], function () {
 
   Route::post('/json', 'CidadeController@getJson')->name('json-cidades'); //passar estado_id via post
 
 });
 
 // Reports
-Route::group(['prefix' => 'report', 'middleware' => ['auth']], function(){
+Route::group(['prefix' => 'report', 'middleware' => ['auth']], function () {
 
   Route::get('/sugestoes', 'ReportsController@sugestoes')->name('report-sugestoes');
   Route::get('/bugs', 'ReportsController@bugs')->name('report-bugs');
@@ -303,7 +301,7 @@ Route::group(['prefix' => 'report', 'middleware' => ['auth']], function(){
 });
 
 // Ficha Pessoal
-Route::group(['prefix' => 'ficha-pessoal', 'middleware' => ['auth']], function(){
+Route::group(['prefix' => 'ficha-pessoal', 'middleware' => ['auth']], function () {
 
   Route::post('/ficha', 'MilitarController@update')->name('update-ficha');
   Route::post('/', 'DadosMilitarController@update')->name('update-ficha-pessoal');
@@ -313,7 +311,7 @@ Route::group(['prefix' => 'ficha-pessoal', 'middleware' => ['auth']], function()
 });
 
 // Avaliação de discentes
-Route::group(['prefix' => 'adpe', 'middleware' => ['auth']], function(){
+Route::group(['prefix' => 'adpe', 'middleware' => ['auth']], function () {
 
   Route::get('/', 'ADPEController@index')->name('adpes');
 
@@ -369,7 +367,7 @@ Route::group(['prefix' => 'adpe', 'middleware' => ['auth']], function(){
 });
 
 // Notification
-Route::group(['prefix' => 'notification', 'middleware' => ['auth']], function(){
+Route::group(['prefix' => 'notification', 'middleware' => ['auth']], function () {
 
   Route::get('/', 'NotificationController@index')->name('notifications');
   Route::get('/new', 'NotificationController@new')->name('new-notification');
@@ -381,9 +379,8 @@ Route::group(['prefix' => 'notification', 'middleware' => ['auth']], function(){
 
 
 Route::get('/professores', 'UserController@importProfessoresFromCSV')->name('import-professores');
-Route::group(['prefix' => 'imports', 'middleware' => ['auth']], function(){
 
-
+Route::group(['prefix' => 'imports', 'middleware' => ['auth']], function () {
   // Route::get('/professores', 'UserController@importProfessoresFromCSV')->name('import-professores');
   Route::get('/militares', 'UserController@formDiscentesFromCSV')->name('import-militares'); // Exibe
   Route::post('/militares', 'UserController@importDiscentesFromCSV')->name('import-militares'); // Exibe
@@ -397,21 +394,26 @@ Route::group(['prefix' => 'imports', 'middleware' => ['auth']], function(){
 
 });
 
-Route::group(['prefix' => 'mapa_carga', 'middleware' => ['auth']], function(){
+Route::group(['prefix' => 'mapa_carga', 'middleware' => ['auth']], function () {
 
   Route::get('/', 'MCItemController@index')->name('mapa-carga');
 
 });
 
-Route::group(['prefix' => 'tutorial', 'middleware' => ['auth']], function(){
+Route::group(['prefix' => 'tutorial', 'middleware' => ['auth']], function () {
 
   Route::get('/', 'TutorialController@index')->name('tutoriais');
 
 });
 
-Route::group(['prefix' => 'justicadisciplina', 'middleware' => ['auth']], function(){
+Route::group(['prefix' => 'justicadisciplina', 'middleware' => ['auth']], function () {
 
-  //Route::get('/', 'JusticaDisciplinaController@exportCSV')->name('exportar-csv-justica');
   Route::get('/', 'JusticaDisciplinaController@gerarCSV')->name('gerar-csv-justica');
+
+});
+
+Route::group(['prefix' => 'graficos_adm', 'middleware' => ['auth']], function () {
+
+  Route::get('/', 'GraficosAdmController@index')->name('graficos-adm');
 
 });

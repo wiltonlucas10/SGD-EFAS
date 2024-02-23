@@ -13,6 +13,7 @@ class JusticaDisciplinaController extends Controller
             SELECT U.nro_policia AS NUMERO_POLICIA, 
             F.tipo_fato_id AS TIPO,
             F.local AS LOCAL, 
+            F.data_hora AS DATA_HORA,
             F.pergunta_comunicante AS PERGUNTA, 
             F.resposta_comunicante AS RESPOSTA,
             F.observacoes AS OBSERVACOES,
@@ -36,7 +37,7 @@ class JusticaDisciplinaController extends Controller
         $output = fopen('php://temp', 'w');
 
         // Escreva o cabeçalho do CSV
-        fputcsv($output, array('NUMERO_POLICIA', 'TIPO', 'LOCAL', 'DESCRICAO', 'PERGUNTA', 'RESPOSTA', 'OBSERVACOES'));
+        fputcsv($output, array('NUMERO_POLICIA', 'TIPO', 'LOCAL', 'DATA_HORA', 'DESCRICAO', 'PERGUNTA', 'RESPOSTA', 'OBSERVACOES'));
 
         // Escreva os resultados da query no CSV
         foreach ($results as $row) {
