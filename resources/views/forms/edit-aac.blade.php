@@ -88,23 +88,25 @@
         <div class="col-12">
           <div class="form-group">
             <select name="escalados[]" class="duallistbox" multiple="multiple" required>
-              @foreach($militares->sortByDesc('qtd') as $m)
-              @if(in_array($m->id, $id_escalados))
-              <option selected value="{{ $m->fato_id }}" style="color: {{ $m->qtd > 4 ? 'red' : 'black' }}"> {{
-                $m->user->nro_policia }} - {{$m->pgrad->sigla }} {{ $m->user->nome }} - {{ $m->pelotao->titulo }} -
-                @if($m->qtd > 0)Deve {{ str_pad(($m->qtd), 2, 0, STR_PAD_LEFT) }} @endif </option>
-              @endif
+
+              @foreach($militaresEscalados->sortByDesc('qtd') as $m)
+                @if(in_array($m->id, $id_escalados))
+                <option selected value="{{ $m->fato_id }}" style="color: {{ $m->qtd > 4 ? 'red' : 'black' }}"> {{
+                  $m->user->nro_policia }} - {{$m->pgrad->sigla }} {{ $m->user->nome }} - {{ $m->pelotao->titulo }} -
+                  @if($m->qtd > 0)Deve {{ str_pad(($m->qtd), 2, 0, STR_PAD_LEFT) }} @endif </option>
+                @endif
               @endforeach
 
               @forelse($militares->sortByDesc('qtd') as $m)
-              @if(!in_array($m->id, $id_escalados))
-              <option value="{{ $m->fato_id }}" style="color: {{ $m->qtd > 4 ? 'red' : 'black' }}"> {{
-                $m->user->nro_policia }} - {{$m->pgrad->sigla }} {{ $m->user->nome }} - {{ $m->pelotao->titulo }} - Deve
-                {{ str_pad($m->qtd, 2, 0, STR_PAD_LEFT) }} </option>
-              @endif
-              @empty
-              <option value="0" disabled>Nenhum militar disponível</option>
+                @if(!in_array($m->id, $id_escalados))
+                <option value="{{ $m->fato_id }}" style="color: {{ $m->qtd > 4 ? 'red' : 'black' }}"> {{
+                  $m->user->nro_policia }} - {{$m->pgrad->sigla }} {{ $m->user->nome }} - {{ $m->pelotao->titulo }} - Deve
+                  {{ str_pad($m->qtd, 2, 0, STR_PAD_LEFT) }} </option>
+                @endif
+                @empty
+                <option value="0" disabled>Nenhum militar disponível</option>
               @endforelse
+
             </select>
           </div>
           <!-- /.form-group -->

@@ -3,6 +3,9 @@
 @section('title', 'roles')
 
 @section('content_header')
+  <div style="text-align:end; margin-right: 7px;">
+    <a href="{{ route ('home') }}" ><button class="btn btn-primary">Voltar</button></a>  
+  </div>
 
   @if ($errors->any())
     <div class="alert alert-danger">

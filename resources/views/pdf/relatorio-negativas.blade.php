@@ -121,7 +121,7 @@
   </footer>
 
   <div class="container">
-    <div class="header">
+    <!--<div class="header">
       <div class="logo-apm">
         <img src="{{ asset('img/logo-apm.png')}}" alt="">
       </div>
@@ -131,7 +131,7 @@
       <div class="logo-efsd">
         <img src="{{ asset('img/logo-efsd.png')}}" alt="">
       </div>
-    </div>
+    </div>-->
     
     <div style="clear: both;"></div>
 

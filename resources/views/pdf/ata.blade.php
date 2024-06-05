@@ -97,7 +97,7 @@ footer {
 
 
     <div class="container">
-        <div class="header">
+        <!--<div class="header">
             <div class="logo-pmmg">
                 <img src="{{ asset('img/logo-pmmg.png')}}" alt="">
             </div>
@@ -108,7 +108,7 @@ footer {
                     <br> Escola de Formação de Soldados
                 </p>
             </div>
-        </div>
+        </div>-->
 
         <div style="clear: both;"></div>
 

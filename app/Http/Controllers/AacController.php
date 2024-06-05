@@ -13,30 +13,37 @@ use App\MatriculaAac;
 use App\Mensagem;
 use App\ResponsavelPelotao;
 use App\HistoricoFato;
+use Carbon\Carbon;
 
 class AacController extends Controller
 {
   public function index(Request $request)
   {
-    if (Gate::denies('read-aac'))
+    if (Gate::denies('read-aac')) {
       abort(403, 'Unauthorized');
+    }
+
     $rota = 'aacs';
 
-    //Seleciona o curso que o militar está ligado, se não estiver ligado a nenhum curso mostra o formulario para selecionar o curso desejado
+    // Seleciona o curso que o militar está ligado, se não estiver ligado a nenhum curso mostra o formulário para selecionar o curso desejado
     $user = Auth::user();
-    if ($user->militar != null && $user->militar->curso_id != null) { //para liberar acesso a todos os cursos o militar nao deve estar ligado a nenhum curso, ou seja na tabela militar coluna curso_id = null;
-      $curso = $user->militar->curso_id;
-    } else {
-      $curso = $request->curso;
-    }
+    $curso = $user->militar->curso_id ?? $request->curso;
+
     if ($curso == null) {
       return view('util/curso_select', compact('rota'));
     }
 
+    // Seleciona os militares com pgrad_id 18 e curso_id correspondente
+    $militares = Militar::select('militars.id', 'users.nome', 'users.nro_policia')
+      ->join('users', 'militars.user_id', '=', 'users.id')
+      ->where('militars.pgrad_id', 18)
+      ->where('militars.curso_id', $curso)
+      ->get();
 
+    // Seleciona os aacs do curso específico
     $aacs = Aac::where('curso_id', $curso)->orderBy('id', 'desc')->get();
 
-    return view('aac.aacs', compact('aacs'));
+    return view('aac.aacs', compact('aacs', 'militares'));
   }
 
   public function listaDevendo()
@@ -51,11 +58,10 @@ class AacController extends Controller
       }
     }
 
-    if (!isset($pelotoes))
-    {
+    if (!isset($pelotoes)) {
       $pelotoes = [];
     }
-      
+
     $fatosDevendoAac = Fato::selectRaw('fatos.id, fatos.data_hora, fatos.comunicado_id')
       ->join('militars', 'fatos.comunicado_id', '=', 'militars.id')
       ->leftJoin('matricula_aacs', 'fatos.id', '=', 'matricula_aacs.fato_id')
@@ -227,7 +233,7 @@ class AacController extends Controller
       ->leftjoin('matricula_aacs', 'fatos.id', '=', 'matricula_aacs.fato_id')
       ->where('status_fato_id', 6)
       ->where('tipo_fato_id', 2)
-      ->where('pelotaos.curso_id', '=', $curso) //TESTE
+      ->where('pelotaos.curso_id', '=', $curso)
       ->whereRaw('matricula_aacs.id is null') //SE Não foi matriculado ou se a matricula foi cancelada
       ->groupBy('user_id')
       ->get();
@@ -237,13 +243,12 @@ class AacController extends Controller
       ->join('fatos', 'fatos.comunicado_id', '=', 'militars.id')
       ->join('pelotaos', 'militars.pelotao_id', '=', 'pelotaos.id')
       ->join('matricula_aacs', 'fatos.id', '=', 'matricula_aacs.fato_id')
-      ->where('pelotaos.curso_id', '=', $curso) // TESTE
+      ->where('pelotaos.curso_id', '=', $curso)
       ->where('matricula_aacs.aac_id', $id)
       ->where('matricula_aacs.deleted_at', null)
       ->groupBy('user_id')
       ->get();
 
-    // print_r ($militaresEscalados);
     // exit();
 
     $id_escalados = [];
@@ -251,6 +256,7 @@ class AacController extends Controller
       $id_escalados[] = $mat->fato->comunicado_id;
     }
     $dadosAAC->id_escalados = $id_escalados;
+    //print_r ($dadosAAC->militares->count());
     return $dadosAAC;
   }
 
@@ -270,11 +276,14 @@ class AacController extends Controller
   {
     if (Gate::denies('read-aac'))
       abort(403, 'Unauthorized');
+
     $dadosAAC = $this->getDadosAAC($id);
+
     $aac = $dadosAAC->aac;
     $militares = $dadosAAC->militares;
     $id_escalados = $dadosAAC->id_escalados;
     $militaresEscalados = $dadosAAC->militaresEscalados;
+
 
     if ($aac->status_acc_id == 1) { //se status for aberta
       return view('forms.edit-aac', compact('militares', 'aac', 'id_escalados', 'militaresEscalados'));
@@ -332,6 +341,7 @@ class AacController extends Controller
           $mat->save();
         }
       }
+
       DB::commit(); //validar as transações
       return redirect()->route('edit-aac', ['id' => $id])->with('success', 'AAC atualizada com sucesso!');
       //return redirect('/aac')->with('success', 'AAC atualizada com sucesso!');
@@ -353,7 +363,6 @@ class AacController extends Controller
     // }
 
   }
-
 
   public function abrirACC($id)
   {
@@ -486,5 +495,89 @@ class AacController extends Controller
       ], 403);
     }
 
+  }
+
+  public function aacEspecial(Request $request, $id)
+  {
+    $aacId = $request['aac_id'];
+    $militarId = $request['militar'];
+
+    $user = Auth::user();
+    $curso = $user->militar->curso_id;
+
+    $data = Carbon::now();
+
+    $militaresEscalados = Militar::selectRaw('fatos.id as fato_id, militars.nome_completo, militars.id as id, militars.user_id, militars.pgrad_id, militars.pelotao_id, matricula_aacs.id as matricula_id, matricula_aacs.funcao_pm as funcao_pm, (SELECT count(DISTINCT f.id) FROM fatos as f LEFT JOIN matricula_aacs as m ON(f.id = m.fato_id) WHERE comunicado_id = militars.id AND f.tipo_fato_id = 2 AND f.status_fato_id = 6 AND m.id is null ) as qtd')
+      ->join('fatos', 'fatos.comunicado_id', '=', 'militars.id')
+      ->join('pelotaos', 'militars.pelotao_id', '=', 'pelotaos.id')
+      ->join('matricula_aacs', 'fatos.id', '=', 'matricula_aacs.fato_id')
+      ->where('pelotaos.curso_id', '=', $curso)
+      ->where('matricula_aacs.aac_id', $aacId)
+      ->whereNull('matricula_aacs.deleted_at')
+      ->groupBy('user_id')
+      ->get();
+
+    $militarExists = $militaresEscalados->contains('id', $militarId);
+
+    if ($militarExists) {
+      return redirect()->back()->with('info', 'O militar selecionado já está escalado nessa AAC.');
+    } else {
+      DB::beginTransaction();
+      try {
+        $fato = [
+          'id' => null,
+          'comunicado_id' => $militarId,
+          'tipo_fato_id' => 2,
+          'comunicante_id' => 2000,
+          'testemunha_id' => null,
+          'data_hora' => $data,
+          'local' => 'EFSd',
+          'descricao' => 'AAC extraordinária gerada pela SAdm.',
+          'interpelacao_comunicante' => null,
+          'pergunta_comunicante' => null,
+          'resposta_comunicante' => null,
+          'observacoes' => 'Fato extraordinário gerado sob ordem da SADm.',
+          'status_fato_id' => 6,
+          'despachante_id' => 2000,
+          'data_despacho' => $data,
+        ];
+
+        DB::table('fatos')->insert($fato);
+        DB::commit();
+
+        $this->vincularAAC($aacId, $data, $militarId);
+
+        return redirect()->back()->with('success', 'Militar adicionado com sucesso!');
+      } catch (\Exception $e) {
+        DB::rollBack();
+        return redirect()->back()->with('error', 'Erro ao adicionar militar: ' . $e->getMessage());
+      }
+    }
+  }
+
+  public function vincularAAC($aacID, $data, $comunicado_id)
+  {
+    DB::beginTransaction();
+
+    $fato = Fato::where('comunicado_id', '=', $comunicado_id)
+      ->where('data_hora', '=', $data)
+      ->where('data_despacho', '=', $data)
+      ->where('descricao', '=', 'AAC extraordinária gerada pela SAdm.')
+      ->where('local', '=', 'EFSd')
+      ->where('comunicante_id', '=', 2000)
+      ->where('despachante_id', '=', 2000)
+      ->where('tipo_fato_id', '=', 2)
+      ->where('status_fato_id', '=', 6)
+      ->latest()
+      ->first();
+
+    if ($fato) {
+      $mat = new MatriculaAac();
+      $mat->fato_id = $fato->id;
+      $mat->aac_id = $aacID;
+      $mat->save();
+    }
+
+    DB::commit();
   }
 }

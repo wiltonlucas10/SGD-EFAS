@@ -133,6 +133,8 @@ Route::group(['prefix' => 'aac', 'middleware' => ['auth']], function () {
   Route::get('/pdf/{id}', 'AacController@getPDF')->name('pdf-aac');
   Route::post('/funcao_pm', 'AacController@atualizaFuncaoPM')->name('funcao-aac');
 
+  Route::post('/aacEspecial/{id}', 'AacController@aacEspecial')->name('aac-especial');
+
   Route::get('/devendo/acc', 'AacController@listaDevendo')->name('lista-devendo-aac');
   Route::get('/abonadas/acc', 'AacController@listaAbonadas')->name('lista-abonadas-aac');
   Route::post('/abonar/{id}', 'AacController@abonarAac')->name('abonar-aac');
@@ -415,5 +417,11 @@ Route::group(['prefix' => 'justicadisciplina', 'middleware' => ['auth']], functi
 Route::group(['prefix' => 'graficos_adm', 'middleware' => ['auth']], function () {
 
   Route::get('/', 'GraficosAdmController@index')->name('graficos-adm');
+
+});
+
+Route::group(['prefix' => 'turmas', 'middleware' => ['auth']], function () {
+
+  Route::get('/', 'TurmasController@index')->name('minhas-turmas');
 
 });

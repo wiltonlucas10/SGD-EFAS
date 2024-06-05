@@ -24,12 +24,7 @@ class JusticaDisciplinaController extends Controller
             LEFT JOIN fatos F ON M.id = F.comunicado_id
             WHERE F.tipo_fato_id IN (1,2) 
             AND M.curso_id = 9
-            AND F.status_fato_id IN (2,6)
-            AND (
-                    (F.tipo_fato_id = 2 AND F.descricao NOT LIKE '%fardamento%' AND F.descricao NOT LIKE'%cabelo%' AND F.descricao NOT LIKE'%amassad%' AND F.descricao NOT LIKE'%mancha%' AND F.descricao NOT LIKE'%amarrotad%' AND F.descricao NOT LIKE'%suja%' AND F.descricao NOT LIKE'%sujo%' AND F.descricao NOT LIKE'%passad%' AND F.descricao NOT LIKE'%vinco%' AND F.descricao NOT LIKE'%vestiario%')
-                    OR
-                    (F.tipo_fato_id = 1)
-                )
+            AND F.status_fato_id NOT IN (1,3,7)
             ORDER BY NUMERO_POLICIA, TIPO ASC;
         ");
 

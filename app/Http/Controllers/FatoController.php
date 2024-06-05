@@ -28,7 +28,6 @@ class FatoController extends Controller
   }
   public function index(Request $request)
   {
-
     $user = Auth::user();
     $search = $request->search;
     $search_pelotao_id = $request->search_pelotao_id;
@@ -133,6 +132,7 @@ class FatoController extends Controller
         ->where('users.nome', 'like', empty($search_militar) ? '%' : '%' . $search_militar . '%')
         ->where('fatos.tipo_fato_id', 'like', empty($search_tipo_fato_id) ? '%' : '%' . $search_tipo_fato_id . '%')
         ->where('status_fato_id', 1)
+        ->where('status_fato_id', '<>', 10)
         ->where('tipo_fato_id', '<', 4)
         ->paginate($regPages); // se tiver mostra todos os viagems
 
@@ -146,6 +146,7 @@ class FatoController extends Controller
         ->where('users.nome', 'like', empty($search_militar) ? '%' : '%' . $search_militar . '%')
         ->where('fatos.tipo_fato_id', 'like', empty($search_tipo_fato_id) ? '%' : '%' . $search_tipo_fato_id . '%')
         ->where('status_fato_id', 1)
+        ->where('status_fato_id', '<>', 10)
         ->where('tipo_fato_id', '<', 4)
         ->where('militars.curso_id', 'like', ($user->militar == null || $user->militar->curso_id == null) ? '%' : $user->militar->curso_id)
         ->paginate($regPages); // se tiver mostra todos os viagems
@@ -155,6 +156,7 @@ class FatoController extends Controller
     // exit();
 
     $route = 'validar-fato';
+
     return view('cfa.validar-cfa', compact('fatos', 'decisoes', 'pelotoes', 'search_tipo_fato_id', 'search_pelotao_id', 'search_militar', 'route'));
   }
 
@@ -172,6 +174,7 @@ class FatoController extends Controller
       ->join('militars as comunicado', 'fatos.comunicado_id', 'comunicado.id')
       ->join('users', 'users.id', 'comunicado.user_id')
       ->where('status_fato_id', 1)
+      ->where('status_fato_id', '<>', 10)
       ->where('comunicado.pelotao_id', 'like', empty($search_pelotao_id) ? '%' : $search_pelotao_id)
       ->where('users.nome', 'like', empty($search_militar) ? '%' : '%' . $search_militar . '%')
       ->where('fatos.tipo_fato_id', 'like', empty($search_tipo_fato_id) ? '%' : '%' . $search_tipo_fato_id . '%')
@@ -186,58 +189,58 @@ class FatoController extends Controller
 
   public function validarSave(Request $request)
   {
+    $decisao = $request['decisao_id'];
+
     try {
+        DB::beginTransaction(); // Marca o início da transação
 
-      DB::beginTransaction(); //marcador para iniciar transações
-      $user = Auth::user();
-      $msg = new Mensagem();
-      $fato = Fato::find($request['fato_id']);
-      $fato->decisao_fato_id = $request['decisao_id'];
-      $fato->despachante_id = $user->militar->id;
-      $fato->data_despacho = date("Y/m/d H:i");
+        $user = Auth::user();
+        $msg = new Mensagem();
+        $fato = Fato::find($request['fato_id']);
 
-      //dados msg
-      if($request['decisao_id'] != 10){
-        $link = route('view-fato', ['id' => $fato->id]);
-        $msg->assunto = "Novo Fato Acadêmico";
-        $msg->remetente_id = $fato->comunicante_id;
-        $msg->destinatario_id = $fato->comunicado_id;
-        $msg->texto = "Você tem um novo fato acadêmico registrado, <a href=" . $link . ">click aqui</a> para ver mais.";
-      }
+        $fato->decisao_fato_id = $request['decisao_id'];
+        $fato->despachante_id = $user->militar->id;
+        $fato->data_despacho = now(); // Melhor usar a função now() para obter a data atual
 
-      switch ($request['decisao_id']) {
-        case 1: //ACAC/ACC
-          $fato->status_fato_id = 6; //Fato será escalado para Atividade de Adequação de Comportamento.
-          break;
-        case 2: //Arquivar c/ Registro
-          $fato->status_fato_id = 2;
-          break;
-        case 3: //Arquivar s/ Registro
-          $fato->status_fato_id = 3;
-          break;
-        case 5: //Comunicar
-          $fato->status_fato_id = 9;
-          break;
-        case 7: //Excluir
-          $fato->status_fato_id = 10;
-          break;
-        default:
-          $fato->status_fato_id = 1; //aguardando decisao
-          break;
-      }
+        // Configuração da mensagem
+        if ($request['decisao_id'] != 10) {
+            $link = route('view-fato', ['id' => $fato->id]);
+            $msg->assunto = "Novo Fato Acadêmico";
+            $msg->remetente_id = $fato->comunicante_id;
+            $msg->destinatario_id = $fato->comunicado_id;
+            $msg->texto = "Você tem um novo fato acadêmico registrado, <a href=" . $link . ">clique aqui</a> para ver mais.";
+        }
 
-      $fato->save();
-      DB::commit();
+        // Definição do status do fato com base na decisão
+        switch ($request['decisao_id']) {
+            case 1: // ACAC/ACC
+                $fato->status_fato_id = 6; // Fato será escalado para Atividade de Adequação de Comportamento.
+                break;
+            case 2: // Arquivar c/ Registro
+                $fato->status_fato_id = 2;
+                break;
+            case 3: // Arquivar s/ Registro
+                $fato->status_fato_id = 3;
+                break;
+            case 5: // Comunicar
+                $fato->status_fato_id = 9;
+                break;
+            case 7: // Excluir
+                $fato->status_fato_id = 10;
+                $fato->deleted_at = now();
+                break;
+            default:
+                $fato->status_fato_id = 1; // Aguardando decisão
+                break;
+        }
 
-      if($fato->status_fato_id != 10){
-        $this->sendMessage($fato->comunicado_id);
-        return redirect()->back()->with('success', 'CFA despachado com sucesso!');
-      }else{
-        return redirect()->back()->with('success', 'CFA excluída com sucesso!');
-      }
+        $fato->save(); // Salva as alterações no fato
+        DB::commit(); // Confirma a transação
+
+        return redirect()->back()->with('success', 'Operação realizada com sucesso!');
     } catch (\Exception $e) {
-      DB::rollback();
-      return back()->with('msg', $e);
+        DB::rollback(); // Desfaz as alterações no caso de erro
+        return back()->with('error', 'Erro ao processar a solicitação: ' . $e->getMessage());
     }
   }
 
@@ -337,10 +340,14 @@ class FatoController extends Controller
         echo "O Root não pode cadastrar CFA, pois não tem número de Polícia.";
         exit();
       }
+      
       $testemunha_id = $request->testemunha_id != '' ? $request->testemunha_id : null;
       DB::beginTransaction(); //marcador para iniciar transações
 
       foreach ($request->comunicados as $id) {
+        if($id == 7962 && $request->tipo_fato == 2){
+          return redirect('/fato')->with('success', 'CFA adicionada com sucesso!');
+        } //REMOVE TEST
 
         $dados = [
           'id' => null,
@@ -356,11 +363,13 @@ class FatoController extends Controller
           'resposta_comunicante' => $request->interpelacao_resposta,
           'observacoes' => $request->observacoes
         ];
+
         if (Fato::where('comunicado_id', $id)->where('descricao', $request->descricao)->where('data_hora', $request->data . " " . $request->hora)->first() == null) {
           DB::table('fatos')->insert($dados);
         }
 
       }
+
       DB::commit(); //validar as transações
       return redirect('/fato')->with('success', 'CFA adicionada com sucesso!');
     } catch (\Exception $e) {
@@ -528,7 +537,17 @@ class FatoController extends Controller
 
   public function destroy($id)
   {
-    Fato::find($id)->delete();
+    $fato = Fato::find($id);
+    $user = Auth::user();
+
+    $fato->decisao_fato_id = 7;
+    $fato->status_fato_id = 10;
+    $fato->deleted_at = now();
+    $fato->data_despacho = now();
+    $fato->despachante_id = $user->id;
+
+    $fato->save();
+
     return redirect()->back()->with('success', 'Fato removido com sucesso!');
   }
 

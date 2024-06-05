@@ -5,11 +5,14 @@
 @section('content2')
     @can('dashboard-coordenador')
       <!-- Grafico sargentos -->
+      <div style="text-align:end; margin-bottom: 1em; margin-right: 7px;">
+        <a href="{{ route ('home') }}" ><button class="btn btn-primary">Voltar</button></a>  
+      </div>
+
       <div class="col-12">
         <div class="card card-success">
           <div class="card-header">
             <h3 class="card-title">MAIORES LANÇAMENTOS DE CFAS - TOP 10</h3>
-
             <div class="card-tools">
               <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus"></i>
               </button>
