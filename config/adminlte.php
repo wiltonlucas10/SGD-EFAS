@@ -30,7 +30,7 @@ return [
     |
     */
 
-    'use_ico_only' => false,
+    'use_ico_only' => true,
     'use_full_favicon' => false,
 
     /*
@@ -45,8 +45,8 @@ return [
     |
     */
 
-    'logo' => '<b>SGD - EFSD</b>',
-    'logo_img' => 'img/logo_efsd_r.png',
+    'logo' => '<b>SGD - EFAS</b>',
+    'logo_img' => 'img/brasao_sgd.png',
     'logo_img_class' => 'brand-image  elevation-0',
     'logo_img_xl' => null,
     'logo_img_xl_class' => 'brand-image-xs',
@@ -208,221 +208,241 @@ return [
     */
 
     'menu' => [
-      [
-          'text'        => 'Início',
-          'url'         => 'home',
-          'icon'        => 'fas fa-home',
-      ],
-      [
-          'key' =>'menu-cfa',
-          'text'        => 'CFA',
-          'url'         => 'admin/pages',
-          'icon'        => 'fas fa-exclamation',
-          'can'     => 'read-fato',
-          'submenu' => [
-              [
-                  'text' => 'Cadastrar',
-                  'route'   => 'new-fato',
-                  'can'  => 'create-fato',
-                  'icon' => 'fas fa-plus'
-              ],
-              [
-                  'text' => 'Listar',
-                  'route'   => 'fatos',
-                  'can'  => 'read-fato',
-                  'icon' => 'fas fa-clipboard-list'
-              ],
-              [
-                  'text' => 'Validar minhas Turmas',
-                  'route'   => 'validar-fato',
-                  'can'  => 'validar-fato',
-                  'icon' => 'fas fa-check'
-              ],
-              [
-                  'text' => 'Validar de todos os CAs',
-                  'route'   => 'validar-fato-cas',
-                  'can'  => 'validar-fato-cas',
-                  'icon' => 'fas fa-check-double'
-              ],
-              [
-                  'text' => 'Lista de AAC Abonadas',
-                  'route'   => 'lista-abonadas-aac',
-                  'can'  => 'read-aac-abonadas',
-                  'icon' => 'far fa-times-circle'
-              ],
-
-          ],
-      ],
-      [
-          'text' => 'Abonar AAC',
-          'can'  => 'abonar-aac',
-          'icon' => 'fas fa-times-circle',
-          'route'   => 'lista-devendo-aac'
-      ],
-      [
-          'text' => 'Discentes',
-          'route' => 'lista-discentes',
-          'icon' => 'fas fa-user-friends',
-          'can' => 'read-discentes'
-      ],
-      [
-        'icon' => 'fas fa-users',
-        'text' => 'Turmas',
-        'route'   => 'turmas',
-        'can'  => 'ver-todas-turmas'
-      ],
-      [
-          'text'    => 'AAC',
-          'icon'    => 'fas fa-clipboard',
-          'can'     => 'read-aac',
-          'submenu' => [
-              [
-                  'icon' => 'fas fa-plus',
-                  'text' => 'Cadastrar',
-                  'route'   => 'new-aac',
-                  'can'  => 'create-aac'
-              ],
-              [
-                  'icon' => 'fas fa-clipboard-list',
-                  'text' => 'Listar',
-                  'route'   => 'aacs',
-                  'can'  => 'read-aac'
-              ],
-          ],
-      ],
-      [
-          'text'        => 'Viagens',
-          'url'         => 'admin/pages',
-          'icon'        => 'fas fa-map-marked-alt',
-          'submenu'    => [
-            [
-              'text' => 'Listar',
-              'can'   => 'validar-viagem', //ver viagens que eu validei
-              'route' =>  'viagens',
-              'icon' => 'fas fa-folder-open'
+        [
+            'text' => 'Início',
+            'url' => 'home',
+            'icon' => 'fas fa-home',
+        ],
+        [
+            'key' => 'menu-cfa',
+            'text' => 'CFA',
+            'url' => 'admin/pages',
+            'icon' => 'fas fa-exclamation',
+            'can' => 'read-fato',
+            'submenu' => [
+                [
+                    'text' => 'Cadastrar',
+                    'route'   => 'new-fato',
+                    'can'  => 'create-fato',
+                    'icon' => 'fas fa-plus'
+                ],
+                [
+                    'text' => 'Listar',
+                    'route' => 'fatos',
+                    'can'  => 'read-fato',
+                    'icon' => 'fas fa-clipboard-list'
+                ],
+                [
+                    'text' => 'Validar Fatos Acadêmicos',
+                    'route' => 'validar-fato',
+                    'can'  => 'validar-fato',
+                    'icon' => 'fas fa-check-double'
+                ],
+                // [
+                //     'text' => 'Validar de todos os CAs',
+                //     'route' => 'validar-fato-cas',
+                //     'can'  => 'validar-fato-cas',
+                //     'icon' => 'fas fa-check-double'
+                // ],
+                [
+                    'text' => 'Lista de CFAs Abonadas',
+                    'route' => 'lista-abonadas-aac',
+                    'can'  => 'read-aac-abonadas',
+                    'icon' => 'far fa-times-circle'
+                ],
             ],
-            [
-              'text' => 'Validar viagens',
-              'can'   => 'validar-viagem',
-              'route' =>  'validar-viagens',
-              'icon' => 'far fa-calendar-check'
-            ],
-            [
-              'text' => 'Validar todas as Viagens',
-              'can'   => 'validar-viagem',
-              'route' =>  'validar-viagens-todas',
-              'icon' => 'far fa-calendar-check'
-            ],
-            [
-              'text'  => 'Solicitar Viagem',
-              'can'   => 'solicitar-viagem',
-              'route' =>  'new-viagem',
-              'icon' => 'fas fa-car-side'
-            ],
-            [
-              'text' => 'Minhas solicitações',
-              'can'   => 'solicitar-viagem',
-              'route' =>  'viagens',
-              'icon' => 'fas fa-folder-open'
-            ]
-          ]
-      ],
-      [
-          'text'       => 'Relatórios',
-          'key'        => 'menu-relatorios',
-          'icon'       => 'fas fa-file-alt',
-          'can'        =>  'read-relatorios',
-          'submenu'    => [
-            [
-              'text' => 'Total Pos e Neg p/ discente',
-              // 'can'   => 'relatorio-positivas',
-              'route' =>  'relatorio-positivas',
-              'icon' => ''
-            ],
-            [
-              'text' => 'Fatos por discente',
-              // 'can'   => 'relatorio-fatos-discente',
-              'route' =>  'relatorio-fatos-discente',
-              'icon'  => '',
-            ],
-            [
-              'text' => 'CFAs por Sargentos',
-              'can'   => 'relatorio-cfas-monitores',
-              'route' =>  'relatorio-cfas-monitores',
-              'icon'  => '',
-            ]
-          ]
-      ],
-      [
-            'text'    => 'Atas',
-            'icon'    => 'fas fa-clipboard',
-            'can'     => 'read-ata',
-            'submenu' => 
-            [
+        ],
+        
+        [
+            'text' => 'Discentes',
+            'route' => 'lista-discentes',
+            'icon' => 'fas fa-user-friends',
+            'can' => 'read-discentes'
+        ],
+        [
+            'icon' => 'fas fa-users',
+            'text' => 'Pelotões',
+            'route' => 'turmas',
+            'can'  => 'ver-todas-turmas'
+        ],
+        [
+            'text' => 'ACAc',
+            'icon' => 'fas fa-clipboard',
+            'can' => 'read-aac',
+            'submenu' => [
                 [
                     'icon' => 'fas fa-plus',
                     'text' => 'Cadastrar',
-                    'route'   => 'new-ata',
-                    'can'  => 'create-ata'
+                    'route' => 'new-aac',
+                    'can'  => 'create-aac'
                 ],
                 [
                     'icon' => 'fas fa-clipboard-list',
                     'text' => 'Listar',
-                    'route'   => 'atas',
-                    'can'  => 'read-ata'
+                    'route' => 'aacs',
+                    'can'  => 'read-aac'
+                ],
+                // [
+                //     'text' => 'Abonar ACAc',
+                //     'can'  => 'abonar-aac',
+                //     'icon' => 'fas fa-times-circle',
+                //     'route' => 'lista-devendo-aac'
+                // ],
+                [
+                    'text' => 'Discentes c/ ACAc',
+                    'can'  => 'read-aac',
+                    'icon' => 'fas fa-file-pdf',
+                    'route' => 'pdf-devendo-acac',
+                    'target' => '_blank',
+                ]
+
+            ],
+        ],
+        [
+            'text' => 'Viagens',
+            'url' => 'admin/pages',
+            'icon' => 'fas fa-map-marked-alt',
+            'can' => 'viagem-acesso',
+            'submenu' => [
+                [
+                  'text' => 'Listar',
+                  'can' => 'validar-viagem',
+                  'route' =>  'viagens',
+                  'icon' => 'fas fa-folder-open'
+                ],
+                [
+                  'text' => 'Validar viagens',
+                  'can' => 'validar-viagem',
+                  'route' =>  'validar-viagens',
+                  'icon' => 'far fa-calendar-check'
+                ],
+                // [
+                //   'text' => 'Validar todas as Viagens',
+                //   'can' => 'validar-viagem',
+                //   'route' =>  'validar-viagens-todas',
+                //   'icon' => 'far fa-calendar-check'
+                // ],
+                [
+                  'text' => 'Solicitar Viagem',
+                  'can' => 'solicitar-viagem',
+                  'route' =>  'new-viagem',
+                  'icon' => 'fas fa-car-side'
+                ],
+                [
+                  'text' => 'Minhas solicitações',
+                  'can' => 'solicitar-viagem',
+                  'route' =>  'viagens',
+                  'icon' => 'fas fa-folder-open'
+                ]
+            ]
+        ],
+        [
+            'text' => 'Relatórios',
+            'key' => 'menu-relatorios',
+            'icon' => 'fas fa-file-alt',
+            'can' =>  'read-relatorios',
+            'submenu' => [
+                [
+                  'text' => 'Painel Geral FA',
+                  // 'can'   => 'relatorio-positivas',
+                  'route' => 'relatorio-positivas',
+                  'icon' => 'fa fa-list'
+                ],
+                [
+                  'text' => 'Painel de Negativas',
+                  // 'can'   => 'relatorio-positivas',
+                  'route' => 'relatorio-negativas',
+                  'icon' => 'fa fa-minus-circle'
+                ],
+                [
+                  'text' => 'Fatos por discente',
+                  // 'can'   => 'relatorio-fatos-discente',
+                  'route' => 'relatorio-fatos-discente',
+                  'icon'  => 'fa fa-address-card',
+                ],
+                [
+                  'text' => 'CFAs por Sargentos',
+                  'can' => 'relatorio-cfas-monitores',
+                  'route' => 'relatorio-cfas-monitores',
+                  'icon' => 'fa fa-address-book',
+                ],
+                [
+                    'text' => 'Relatório de viagens',
+                    'can' => 'viagem-acesso',
+                    'route' => 'relatorio-viagens',
+                    'icon' => 'fa fa-suitcase',
+                ]
+            ]
+        ],
+        [
+            'text' => 'Atas',
+            'icon' => 'fas fa-clipboard',
+            'can' => 'read-ata',
+            'submenu' => [
+                [
+                    'icon' => 'fas fa-plus',
+                    'text' => 'Cadastrar',
+                    'route' => 'new-ata',
+                    'can' => 'create-ata'
+                ],
+                [
+                    'icon' => 'fas fa-clipboard-list',
+                    'text' => 'Listar',
+                    'route' => 'atas',
+                    'can' => 'read-ata'
                 ]              
             ]
-      ],
-      [
-          'text'       => 'Alterar Senha',
-          'url'      => 'home/settings',
-          'icon'       => 'fas fa-unlock-alt'
-      ],
-      [
-          'text'       => 'Sair',
-          'route'      => 'logoff',
-          'icon'       => 'fas fa-power-off',
-          'key'        => 'menu-logoff'
-      ],
-      [
-          'text'       => 'Área de atividade P3',
-          'icon'       => 'fas fa-user-cog',
-          'can'        =>  'read-gde',
-          'submenu'    => [
-            [
-              'text' => 'GDE',
-              'can'   => 'gestao-gde',
-              'route' =>  'adpes',
-              'icon' => 'fas fa-chart-line'
-            ],
-            [
-              'text' => 'Avaliação de fatos',
-              'can'   => 'avaliar-fatos-gde',
-              'route' =>  'avaliar-fatos-gde',
-              'icon' => 'fas fa-check'
-            ],
-          ]
-      ],
-      [
-          'text'       => 'Tutoriais',
-          'can'        => 'tutoriais',
-          'route'      => 'tutoriais',
-          'icon'       => 'fas fa-question'
-      ],
-      [
-            'text'    => 'Justiça e Disciplina',
-            'icon'    => 'fas fa-balance-scale',
-            'can'     => 'exportar-csv-justica',
-            'submenu' => 
-            [
+        ],
+        [
+            'text' => 'Área de atividade P3',
+            'icon' => 'fas fa-user-cog',
+            'can' => 'read-gde',
+            'submenu' => [
+                [
+                    'text' => 'GDE',
+                    'can' => 'gestao-gde',
+                    'route' =>  'adpes',
+                    'icon' => 'fas fa-chart-line'
+                ],
+                [
+                  'text' => 'Avaliação de fatos',
+                  'can' => 'avaliar-fatos-gde',
+                  'route' =>  'avaliar-fatos-gde',
+                  'icon' => 'fas fa-check'
+                ],
+            ]
+        ],
+        [
+            'text' => 'Justiça e Disciplina',
+            'icon' => 'fas fa-balance-scale',
+            'can' => 'exportar-csv-justica',
+            'submenu' => [
+            
                 [
                     'icon' => 'fas fa-download',
                     'text' => 'Gerar CSV',
-                    'route'   => 'gerar-csv-justica',
+                    'route' => 'gerar-csv-justica',
                     'can'  => 'exportar-csv-justica'
                 ]               
             ]
-       ]
+       ],
+       [
+            'text' => 'Tutoriais',
+           // 'can' => 'tutoriais',
+            'route' => 'tutoriais',
+            'icon' => 'fas fa-question'
+        ],
+        [
+            'text' => 'Alterar Senha',
+            'url' => 'home/settings',
+            'icon' => 'fas fa-unlock-alt'
+        ],
+        [
+            'text' => 'Sair',
+            'route' => 'logoff',
+            'icon' => 'fas fa-power-off',
+            'key' => 'menu-logoff'
+        ],
     ],
 
     /*

@@ -65,7 +65,7 @@
             <div class="col-md-12">
               <div class="small-box bg-secondary">
                   <div class="inner">
-                    <h3>3<sup style="font-size: 20px"></sup></h3>
+                    <h3>2<sup style="font-size: 20px"></sup></h3>
 
                     <p>Corpo de Alunos</p>
                   </div>

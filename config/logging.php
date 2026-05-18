@@ -99,6 +99,11 @@ return [
         'emergency' => [
             'path' => storage_path('logs/laravel.log'),
         ],
+        'access_logs' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/access.log'),
+            'level' => 'info',
+        ],
     ],
 
 ];

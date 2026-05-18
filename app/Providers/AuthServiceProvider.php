@@ -25,23 +25,32 @@ class AuthServiceProvider extends ServiceProvider
      * @return void
      */
     public function boot()
-    {
-        $this->registerPolicies();
+{
+    $this->registerPolicies();
 
-        if(Schema::hasTable('permissions')){
-          $permissions = Permission::with('roles')->get();
-          // dd($permissions);
-          foreach ($permissions as $permission) {
+    if(Schema::hasTable('permissions')){
+        $permissions = Permission::with('roles')->get();
+        foreach ($permissions as $permission) {
             Gate::define($permission->name, function(User $user) use ($permission) {
-              return $user->hasPermission($permission);
+                return $user->hasPermission($permission);
             });
-          }
-
-          Gate::before(function (User $user, $permission)
-          {
-            if($user->hasAnyRoles('SuperUser'))  return true;
-          });
-
         }
+
+        // SuperUser continua liberado
+        Gate::before(function (User $user, $permission) {
+            if($user->hasAnyRoles('SuperUser')) return true;
+        });
+
+        // 🔹 Gate composto para Viagens
+        Gate::define('viagem-acesso', function(User $user) {
+            return $user->hasPermission(
+                \App\Permission::where('name', 'validar-viagem')->first()
+            ) || $user->hasPermission(
+                \App\Permission::where('name', 'solicitar-viagem')->first()
+            );
+        });
+
     }
+}
+
 }

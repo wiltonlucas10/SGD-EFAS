@@ -17,7 +17,7 @@
     <table width="100%" class="table  table-hover">
       <thead  class="bg-warning">
           <tr>
-            <th  width="90px">Status</th>
+            <th width="90px">Status</th>
             <th>Data Ida</th>
             <th>Data Retorno</th>
             <th>Destino</th>

@@ -138,11 +138,13 @@ class UserController extends Controller
       $users = User::all();
       foreach ($users as $user) {
         if($user->militar == null){
-          echo $user->nro_policia;
+          echo "Usuário não possui perfil militar vinculdo: " . $user->nro_policia;
         };
       }
+      
       return view('users', compact('users'));
     }
+
 
     public function newUser()
     {

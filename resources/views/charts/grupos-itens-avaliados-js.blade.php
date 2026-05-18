@@ -2,7 +2,7 @@
 	var barChartData2 = {
 		labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July','January', 'February', 'March', 'April', 'May', 'June', 'July'],
 		datasets: [{
-			label: 'Alfa',
+			label: 'Alferes',
 			backgroundColor: '#1a237e',
 			data: [
 				1,
@@ -21,7 +21,7 @@
 				27
 			]
 		}, {
-			label: 'Bravo',
+			label: 'Tiradentes',
 			backgroundColor: '#fbc02d',
 			data: [
 				0,
@@ -29,25 +29,6 @@
 				12,
 				34,
 				66,
-				14,
-				27,
-				0,
-				24,
-				12,
-				34,
-				66,
-				14,
-				27
-			]
-		}, {
-			label: 'Charlie',
-			backgroundColor: '#b71c1c',
-			data: [
-				0,
-				24,
-				23,
-				57,
-				0,
 				14,
 				27,
 				0,

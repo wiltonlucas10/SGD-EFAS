@@ -26,7 +26,7 @@
 			options: {
 				title: {
 					display: true,
-					text: 'VISÃO ANALÍTICA POR TURMAS'
+					text: 'VISÃO ANALÍTICA POR PELOTÕES'
 				},
 				tooltips: {
 					mode: 'index',

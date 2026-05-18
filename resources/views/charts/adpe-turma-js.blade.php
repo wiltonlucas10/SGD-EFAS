@@ -30,7 +30,7 @@
 			options: {
 				title: {
 					display: true,
-					text: 'VISÃO ANALÍTICA POR TURMA'
+					text: 'VISÃO ANALÍTICA POR PELOTÃO'
 				},
 				tooltips: {
 					mode: 'index',

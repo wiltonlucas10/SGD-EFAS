@@ -3,9 +3,6 @@
 @section('title', 'roles')
 
 @section('content_header')
-  <div style="text-align:end; margin-right: 7px;">
-    <a href="{{ route ('home') }}" ><button class="btn btn-primary">Voltar</button></a>  
-  </div>
 
   @if ($errors->any())
     <div class="alert alert-danger">
@@ -21,25 +18,37 @@
       {{ session()->get('success') }}
     </div><br />
   @endif
-  <section class="content-header">
-      <h1>
-        Funções
-      </h1>
-      <!-- <ol class="breadcrumb">
-        <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
-        <li><a href="#">Examples</a></li>
-        <li class="active">Blank page</li>
-      </ol> -->
-      <br>
-      @can('create-role')
-      <a class="btn btn-default" href="{{ route('new-role') }}">Adicionar nova Função</a>
-      @endcan
-
-  </section>
 @stop
 
 
 @section('content')
+
+
+@can('create-curso')
+<div class="row">
+  <div class="col-12 d-flex justify-content-between">
+    <a href="{{ url()->previous() }}" >
+          <button 
+            class="btn btn-primary font-weight-bold" 
+          >
+            <i class="fa fa-arrow-left mr-2"></i> Voltar
+          </button>
+    </a>
+    @can('create-role')
+    <a class="btn btn-adicionar" href="{{ route('new-role') }}">Adicionar nova Função</a>
+    @endcan
+  </div>
+</div>
+ @endcan
+<br>
+
+<div class="card" >
+    <div class="card-header bg-primary">
+    <h3 class="text-center text-uppercase font-weight-bold">
+      Local-Função
+    </h3>
+  </div>
+
     <div class="card">
       <div class="card-body">
         <table id="table-roles" class="table table-hover" width="100%">

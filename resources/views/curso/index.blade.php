@@ -23,16 +23,29 @@
 
 @section('content')
 
+@can('create-curso')
+<div class="row">
+  <div class="col-12 d-flex justify-content-between">
+    <a href="{{ url()->previous() }}" >
+          <button 
+            class="btn btn-primary font-weight-bold" 
+          >
+            <i class="fa fa-arrow-left mr-2"></i> Voltar
+          </button>
+    </a>
+    <a class="btn btn-adicionar" href="{{ route('new-curso') }}">Adicionar novo Curso</a>
+  </div>
+</div>
+ @endcan
+<br>
 
-  <h1>
-    Cursos
-  </h1>
-  <br>
-  @can('create-curso')
-  <a class="btn btn-default" href="{{ route('new-curso') }}">Adicionar novo Curso</a>
-  <br>
-  <br>
-  @endcan
+<div class="card" >
+    <div class="card-header bg-primary">
+    <h3 class="text-center text-uppercase font-weight-bold">
+      Cursos
+    </h3>
+  </div>
+  
 
   <div class="card d-none" >
 

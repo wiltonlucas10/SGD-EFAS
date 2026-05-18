@@ -11,6 +11,17 @@ class HistoricoFato extends Model
 
     public function quem()
     {
-      return $this->belongsTo('\App\User', 'user_id');
+        return $this->belongsTo('\App\User', 'user_id');
     }
+
+    public function statusAntigo()
+    {
+        return $this->belongsTo(StatusFato::class, 'antigo');
+    }
+
+    public function statusNovo()
+    {
+        return $this->belongsTo(StatusFato::class, 'novo');
+    }
+
 }

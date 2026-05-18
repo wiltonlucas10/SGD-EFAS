@@ -40,19 +40,21 @@ class Militar extends Model
     return $this->hasMany('App\Fato', 'comunicado_id')->where('status_fato_id', '<>', 3)->orderBy('data_hora', 'desc');
   }
 
+  #Modificação feita no dia 26/02/25 [Giovanelli, Alexsander]
+  #Exclui da contagem fatos que possuem status de excluído.
   public function countPositivos()
   {
-    return $this->hasMany('App\Fato', 'comunicado_id')->where('tipo_fato_id', '1')->where('status_fato_id', '<>', 1)->where('status_fato_id', '<>', 3)->count();
+    return $this->hasMany('App\Fato', 'comunicado_id')->where('tipo_fato_id', '1')->where('status_fato_id', '<>', 1)->where('status_fato_id', '<>', 3)->where('status_fato_id', '<>', 10)->count();
   }
 
   public function countNegativos()
   {
-    return $this->hasMany('App\Fato', 'comunicado_id')->where('tipo_fato_id', '2')->where('status_fato_id', '<>', 1)->where('status_fato_id', '<>', 3)->count();
+    return $this->hasMany('App\Fato', 'comunicado_id')->where('tipo_fato_id', '2')->where('status_fato_id', '<>', 1)->where('status_fato_id', '<>', 3)->where('status_fato_id', '<>', 10)->count();
   }
 
   public function countNeutros()
   {
-    return $this->hasMany('App\Fato', 'comunicado_id')->where('tipo_fato_id', '3')->where('status_fato_id', '<>', 1)->where('status_fato_id', '<>', 3)->count();
+    return $this->hasMany('App\Fato', 'comunicado_id')->where('tipo_fato_id', '3')->where('status_fato_id', '<>', 1)->where('status_fato_id', '<>', 3)->where('status_fato_id', '<>', 10)->count();
   }
 
   public function responsavel_pelotoes()
@@ -73,6 +75,7 @@ class Militar extends Model
   public function getUrlFoto()
   {
     $nro_policia = $this->user->nro_policia;
+    $nro_cortado = substr($nro_policia, 0, -1);
     if (Storage::disk('local')->exists('public/avatar/' . $nro_policia . '.jpg')) {
 
       $imagePath = 'public/avatar/' . $nro_policia . '.jpg';
@@ -83,7 +86,11 @@ class Militar extends Model
 
       //return Storage::disk('local')->url('public/avatar/'.$nro_policia.'.jpg');
     } else {
-      return asset('img/default-user-image.png');
+      // return asset("https://www.sistemaspm.mg.gov.br/smds/javax.faces.resource/
+      //   dynamiccontent.properties.xhtml;jsessionid=92445CFF4DBE79B3C9DBE96843F26CCF?ln=
+      //   primefaces&v=6.1&pfdrid=9267dae9df592c32fab2e53a0e9a5a58&pfdrt=sc&numeroServidor=
+      //   $nro_cortado&tamanho=miniatura&pfdrid_c=true");
+      return asset('img/militar.png');
     }
   }
 

@@ -22,55 +22,97 @@
 @stop
 
 @section('content')
-  <div class="card" >
-
-    <div class="card-body">
-      <div class="row">
-          @forelse(\App\Pelotao::where('titulo', 'like', '%Turma%')->get() as $p)
-          <div class="col-lg-3 col-6">
-
-            <a href="{{ route('adpe-lista-discentes', [ 'adpe_id' => $adpe->id , 'pelotao_id' => $p->id ] ) }}">
-                <div class="info-box" style="@if($p->ca != null) background-color:{{$p->ca->color}}; color: {{$p->ca->text_color!=null?$p->ca->text_color:'#000'}} @endif
-                ">
-
-                  <div class="info-box-content">
-                    <span class="info-box-text">
-                      <h3 style=" font-weight:bold;">{{ $p->titulo }}<h3></span>
-                    <!-- <span class="info-box-number">41,410</span> -->
-
-                    <!-- <div class="progress">
-                      <div class="progress-bar" style="width: 70%"></div>
-                    </div>
-                    <span class="progress-description">
-                      17 de 32
-                    </span> -->
-                  </div>
-                  <!-- /.info-box-content -->
-                </div>
-            </a>
-
-
-
-            <!-- small box -->
-            <!-- <div class="small-box bg-primary">
-              <div class="inner">
-                <h3>{{ $p->titulo }}</h3> -->
-
-                <!-- <p>Militares 32</p> -->
-              <!-- </div>
-              <div class="icon">
-                <i class="ion ion-bag"></i>
-              </div>
-              <a href="{{ route('turma', [$p->id] ) }}" class="small-box-footer">Visualizar <i class="fas fa-arrow-circle-right"></i></a>
-            </div> -->
-          </div>
-          @empty
-            <p>Nenhuma Turma cadastrada</p>
-          @endforelse
-
-      </div>
-    </div>
+<div class="row">
+  <div class="col-12 d-flex justify-content-between">
+    <a href="{{ route('adpe', $adpe->id) }}" >
+          <button 
+            class="btn btn-primary font-weight-bold" 
+          >
+            <i class="fa fa-arrow-left mr-2"></i> Voltar
+          </button>
+    </a>
   </div>
+</div>
+
+<br>
+  
+<div class="card" >
+    <div class="card-header bg-primary">
+      <h3 
+        class="
+          text-center
+          text-uppercase
+          font-weight-bold
+        "
+      >
+        pelotões
+      </h3>
+    </div>
+    <div class="card-body">
+  <div class="row">
+    @forelse(\App\Pelotao::where('titulo', 'like', '%Pelot%')->get() as $p)
+      <div 
+        class="col-lg-3 col-6" 
+        style="
+          margin-bottom:25px;
+          padding-right:0px;
+        "
+      >
+        <a href="{{ route('adpe-lista-discentes', [ 'adpe_id' => $adpe->id , 'pelotao_id' => $p->id ] ) }}">
+          <div 
+            class="botao-profundidade"
+            style="
+              @if($p->ca)
+                background-color: {{ $p->ca->color }};
+                color: {{ $p->ca->text_color ?? '#000' }};
+              @else
+                background-color: #6c757d;
+                color: #fff;
+              @endif
+              height: 150px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              box-shadow: 5px 5px 5px #CCC;
+              border-radius: 8px;
+              transition: all 0.3s ease;
+              border: 1px solid gray;
+            "
+          >
+            <span>
+              @if($p->ca)
+                <h5 
+                  style="
+                    color: white;
+                    font-weight: bold; 
+                    text-shadow: 2px 2px 5px #000;
+                    text-align: center; 
+                  "
+                >
+                  {{ $p->ca->titulo }}
+                </h5>
+              @endif
+
+              <h4 
+                style="
+                  color: white;
+                  font-weight: bold; 
+                  text-shadow: 2px 2px 5px #000;
+                  text-align: center; 
+                "
+              >
+                {{ $p->titulo }}
+              </h4>
+            </span>
+          </div>
+        </a>
+      </div>
+    @empty
+      <p>Nenhuma Turma cadastrada</p>
+    @endforelse
+  </div>
+</div>
+
 @stop
 
 @section('plugins.Datatables', true)

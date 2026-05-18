@@ -20,11 +20,11 @@
   @endif
 
   <h1>
-    Aguardando Atividades de adequação de comportamento
+    Aguardando Atividades de Complementação Acadêmica
   </h1>
   <br>
   @can('create-aac')
-  <a class="btn btn-default" href="{{ route('new-aac') }}">Adicionar nova AAC</a>
+  <a class="btn btn-default" href="{{ route('new-aac') }}">Adicionar nova ACAc</a>
   @endcan
 @stop
 
@@ -90,7 +90,7 @@
               </td>
             </tr>
           @empty
-            <p> Nenhuma AAC cadastrada.</p>
+            <p> Nenhuma ACAc cadastrada.</p>
           @endforelse
         </tbody>
       </table>

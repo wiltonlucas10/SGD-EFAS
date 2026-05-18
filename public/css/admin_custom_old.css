@@ -1,0 +1,75 @@
+/* Navegação Lateral */
+.main-sidebar {
+  background-color:  #EEE !important;
+}
+.nav-link.active{
+  background-color: #28689F !important;
+  color:#FFF !important;
+}
+.nav-treeview .nav-item .nav-link{
+  background-color: rgba(0,0,0,.1) !important;
+  color:#212529 !important;
+}
+
+.nav-treeview .nav-item .nav-link.active{
+  background-color: #b71c1c !important;
+  color:#FFF !important;
+}
+
+/* Navegação Topo */
+.main-header {
+  background-color: #74c7eb !important; 
+  background-image: linear-gradient(90deg, #74c7eb 0%, #274ee9 100%) !important;
+  /* background-color: #a08f63 !important;
+  background-image: linear-gradient(90deg, #a08f63 0%, #6e5b30 100%) !important; */
+}
+
+.main-header ul li a{
+  color: #FFFFFF !important;
+  font-size: 17px;
+}
+.user-footer a{
+  background-color: #28689F !important;
+}
+.user-header{
+  background-color: #28689F !important;
+}
+
+/*Utility*/
+.content-wrapper{
+  background-color: #EEE;
+}
+
+.btn-primary{
+  background-color: #28689F !important;
+}
+
+.bg-primary{
+  background-color: #28689F !important;
+}
+
+/* @font-face {
+    font-family: 'Rawline';
+    src: url('/fonts/Rawline/Rawline ExtraLight_22198.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Rawline';
+    src: url('/fonts/Rawline/Rawline Italic_22203.ttf') format('truetype');
+    font-weight: 400;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'Rawline';
+    src: url('/fonts/Rawline/Rawline Bold_22208.ttf') format('truetype');
+    font-weight: 400;
+    font-style: bold;
+}
+
+body {
+    font-family: 'Rawline', sans-serif;
+    font-weight: 300;
+} */

@@ -18,38 +18,57 @@
       {{ session()->get('success') }}
     </div><br />
   @endif
-  <div class="row">
-    <div class="col-sm-12 col-md-10">
-      @can('create-user')
-        <a class="btn btn-primary float-left" href="{{ route('new-notification') }}">Nova Notificação</a>
-      @endcan
+  <div class="d-flex justify-content-between">
+    <div>
+      <a 
+        class="btn btn-primary float-right" 
+        href="{{ route('home') }}"
+      >
+        <i class="fa fa-arrow-left mr-2"></i> Voltar
+      </a>
     </div>
-    <div class="col-sm-12 col-md-2 ">
-      <!-- <a class="btn btn-primary float-right" href="{{ route('notifications') }}">Voltar</a> -->
+    <div>
+      @can('create-user')
+        <a 
+          class="btn btn-primary float-left" 
+          href="{{ route('new-notification') }}"
+        >
+          Nova Notificação
+        </a>
+      @endcan
     </div>
   </div>
 @stop
 
+
+
+
 @section('content2')
   <div class="card" >
+    
+    <div class="card-header bg-primary">
+      <h4 class="text-center text-uppercase font-weight-bold">
+        Notificações
+      </h4>
+    </div>
 
     <div class="card-body">
       <table id="table-notification" class="table table-hover" width="100%">
           <thead>
             <tr>
-              <th>
+              <th class="text-center text-uppercase">
                 ID
               </th>
-              <th>
+              <th class="text-center text-uppercase">
                 Criado por
               </th>
-              <th>
+              <th class="text-center text-uppercase">
                 Para
               </th>
-              <th>
+              <th class="text-center text-uppercase">
                 Corpo da Mensagem
               </th>
-              <th>
+              <th class="text-center text-uppercase">
                 Data
               </th>
               <th>

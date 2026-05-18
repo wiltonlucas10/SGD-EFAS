@@ -30,7 +30,7 @@ return [
     |
     */
 
-    'use_ico_only' => false,
+    'use_ico_only' => true,
     'use_full_favicon' => false,
 
     /*
@@ -45,7 +45,7 @@ return [
     |
     */
 
-    'logo' => '<b>SGD - EFSD</b>',
+    'logo' => '<b>SGD</b>',
     'logo_img' => 'img/logo_efsd_r.png',
     'logo_img_class' => 'brand-image  elevation-0',
     'logo_img_xl' => null,
@@ -106,6 +106,7 @@ return [
     'classes_content_header' => 'container-fluid',
     'classes_content' => 'container-fluid',
     'classes_sidebar' => 'sidebar-light-primary elevation-4',
+    // 'classes_sidebar' => 'custom-sidebar',
     'classes_sidebar_nav' => '',
     'classes_topnav' => 'navbar-blue navbar-light',
     'classes_topnav_nav' => 'navbar-expand-md',
@@ -209,86 +210,85 @@ return [
 
     'menu' => [
       [
-          'text'        => 'Início',
-          'url'         => 'home',
-          'icon'        => 'fas fa-home',
+        'text' => 'Início',
+        'url'  => 'home',
+        'icon' => 'fas fa-home',
       ],
       [
-          'key' =>'menu-cfa',
-          'text'        => 'CFA',
-          'url'         => 'admin/pages',
-          'icon'        => 'fas fa-exclamation',
-          'can'     => 'read-fato',
-          'submenu' => [
-              [
-                  'text' => 'Cadastrar',
-                  'route'   => 'new-fato',
-                  'can'  => 'create-fato',
-                  'icon' => 'fas fa-plus'
-              ],
-              [
-                  'text' => 'Listar',
-                  'route'   => 'fatos',
-                  'can'  => 'read-fato',
-                  'icon' => 'fas fa-clipboard-list'
-              ],
-              [
-                  'text' => 'Validar minhas Turmas',
-                  'route'   => 'validar-fato',
-                  'can'  => 'validar-fato',
-                  'icon' => 'fas fa-check'
-              ],
-              [
-                  'text' => 'Validar de todos os CAs',
-                  'route'   => 'validar-fato-cas',
-                  'can'  => 'validar-fato-cas',
-                  'icon' => 'fas fa-check-double'
-              ],
-              [
-                  'text' => 'Lista de AAC Abonadas',
-                  'route'   => 'lista-abonadas-aac',
-                  'can'  => 'read-aac-abonadas',
-                  'icon' => 'far fa-times-circle'
-              ],
-
+        'key' =>'menu-cfa',
+        'text' => 'CFA',
+        'url' => 'admin/pages',
+        'icon' => 'fas fa-exclamation',
+        'can' => 'read-fato',
+        'submenu' => [
+          [
+            'text' => 'Cadastrar',
+            'route' => 'new-fato',
+            'can'  => 'create-fato',
+            'icon' => 'fas fa-plus'
           ],
+          [
+            'text' => 'Listar',
+            'route' => 'fatos',
+            'can'  => 'read-fato',
+            'icon' => 'fas fa-clipboard-list'
+          ],
+          [
+            'text' => 'Validar Fatos Acadêmicos',
+            'route' => 'validar-fato',
+            'can'  => 'validar-fato',
+            'icon' => 'fas fa-check-double'
+          ],
+          // [
+          //   'text' => 'Validar de todos os CAs',
+          //   'route' => 'validar-fato-cas',
+          //   'can'  => 'validar-fato-cas',
+          //   'icon' => 'fas fa-check-double'
+          // ],
+          [
+            'text' => 'Lista de AAC Abonadas',
+            'route' => 'lista-abonadas-aac',
+            'can'  => 'read-aac-abonadas',
+            'icon' => 'far fa-times-circle'
+          ],
+        ],
       ],
       [
-          'text' => 'Abonar AAC',
-          'can'  => 'abonar-aac',
-          'icon' => 'fas fa-times-circle',
-          'route'   => 'lista-devendo-aac'
+        'text' => 'Abonar ACAc',
+        'can'  => 'abonar-aac',
+        'icon' => 'fas fa-times-circle',
+        'route' => 'lista-devendo-aac'
       ],
       [
-          'text' => 'Discentes',
-          'route' => 'discentes-efsd',
-          'icon' => 'fas fa-user-friends',
-          'can' => 'read-discentes'
+        'text' => 'Discentes',
+        'route' => 'discentes-efas',
+        'icon' => 'fas fa-user-friends',
+        'can' => 'read-discentes'
       ],
       [
         'icon' => 'fas fa-users',
         'text' => 'Turmas',
-        'route'   => 'turmas',
+        'route' => 'turmas',
         'can'  => 'ver-todas-turmas'
       ],
       [
-          'text'    => 'AAC',
-          'icon'    => 'fas fa-clipboard',
-          'can'     => 'read-aac',
-          'submenu' => [
-              [
-                  'icon' => 'fas fa-plus',
-                  'text' => 'Cadastrar',
-                  'route'   => 'new-aac',
-                  'can'  => 'create-aac'
-              ],
-              [
-                  'icon' => 'fas fa-clipboard-list',
-                  'text' => 'Listar',
-                  'route'   => 'aacs',
-                  'can'  => 'read-aac'
-              ],
+        'text'    => 'AAC',
+        'icon'    => 'fas fa-clipboard',
+        'can'     => 'read-aac',
+        'submenu' => [
+          [
+            'icon' => 'fas fa-plus',
+            'text' => 'Cadastrar',
+            'route'   => 'new-aac',
+            'can'  => 'create-aac'
           ],
+          [
+            'icon' => 'fas fa-clipboard-list',
+            'text' => 'Listar',
+            'route'   => 'aacs',
+            'can'  => 'read-aac'
+          ],
+        ],
       ],
       [
           'text'        => 'Viagens',

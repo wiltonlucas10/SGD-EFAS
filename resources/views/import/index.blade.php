@@ -1,37 +1,43 @@
 @extends('sgd-page')
 
 @section('content')
-  <div class="card" style="background-color:#CCC">
-    <div class="card-header" style="background-color:#1b5e20;color:#FFF">
-      <div class="card-title">
-        Importação de dados
-      </div>
-    </div>
-    <div class="card-body">
+<div class="row mb-3">
+  <div class="col-12 d-flex justify-content-start">
+    <a href="{{ route('home') }}" class="btn btn-primary font-weight-bold">
+      <i class="fa fa-arrow-left mr-2"></i> Voltar
+    </a>
+  </div>
+</div>
 
-      <div class="row">
+<div class="card shadow">
+  <div class="card-header bg-primary text-white">
+    <h3 class="text-center text-uppercase font-weight-bold mb-0">
+      Importação de Dados
+    </h3>
+  </div>
 
-        <!-- Inicio Militares -->
-        <div class="col-12 col-sm-6 col-md-3">
-            <div class="info-box">
-              <span class="info-box-icon elevation-1 box-icones" style="background-color:#1b5e20;color:#FFF"> <i class="fas fa-user-friends"></i></span>
-
-              <div class="info-box-content">
-                <strong><span class="info-box-text">MILITARES</span></strong>
-                <!-- <small><a href="{{ asset(Storage::disk('local')->url('public/import-modelo-militares.csv')) }}"> Baixar Modelo .CSV</a></small><br> -->
-                <small><a href="{{ asset('arquivos/import-modelo-militares.csv') }}"> Baixar Modelo .CSV</a></small><br>
-
-                <small><a href="{{ route('import-militares') }}"> Importar Dados</a></small>
-              </div>
-              <!-- /.info-box-content -->
+  <div class="card-body bg-light">
+    <div class="row">
+      <!-- Militares -->
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body text-center">
+            <div class="mb-3">
+              <i class="fas fa-user-friends fa-3x text-success"></i>
             </div>
-          <!-- /.info-box -->
+            <h5 class="font-weight-bold text-dark">Militares</h5>
+            <p class="text-muted small">Baixe o modelo e importe seus dados</p>
+            <a href="{{ asset('arquivos/import-modelo-militares.csv') }}" class="btn btn-outline-success btn-lg btn-block mb-2">
+              <i class="fa fa-file-csv mr-2"></i> Baixar Modelo
+            </a>
+            <a href="{{ route('import-militares') }}" class="btn btn-success btn-lg btn-block">
+              <i class="fa fa-upload mr-2"></i> Importar Dados
+            </a>
+          </div>
         </div>
-        <!-- FIM Turmas -->
-
-
       </div>
-
+      <!-- Fim Militares -->
     </div>
   </div>
+</div>
 @stop

@@ -11,9 +11,10 @@
 |
 */
 
-Route::get('/', function () {
-  return redirect(route('login'));
-});
+use Illuminate\Support\Facades\Route;
+
+
+Route::get('/', function () { return redirect(route('login')); });
 
 Auth::routes();
 
@@ -27,6 +28,8 @@ Route::get('/home/atas', 'HomeController@atas')->name('atas')->middleware('auth'
 Route::get('/profile', 'HomeController@profile')->name('profile')->middleware('auth');
 Route::get('/profile/{id}', 'HomeController@profileById')->name('profile-id')->middleware('auth');
 Route::get('/login/militar/{militar_id}', 'MilitarController@loginMilitar')->name('login-militar')->middleware('auth');
+
+Route::get('/documentacao', 'HomeController@documentacao')->name('documentacao')->middleware('auth');
 
 Route::get('/backup', 'BackupController@index')->name('bakup')->middleware('auth');
 
@@ -49,7 +52,7 @@ Route::group(['prefix' => 'user', 'middleware' => ['auth']], function () {
 //Militares
 Route::group(['prefix' => 'militar', 'middleware' => ['auth']], function () {
   Route::get('/', 'MilitarController@index')->name('militars');
-  Route::get('/discentes/efsd', 'MilitarController@discentes')->name('discentes-efsd');
+  Route::get('/discentes/efas', 'MilitarController@discentes')->name('discentes-efas');
   Route::get('/lista/discentes', 'MilitarController@discentes')->name('lista-discentes');
 
   Route::get('/form/{id}', 'MilitarController@editar')->name('editar-militar');
@@ -115,11 +118,13 @@ Route::group(['prefix' => 'fato', 'middleware' => ['auth']], function () {
   Route::get('/{id}', 'FatoController@edit')->name('edit-fato');
   Route::post('/json', 'FatoController@json')->name('json-fato');
   Route::get('/view/{id}', 'FatoController@view')->name('view-fato');
-
+  Route::post('/justificativa', 'FatoController@justificativa')->name('fato-justificativa');
   Route::post('/', 'FatoController@store')->name('store-fato');
   Route::patch('/{id}', 'FatoController@update')->name('update-fato');
   Route::delete('/{id}', 'FatoController@destroy')->name('delete-fato');
+  
 });
+
 
 // Aacs
 Route::group(['prefix' => 'aac', 'middleware' => ['auth']], function () {
@@ -131,11 +136,15 @@ Route::group(['prefix' => 'aac', 'middleware' => ['auth']], function () {
   Route::get('/fechar/{id}', 'AacController@fecharACC')->name('fechar-aac');
   Route::get('/cancelar/{id}', 'AacController@cancelarACC')->name('cancelar-aac');
   Route::get('/pdf/{id}', 'AacController@getPDF')->name('pdf-aac');
+
+
+
   Route::post('/funcao_pm', 'AacController@atualizaFuncaoPM')->name('funcao-aac');
 
   Route::post('/aacEspecial/{id}', 'AacController@aacEspecial')->name('aac-especial');
 
   Route::get('/devendo/acc', 'AacController@listaDevendo')->name('lista-devendo-aac');
+
   Route::get('/abonadas/acc', 'AacController@listaAbonadas')->name('lista-abonadas-aac');
   Route::post('/abonar/{id}', 'AacController@abonarAac')->name('abonar-aac');
   Route::post('/desabonar/{id}', 'AacController@desabonarAac')->name('desabonar-aac');
@@ -146,11 +155,25 @@ Route::group(['prefix' => 'aac', 'middleware' => ['auth']], function () {
   Route::post('/', 'AacController@store')->name('store-aac');
   Route::patch('/{id}', 'AacController@update')->name('update-aac');
   Route::delete('/{id}', 'AacController@destroy')->name('delete-aac');
+  
+
+
+ 
+ Route::post('/ministrantes', 'AacController@pelotao_acac')->name('select-ministrantes');
+ Route::post('/os_acac', 'AacController@os_acac')->name('os-acac');
+
+  //  Route::match(
+  //       ['get', 'post'], 
+  //       '/minia', 
+  //       'RelatorioController@relatorioViagens'
+  //   )->name('relatorio-viagens');
+
 });
 
 // Ata
 Route::group(['prefix' => 'ata', 'middleware' => ['auth']], function () {
   Route::get('/', 'AtaController@index')->name('atas');
+  Route::get('/remover-ata/{id}', 'AtaController@removerAta')->name('remover-ata');
   Route::get('/new', 'AtaController@create')->name('new-ata');
   Route::get('/{id}', 'AtaController@edit')->name('edit-ata');
   Route::get('/pdf/{id}', 'AtaController@getPDF')->name('pdf-ata');
@@ -158,6 +181,9 @@ Route::group(['prefix' => 'ata', 'middleware' => ['auth']], function () {
   Route::post('/', 'AtaController@store')->name('store-ata');
 
   Route::patch('/{id}', 'AtaController@update')->name('update-ata');
+  // Route::post('/filtro-atas', 'AtaController@filtroAtas')->name('filtro-atas');
+  Route::post('/filtro', 'AtaController@filtroAtas')->name('filtro-atas');
+
 });
 
 // Mensagens
@@ -189,12 +215,82 @@ Route::group(['prefix' => 'responsavel', 'middleware' => ['auth']], function () 
 // Gráficos
 Route::group(['prefix' => 'chart', 'middleware' => ['auth']], function () {
 
-  Route::post('/pelotoes', 'ChartsController@byPelotoes')->name('chart-pelotoes');
-  Route::post('/pelotoes30Dias', 'ChartsController@byPelotoes30Dias')->name('chart-pelotoes-30d');
-  Route::get('/monitores', 'ChartsController@byMonitores')->name('chart-monitores');
+  // Route::post('/pelotoes', 'ChartsController@byPelotoes')->name('chart-pelotoes');
+  // Route::post('/pelotoes30Dias', 'ChartsController@byPelotoes30Dias')->name('chart-pelotoes-30d');
+  // Route::get('/monitores', 'ChartsController@byMonitores')->name('chart-monitores');
 
-  Route::get('/cas/positivas', 'ChartsController@piePositivasCAs')->name('chart-pie-positivas-cas');
-  Route::get('/cas/negativas', 'ChartsController@pieNegativasCAs')->name('chart-pie-negativas-cas');
+  // Route::get('/cas/positivas', 'ChartsController@piePositivasCAs')->name('chart-pie-positivas-cas');
+  // Route::get('/cas/negativas', 'ChartsController@pieNegativasCAs')->name('chart-pie-negativas-cas');
+
+  Route::get(
+        '/pelotoes', 
+        'ChartsController@byPelotoes'
+    )->name('chart-bar-pelotoes');
+    
+    Route::post(
+        '/pelotoes30Dias', 
+        'ChartsController@byPelotoes30Dias'
+    )->name('chart-pelotoes-30d');
+
+    Route::get(
+        '/monitores', 
+        'ChartsController@byMonitores'
+    )->name('chart-bar-monitores');
+
+    Route::get(
+        '/cas/positivas', 
+        'ChartsController@piePositivasCAs'
+    )->name('chart-pie-positivas-cas');
+  
+    Route::get(
+        '/cas/negativas', 
+        'ChartsController@pieNegativasCAs'
+    )->name('chart-pie-negativas-cas');
+
+    Route::get(
+        '/lineCharts', 
+        'ChartsController@lineFatosPorMes'
+    )->name('chart-line-fatos');
+
+    Route::get(
+        '/cnhCharts', 
+        'ChartsController@doughnutsCNH'
+    )->name('chart-doughnuts-cnh');
+
+    Route::get(
+        '/credenciamentoCharts', 
+        'ChartsController@doughnutsCredenciamento'
+    )->name('chart-doughnuts-credenciamento');
+
+    Route::get(
+        '/veiculoParticularCharts', 
+        'ChartsController@pieVeiculoParticular'
+    )->name('chart-pie-veiculo-particular');
+
+    Route::get(
+        '/armaParticularCharts', 
+        'ChartsController@pieArmaParticular'
+    )->name('chart-pie-arma-particular');
+
+    Route::get(
+      '/estadoCivilCharts', 
+      'ChartsController@barEstadoCivil'
+    )->name('chart-bar-estado-civil');
+
+    Route::get(
+      '/escolaridadeCharts', 
+      'ChartsController@barEscolaridade'
+    )->name('chart-bar-escolaridade');
+
+    Route::get(
+      '/faixaIdadeCharts', 
+      'ChartsController@barFaixaIdade'
+    )->name('chart-bar-faixa-idade');
+
+    Route::get(
+      '/sexoCharts', 
+      'ChartsController@pieSexo'
+    )->name('chart-pie-sexo');
 
 });
 
@@ -223,64 +319,122 @@ Route::group(['prefix' => 'turma', 'middleware' => ['auth']], function () {
 // Guia de viagens
 Route::group(['prefix' => 'viagens', 'middleware' => ['auth']], function () {
 
-  Route::get('/', 'ViagemController@index')->name('viagens');
-  Route::get('/viagem/{id}', 'ViagemController@view')->name('viagem');
-  Route::get('/validar', 'ViagemController@validarViagens')->name('validar-viagens');
-  Route::get('/validartodas', 'ViagemController@validarViagensAll')->name('validar-viagens-todas');
+    Route::get('/', 'ViagemController@index')->name('viagens');
+    Route::get('/viagem/{id}', 'ViagemController@view')->name('viagem');
+    Route::get('/validar', 'ViagemController@validarViagens')->name('validar-viagens');
+    Route::get('/validartodas', 'ViagemController@validarViagensAll')->name('validar-viagens-todas');
 
-  Route::get('/aprovar/{id}', 'ViagemController@aprovar')->name('aprovar-viagem');
-  Route::post('/aprovar/{id}', 'ViagemController@aprovarComObservacao')->name('aprovar-viagem-msg'); //Aprova e envia mensagem de observação ao discente
-  Route::get('/reprovar/{id}', 'ViagemController@reprovar')->name('reprovar-viagem');
+    Route::get('/aprovar/{id}', 'ViagemController@aprovar')->name('aprovar-viagem');
+    //Aprova e envia mensagem de observação ao discente
+    Route::post('/aprovar/{id}', 'ViagemController@aprovarComObservacao')->name('aprovar-viagem-msg'); 
+    Route::get('/reprovar/{id}', 'ViagemController@reprovar')->name('reprovar-viagem');
+    //Reprova e envia mensagem de observação ao discente
+    // Route::post('/reprovar/{id}', 'ViagemController@reprovarComObservacao')->name('reprovar-viagem-msg');
 
-  Route::get('/excluir/{id}', 'ViagemController@excluir')->name('excluir-viagem');
-  Route::get('/desistir/{id}', 'ViagemController@desistir')->name('desistir-viagem');
-  Route::get('/destino/{id}', 'ViagemController@destino')->name('destino-viagem');
-  Route::get('/retorno/{id}', 'ViagemController@retorno')->name('retorno-viagem');
-  Route::get('/solicitar', 'ViagemController@solicitar')->name('new-viagem');
+    Route::get('/excluir/{id}', 'ViagemController@excluir')->name('excluir-viagem');
+    Route::get('/desistir/{id}', 'ViagemController@desistir')->name('desistir-viagem');
+    Route::get('/destino/{id}', 'ViagemController@destino')->name('destino-viagem');
+    Route::get('/retorno/{id}', 'ViagemController@retorno')->name('retorno-viagem');
+    Route::get('/solicitar', 'ViagemController@solicitar')->name('new-viagem');
 
-  Route::get('/pdf/{id}', 'ViagemController@getPDF')->name('pdf-viagem');
+    Route::get('/pdf/{id}', 'ViagemController@getPDF')->name('pdf-viagem');
 
-  Route::post('/', 'ViagemController@store')->name('store-viagem');
-  Route::post('/destino/{id}', 'ViagemController@store_destino')->name('store-destino');
-  Route::post('/retorno/{id}', 'ViagemController@store_retorno')->name('store-retorno');
+    Route::post('/', 'ViagemController@store')->name('store-viagem');
+    Route::post('/destino/{id}', 'ViagemController@store_destino')->name('store-destino');
+    Route::post('/retorno/{id}', 'ViagemController@store_retorno')->name('store-retorno');
 
 });
 
 // Relatórios
 Route::group(['prefix' => 'relatorios', 'middleware' => ['auth']], function () {
 
-  Route::get('/', 'RelatorioController@index')->name('relatorios');
+    Route::get('/', 'RelatorioController@index')->name('relatorios');
 
-  Route::get('/positivas', 'RelatorioController@positivas')->name('relatorio-positivas');
-  Route::post('/positivas', 'RelatorioController@positivas')->name('relatorio-positivas');
+    Route::get('/positivas', 'RelatorioController@positivas')->name('relatorio-positivas');
+    Route::post('/positivas', 'RelatorioController@positivas')->name('relatorio-positivas');
 
-  Route::get('/negativas', 'RelatorioController@negativas')->name('relatorio-negativas');
-  Route::post('/negativas', 'RelatorioController@negativas')->name('relatorio-negativas');
+    Route::post(
+        '/csv-saldo', 'RelatorioController@geraCsvOrdanadoPorSaldo'
+    )->name('csv-saldo');
 
-  Route::get('/fatos/discente', 'RelatorioController@fatosDicente')->name('relatorio-fatos-discente');
-  Route::post('/fatos/discente', 'RelatorioController@fatosDicente')->name('relatorio-fatos-discente');
+    Route::get('/negativas', 'RelatorioController@negativas')->name('relatorio-negativas');
+    Route::post('/negativas', 'RelatorioController@negativas')->name('relatorio-negativas');
+    
+    Route::post(
+        '/csv-negativas', 'RelatorioController@geraCsvNegativas'
+    )->name('csv-negativas');
 
-  Route::get('/fatos/turma', 'RelatorioController@fatosTurma')->name('relatorio-fatos-turma');
-  Route::post('/fatos/turma', 'RelatorioController@fatosTurma')->name('relatorio-fatos-turma');
+    Route::get('/fatos/discente', 'RelatorioController@fatosDicente')->name('relatorio-fatos-discente');
+    Route::post('/fatos/discente', 'RelatorioController@fatosDicente')->name('relatorio-fatos-discente');
 
-  Route::get('/cfas/monitores', 'RelatorioController@monitores')->name('relatorio-cfas-monitores');
+    Route::get('/fatos/turma', 'RelatorioController@fatosTurma')->name('relatorio-fatos-turma');
+    Route::post('/fatos/turma', 'RelatorioController@fatosTurma')->name('relatorio-fatos-turma');
 
-  Route::get('/cfas/monitores/detalhado/{monitor}/{pelotao}/{data_inicio}/{data_final}', 'RelatorioController@monitores_detalhado')->name('relatorio-cfas-monitor-detalhado');
-  Route::post('/cfas/monitores', 'RelatorioController@monitores')->name('relatorio-cfas-monitores');
+    Route::get('/cfas/monitores', 'RelatorioController@monitores')->name('relatorio-cfas-monitores');
+    Route::post('/cfas/monitores', 'RelatorioController@monitores')->name('relatorio-cfas-monitores');
+
+ 
+
+    Route::get(
+        '/cfas/monitores/detalhado/{monitor}/{pelotao}/{data_inicio}/{data_final}',
+        'RelatorioController@monitores_detalhado'
+    )->name('relatorio-cfas-monitor-detalhado');
+  
+    Route::match(
+        ['get', 'post'], 
+        '/relatorio-viagens', 
+        'RelatorioController@relatorioViagens'
+    )->name('relatorio-viagens');
+
+    Route::get(
+        '/csv-relatorio-viagens', 
+        'RelatorioController@geraCsvViagens'
+    )->name('relatorio-csv-viagens');
 
 });
 
 // PDF
 Route::group(['prefix' => 'pdf', 'middleware' => ['auth']], function () {
 
-  Route::get('/', 'RelatorioController@index')->name('pdf');
+    Route::get(
+        '/', 
+        'RelatorioController@index'
+    )->name('pdf');
 
-  Route::post('/positivas', 'RelatorioController@pdf_positivas')->name('pdf-relatorio-positivas');
+    Route::get(
+        '/devendoAcac', 
+        'AacController@getDevendoAcac'
+    )->name('pdf-devendo-acac');
 
-  Route::post('/negativas', 'RelatorioController@pdf_negativas')->name('pdf-relatorio-negativas');
+    Route::post(
+        '/positivas', 
+        'RelatorioController@pdf_positivas'
+    )->name('pdf-relatorio-positivas');
 
-  Route::post('/fatos-discente', 'RelatorioController@pdf_fatos_discente')->name('pdf-relatorio-fatos-discente');
-  Route::post('/pdf_cfas_sargentos', 'RelatorioController@pdf_cfas_sargentos')->name('pdf-relatorio-cfas-monitor');
+    Route::post(
+        '/negativas', 
+        'RelatorioController@pdf_negativas'
+    )->name('pdf-relatorio-negativas');
+
+    Route::post(
+        '/fatos-discente', 
+        'RelatorioController@pdf_fatos_discente'
+    )->name('pdf-relatorio-fatos-discente');
+  
+    Route::post(
+        '/pdf_cfas_sargentos', 
+        'RelatorioController@pdf_cfas_sargentos'
+    )->name('pdf-relatorio-cfas-monitor');
+
+    Route::post(
+        '/pdf_cfas_monitor_pelotao', 
+        'RelatorioController@pdfRelatorioCfasMonitorPelotao'
+    )->name('pdf_relatorio_cfas_monitor_pelotao');
+
+    Route::get(
+        '/pdf_relatorio_viagens', 
+        'RelatorioController@gera_pdf_viagens'
+    )->name('pdf_relatorio_viagens');
 
 });
 
@@ -319,6 +473,7 @@ Route::group(['prefix' => 'adpe', 'middleware' => ['auth']], function () {
 
   Route::get('/view/{adpe_id}/discentes', 'ADPEController@discentes')->name('adpe-discentes');
   Route::get('/view/{adpe_id}/discentes/{militar_id}', 'ADPEController@discente')->name('adpe-discente');
+  Route::post('/delete', 'ADPEController@deleteItemAvaliado')->name('adpe-delete');
 
   Route::get('/publicada', 'ADPEController@adpe_publicada')->name('adpe-publicada');
   Route::get('/revisao', 'ADPEController@adpe_revisao')->name('adpe-revisao');

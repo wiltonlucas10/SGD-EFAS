@@ -282,7 +282,41 @@ class ADPEController extends Controller
   {
     $campos = AdpeCampo::all();
     return view('adpe.campos', compact('campos'));
+
+    
   }
+
+  // public function deleteItemAvaliado(Request $request)
+  // {
+  //     $id = $request->input('id'); // Pegamos o ID via POST
+  
+  //     $deleted = AdpeCampo::deletarItem($id);
+  
+  //     if ($deleted) {
+  //         return redirect()->route('adpe-campos')->with('success', 'Item excluído com sucesso!');
+  //     }
+  
+  //     return redirect()->route('adpe-campos')->with('error', 'Erro ao excluir o item. Possivelmente já está cadastro para algum discente');
+  // }
+
+public function deleteItemAvaliado(Request $request)
+{
+    $id = $request->input('id');
+    $item = AdpeCampo::find($id);
+
+    if (!$item) {
+        return back()->with('toast', ['type' => 'error', 'message' => 'Item não encontrado.']);
+    }
+
+    try {
+        $item->delete();
+        return back()->with('toast', ['type' => 'success', 'message' => 'Item excluído com sucesso!']);
+    } catch (\Exception $e) {
+        return back()->with('toast', ['type' => 'error', 'message' => 'Não foi possível excluir. O item está vinculado a uma Avaliação']);
+    }
+}
+
+
 
   public function campos_create()
   {
@@ -292,7 +326,7 @@ class ADPEController extends Controller
   public function cas($adpe_id)
   {
     $adpe = AdpeAvaliacao::find($adpe_id);
-    $pelotoes = \App\Pelotao::where('titulo', 'like', '%Turma%')->get();
+    $pelotoes = \App\Pelotao::where('titulo', 'like', '%Pelot%')->get();
     $count = 1;
 
     $camposAvaliados = AdpeListaCampos::selectRaw('adpe_lista_campos.id, adpe_lista_campos.adpe_campo_id')
@@ -404,7 +438,7 @@ class ADPEController extends Controller
   public function turmas($adpe_id)
   {
     $adpe = AdpeAvaliacao::find($adpe_id);
-    // $pelotoes = \App\Pelotao::where('titulo', 'like', '%Turma%')->get();
+    // $pelotoes = \App\Pelotao::where('titulo', 'like', '%Pelot%')->get();
     $count = 1;
 
     // $pelotoes = \App\Pelotao::selectRaw('pelotaos.id, pelotaos.titulo, sum((adpe_militar_campos.valor * adpe_militar_campos.pontuacao)  )/10 as nota_media')
@@ -412,7 +446,7 @@ class ADPEController extends Controller
     // ->join('adpes_militars', 'adpes_militars.militar_id', 'militars.id')
     // ->leftJoin('adpe_militar_campos', 'adpe_militar_campos.adpes_militar', 'adpes_militars.id')
     // ->leftJoin('adpe_militar_funcaos', 'adpe_militar_funcaos.adpes_militar', 'adpes_militars.id')
-    // ->where('titulo', 'like', '%Turma%')
+    // ->where('titulo', 'like', '%Pelot%')
     // ->where('adpes_militars.adpe_avaliacao_id', $adpe_id)
     // ->groupBy('pelotaos.id')
     // ->orderBy('nota_media', 'DESC')
@@ -423,7 +457,7 @@ class ADPEController extends Controller
     ->join('adpes_militars', 'adpes_militars.militar_id', 'militars.id')
     ->leftJoin('adpe_militar_campos', 'adpe_militar_campos.adpes_militar', 'adpes_militars.id')
     ->leftJoin('adpe_militar_funcaos', 'adpe_militar_funcaos.adpes_militar', 'adpes_militars.id')
-    ->where('titulo', 'like', '%Turma%')
+    ->where('titulo', 'like', '%Pelot%')
     ->where('adpes_militars.adpe_avaliacao_id', $adpe_id)
     ->groupBy('pelotaos.id')
     ->orderBy('nota_media', 'DESC')
@@ -538,11 +572,13 @@ class ADPEController extends Controller
 
   public function store(Request $request)
   {
+    $user = Auth::user();
     $adpe = new AdpeAvaliacao();
     $adpe->data_inicio = $request->data_inicio;
     $adpe->data_final = $request->data_final;
     $adpe->titulo = $request->titulo;
     $adpe->created_by = Auth::user()->militar->id;
+    $adpe->curso_id = $user->militar->curso_id;
     $adpe->save();
     $adpeCampos = AdpeCampo::all();
     foreach ($adpeCampos as $c) {
@@ -556,11 +592,13 @@ class ADPEController extends Controller
 
   public function update(Request $request)
   {
+    $user = Auth::user();
     $adpe = AdpeAvaliacao::find($request->id);
     $adpe->data_inicio = $request->data_inicio;
     $adpe->data_final = $request->data_final;
     $adpe->titulo = $request->titulo;
     $adpe->created_by = Auth::user()->militar->id;
+    $adpe->curso_id = $user->militar->curso_id;
     $adpe->save();
     return redirect()->route('adpes');
   }
@@ -602,9 +640,13 @@ class ADPEController extends Controller
 
   public function delete(Request $request)
   {
-    $adpe = AdpeAvaliacao::find($request->adpe_id);
-    if($adpe != null)$adpe->delete();
-    return redirect()->back();
+      $adpe = AdpeAvaliacao::find($request->adpe_id);
+      // Verifica se o registro existe
+      if ($adpe) {
+          $adpe->curso_id = null;
+          $adpe->save();
+      }
+      return redirect()->back()->with('message', 'Registro atualizado com sucesso!');
   }
 
 // deprecated

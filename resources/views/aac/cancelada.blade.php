@@ -81,8 +81,8 @@
                   <tr>
                     <td>{{ $count++ }}</td>
                     <td>{{ $aac->data_hora->format('H\Hi') }}</td>
-                    <td>AAC - EFSD </input></td>
-                    <td>{{ str_replace('TURMA', '',$m->pelotao->titulo) }}</td>
+                    <td>AAC - EFAS </input></td>
+                    <td>{{ str_replace('PELOTÃO', '',$m->pelotao->titulo) }}</td>
                     <td>{{ $m->user->nro_policia }}</td>
                     <td>{{ $m->pgrad->sigla }} PM</td>
                     <td>{{ $m->nome_completo }}</td>
@@ -92,7 +92,7 @@
                   </tr>
                 @empty
                 <tr>
-                  <td colspan="9">Todos os militares foram removidos ao cancelar esta ACC</td>
+                  <td colspan="9">Todos os militares foram removidos ao cancelar esta ACAc</td>
                   </td>
                 </tr>
                 @endforelse

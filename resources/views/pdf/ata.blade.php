@@ -1,4 +1,10 @@
 <style>
+
+.row {
+  width: 100%;
+  background: gray
+}
+
 p {
 
     font-family: Arial, Helvetica, sans-serif;
@@ -8,7 +14,8 @@ p {
     margin: 50px 15px 50px 15px;
 }
 .container {
-    width: 100%;
+  width: 100%;
+  padding: 0 5% 0 10%;
 }
 
 .header {
@@ -30,7 +37,7 @@ p {
 }
 
 .logo-pmmg {
-    text-align: center;
+    /* text-align: center; */
     background-color: #FFFFFF;
     height: 100px;
 }
@@ -79,69 +86,154 @@ footer {
     margin-left: 15px!important;
 }
 #conteudoDiv{
-    margin-left: 15px!important;
-    margin-right: 15px!important;
+    /* margin-left: 15px!important;
+    margin-right: 15px!important; */
     text-align: justify!important;
 }
+
+.lista-info {
+  font-weight: bold;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.div-lista-info {
+  margin-top: -10px;
+}
+
+.lista-ata li {
+  margin-bottom: 20px;
+}
+
+
 </style>
 
 <body>
+  <footer>
+    [ Redigido por
+    {{ $dados['redator_pgrad'] }} 
+    <strong>{{$dados['redator_nome']}}</strong> ]
 
-    <footer>
-        Gerado por {{ \Illuminate\Support\Facades\Auth::user()->militar->pgrad->sigla }} {!!
-        \App\Util::negritoFuncional( \Illuminate\Support\Facades\Auth::user()->militar->nome_completo,
-        \Illuminate\Support\Facades\Auth::user()->nome ) !!} -
-        {{ strftime('%d%H%M', strtotime('now')).''.ucwords(strftime('%b', strtotime('now'))).''.strftime('%y-', strtotime('now')).''.ucwords(strftime('%a', strtotime('now'))) }}
-        - SGD EFSd
-    </footer>
+    Gerado por 
+    {{ \Illuminate\Support\Facades\Auth::user()->militar->pgrad->sigla }} 
+    {!!
+      \App\Util::negritoFuncional( 
+        \Illuminate\Support\Facades\Auth::user()->militar->nome_completo,
+        \Illuminate\Support\Facades\Auth::user()->nome 
+      ) 
+    !!} 
+    -
+    {{ 
+      strftime('%d%H%M', strtotime('now')).''.
+      ucwords(strftime('%b', strtotime('now'))).''.
+      strftime('%y-', strtotime('now')).''.
+      ucwords(strftime('%a', strtotime('now'))) 
+    }}
+    - SGD EFAS
+  </footer>
 
 
-    <div class="container">
-        <!--<div class="header">
-            <div class="logo-pmmg">
-                <img src="{{ asset('img/logo-pmmg.png')}}" alt="">
-            </div>
-
-            <div class="cabecalho">
-                <p style="line-height: 1.0!important;"> 
-                    Academia de Polícia Militar
-                    <br> Escola de Formação de Soldados
-                </p>
-            </div>
-        </div>-->
-
-        <div style="clear: both;"></div>
-
-        <div>
-            <div style="text-align:right; margin-right: 15px;" class="row">
-                <p>Belo Horizonte, {{$dataPadrao}}</p>
-            </div>
-            <br>
-            <div class="row">
-                <div class="col-12" style="text-align:center; text-decoration:underline;">
-                    <strong style="font-family: Arial, Helvetica, sans-serif;">ATA DE CHAMADA Nº {{$ata->id}} - CFSD 2024</strong>
-                </div>
-            </div>
-            <br>
-            <div class="row">
-                <p class="pHeader"><strong>Local da Ata:</strong> <span class="spanHeader">{{$ata->local}}</span></p>
-                <p class="pHeader"><strong>Hora da Ata:</strong> <span class="spanHeader">{{$time}}</span></p>
-                <!--<p class="pHeader"><strong>Reponsável pela Ata:</strong> <span class="spanHeader">{{$orador->user->nome}}, {{$orador->pgrad->sigla}} PM - {{$orador->user->nro_policia}}</span></p>-->
-            </div>
-            <br>
-            <br>
-            <div id="conteudoDiv" class="row">
-                {!! $conteudo !!}
-            </div>
-            <br>
-            <br>
-            <br>
-            <br>
-            <div style="text-align: center;" class="row">
-                <p class="pBottom"><span class="spanHeader">{{$orador->user->nome}}, {{$orador->pgrad->sigla}} PM - {{$orador->user->nro_policia}}</span><br><strong>Reponsável pela Ata</strong></p>
-                <br>
-                <p class="pBottom"><span class="spanHeader">{{$redator->nome}}, {{$redator->militar->pgrad->sigla}} PM  - {{$redator->nro_policia}}</span><br><strong>Redator da Ata</strong></p>
-            </div>
-        </div>
+  <div class="container">
+    <table width="100%">
+      <tr>
+        <td width="100" style="text-align:center">
+          <img src="{{ public_path('img/escudo_2025.png') }}" height="120" width="120">
+        </td>
+        <td>
+          <p 
+            style="
+              line-height: 1.5rem; 
+              margin: 0; 
+              font-size: 0.9rem;
+              font-weight: bold;
+              text-align: center;
+              text-transform: uppercase;
+              
+            "
+            >
+            academia de polícia militar de minas gerais<br>
+            escola de formação e aperfeiçoamento de sargentos
+          </p>
+        </td>
+      </tr>
+    </table>
+    <div style="clear: both;"></div>
+    <br><br><br>
+    <div
+      style="
+        font-family: Arial, Helvetica, sans-serif; 
+        text-align: justify;
+        text-transform: uppercase;
+        font-size: 1.1rem;
+        font-weight: bold;
+      "
+    >
+      ata {{$dados['num_ata']}} do curso de formação de sargentos 
+      (cfs)/{{ \Carbon\Carbon::parse($dados['data'])->format('Y') }}
+      - efas
     </div>
+    <br><br><br>
+    <div>
+      <span class="lista-info">Convocantes: </span>
+      {{$dados['supervisor1']}} e {{$dados['supervisor2']}}
+    </div>
+    <br>
+    <div class="div-lista-info">
+      <span class="lista-info">Data: </span>{{ $dados['dataFormatada'] }}
+    </div>
+    <br>
+    <div class="div-lista-info">
+      <span class="lista-info">Horário de início: </span>
+      {{ \Carbon\Carbon::parse($dados['hora_inicial'])->format('H\hi') . 'min' }}
+    </div>
+    <br>
+    <div class="div-lista-info">
+      <span class="lista-info">Horário de término: </span>
+      {{ \Carbon\Carbon::parse($dados['hora_final'])->format('H\hi') . 'min' }}
+    </div>
+    <br>
+    <div class="div-lista-info">
+      <span class="lista-info">Local: </span>{{$dados['local']}}
+    </div>
+    <br>
+    <div class="div-lista-info">
+      <span class="lista-info">Participante: </span>{{$dados['fiscal']}}
+    </div>
+    <br>
+    <div class="div-lista-info">
+      <span class="lista-info">Pauta: </span>{{$dados['descricao']}}
+    </div>
+    <br><br>
+    <div id="conteudoDiv">
+      {!! $dados['conteudo'] !!}
+      {{-- {{ $ata->conteudo }} --}}
+    </div>
+    <br>
+    
+    <div>
+      <p>As ordens para o dia {{ $dados['dataFormatadaProximaChamada'] }} são:</p>
+      <br>
+      <ul class="lista-ata">
+        <li>Chamada: {{ \Carbon\Carbon::parse($dados['hora_proxima_chamada'])->format('H\hi') . 'min' }}</li>
+        <li>Uniforme: {{ $dados['fardamento'] }}</li>
+        <li>Local: {{ $dados['local_proxima_chamada'] }}</li>
+        <li>Fiscal: {{ $dados['proximo_fiscal'] }}</li>
+        <li>Supervisor 1: {{ $dados['proximo_supervisor1'] }}</li>
+        <li>Supervisor 2: {{ $dados['proximo_supervisor2'] }}</li>
+      </ul>
+    </div>
+    <br><br>
+
+    <p><strong>Tema da Instrução: </strong> {{ $dados['instrucao'] }}</p>
+
+    
+    {{-- <div>
+      
+      <br>
+      <br>
+      <br>
+      <br>
+      <div style="text-align: center;" class="row">
+      </div>
+    </div> --}}
+  </div>
 </body>

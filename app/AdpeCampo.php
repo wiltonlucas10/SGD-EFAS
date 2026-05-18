@@ -12,4 +12,12 @@ class AdpeCampo extends Model
   {
     return $this->belongsTo('App\Permission', 'permission_id');
   }
+
+
+  public static function deletarItem($id)
+  {
+      return self::destroy($id);
+  }
+
+
 }

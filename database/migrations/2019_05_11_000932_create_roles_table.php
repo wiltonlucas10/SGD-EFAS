@@ -50,7 +50,7 @@ class CreateRolesTable extends Migration
         DB::table('roles')->insert(
             array(
                 'id' => 1,
-                'label' => 'Discente EFSD',
+                'label' => 'Discente EFSd',
                 'description' => 'Alunos do curso de formação de Soldados'
             )
         );
@@ -82,32 +82,32 @@ class CreateRolesTable extends Migration
         DB::table('roles')->insert(
             array(
                 'id' => 6,
-                'label' => 'Monitor Turmas EFSD',
-                'description' => 'Monitor Turmas da escola de formação de soldados'
+                'label' => 'Monitor Turmas EFAS',
+                'description' => 'Monitor Turmas da escola de formação de sargentos'
             )
         );
 
         DB::table('roles')->insert(
             array(
                 'id' => 7,
-                'label' => 'Chefe de curso EFSD',
-                'description' => 'Chefe de curso da escola de formação de soldados'
+                'label' => 'Chefe de curso EFAS',
+                'description' => 'Chefe de curso da escola de formação de sargentos'
             )
         );
 
         DB::table('roles')->insert(
             array(
                 'id' => 8,
-                'label' => 'Coordenador CA EFSD',
-                'description' => 'Chefe de curso da escola de formação de soldados'
+                'label' => 'Coordenador CA EFAS',
+                'description' => 'Chefe de curso da escola de formação de sargentos'
             )
         );
 
         DB::table('roles')->insert(
             array(
                 'id' => 9,
-                'label' => 'Comandante EFSD',
-                'description' => 'Comandante da escola de formação de soldados'
+                'label' => 'Comandante EFAS',
+                'description' => 'Comandante da escola de formação de sargentos'
             )
         );
 

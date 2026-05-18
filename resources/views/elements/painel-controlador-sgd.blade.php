@@ -188,7 +188,7 @@
         <span class="info-box-icon elevation-1 box-icones" style="background-color:#28689F; color:#FFF"> <i class="fas fa-users"></i></span>
 
         <div class="info-box-content">
-          <span class="info-box-text">TURMAS</span>
+          <span class="info-box-text">PELOTÕES</span>
         </div>
         <!-- /.info-box-content -->
       </div>

@@ -3,10 +3,12 @@
 @extends('adminlte::page')
 @section('css')
   @yield('css2')
-    <link rel="stylesheet" href="{{ asset('css/admin_custom.css') }}">
-    <style type="text/css">
+  <link rel="stylesheet" href="{{ asset('css/admin_custom.css') }}">
+  {{-- <link rel="stylesheet" href="{{ asset('css/custom-sidebar.css') }}"> --}}
 
-    </style>
+  <style type="text/css">
+
+  </style>
 @stop
 
 @section('content_header')

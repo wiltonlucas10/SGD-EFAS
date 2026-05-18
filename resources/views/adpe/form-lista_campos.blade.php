@@ -22,7 +22,12 @@
           @forelse($campos as $campo)
             <div class="col-md-4">
               <div class="form-group">
-                <input type="checkbox" name="{{$campo->id}}" value="" @if($adpe->lista_campos->whereIn('adpe_campo_id', $campo->id)->count() > 0)checked @endif>
+                <input 
+                  type="checkbox" 
+                  name="{{$campo->id}}" 
+                  value="" 
+                  @if($adpe->lista_campos->whereIn('adpe_campo_id', $campo->id)->count() > 0)checked @endif
+                />
                 <label for="{{$campo->id}}" style="margin-right:10px;" >{{ $campo->titulo }}</label>
               </div>
             </div>

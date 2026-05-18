@@ -96,7 +96,7 @@ class MilitarController extends Controller
     if (Gate::denies('user-manager')) {
 
       $roles = Role::where('label', 'Discente CFSd')->get();
-      $pelotoes = Pelotao::where('titulo', 'like', '%turma%')->where('curso_id', 'like', ($curso == null) ? '%' : $curso)->get();
+      $pelotoes = Pelotao::where('titulo', 'like', '%pelot%')->where('curso_id', 'like', ($curso == null) ? '%' : $curso)->get();
       $pgrads = Pgrad::orderBy('id', 'DESC')->where('graduacao', 'not like', '%sem%')->where('graduacao', '<>', '')->get();
     } else {
       $roles = Role::all();
@@ -107,6 +107,9 @@ class MilitarController extends Controller
 
     return view('militar/form', compact('militar', 'roles', 'pgrads', 'pelotoes', 'curso'));
   }
+
+
+
 
   public function view($id)
   {
@@ -202,6 +205,12 @@ class MilitarController extends Controller
     $dm->bairro_atual = $request->bairro_atual;
     $dm->cidade_atual_id = $request->cidade_atual_id;
     $dm->complemento_atual = $request->complemento_atual;
+    //o que foi modificado 
+    $dm->endereco_origem = $request->endereco_origem;
+    $dm->bairro_origem = $request->bairro_origem;
+    $dm->cidade_origem_id = $request->cidade_origem_id;
+    $dm->complemento_origem = $request->complemento_origem;
+    //-----------------------------------------------------
 
     $dm->habilidades = $request->habilidades;
     $dm->categoria_cnh = $request->categoria_cnh;
@@ -240,27 +249,59 @@ class MilitarController extends Controller
     return redirect()->back()->with('success', 'Dados atualizados com sucesso!');
   }
 
-  public function editar($id)
-  {
-    $user = Auth::user();
-    $militar = Militar::find($id);
-    if (is_null($militar->curso_id)) {
-      $pelotoes = Pelotao::all();
-    } else {
-      $pelotoes = Pelotao::where('curso_id', $militar->curso_id)->get();
+    public function editar($id)
+    {
+        $user = Auth::user();
+        $militar = Militar::find($id);
+        if (is_null($militar->curso_id)) {
+        $pelotoes = Pelotao::all();
+        } else {
+        $pelotoes = Pelotao::where('curso_id', $militar->curso_id)->get();
+        }
+        $pgrads = Pgrad::all();
+        $estadosCivis = EstadoCivil::all();
+        $escolaridades = Escolaridade::all();
+        $cursos = Curso::all();
+        $estados = Estado::all();
+        // if ($militar->dados != null && $militar->dados->cidade != null) {
+        //   $cidades = Cidade::where('estado_id', $militar->dados->cidade->estado->id)->get();
+        // } else {
+        //   $cidades = [];
+        // }
+
+        // Cidades do endereço atual
+        if ($militar->dados != null && $militar->dados->cidade != null) {
+            $cidades_atual = Cidade::where(
+                'estado_id', 
+                $militar->dados->cidade->estado->id
+            )->get();
+        } else {
+            $cidades_atual = collect();
+        }
+
+        $cidades_origem = $militar->dados && $militar->dados->cidadeOrigem
+        ? Cidade::where(
+                'estado_id', 
+                $militar->dados->cidadeOrigem->estado->id
+            )->get()
+        : collect();
+
+        return view(
+            'militar.editar', 
+            compact(
+                'militar', 
+                'cursos', 
+                'cidades_atual', 
+                'cidades_origem', 
+                'estados', 
+                'escolaridades', 
+                'estadosCivis', 
+                'militar', 
+                'pelotoes', 
+                'pgrads'
+            )
+        );
     }
-    $pgrads = Pgrad::all();
-    $estadosCivis = EstadoCivil::all();
-    $escolaridades = Escolaridade::all();
-    $cursos = Curso::all();
-    $estados = Estado::all();
-    if ($militar->dados != null && $militar->dados->cidade != null) {
-      $cidades = Cidade::where('estado_id', $militar->dados->cidade->estado->id)->get();
-    } else {
-      $cidades = [];
-    }
-    return view('militar.editar', compact('militar', 'cursos', 'cidades', 'estados', 'escolaridades', 'estadosCivis', 'militar', 'pelotoes', 'pgrads'));
-  }
 
   public function buscarByNPM(Request $request)
   {
@@ -301,16 +342,22 @@ class MilitarController extends Controller
     $nro_policia = $request->nro_policia;
     $nome = $request->nome;
 
-    $militares = Militar::selectRaw('militars.id, militars.pgrad_id, militars.pelotao_id, militars.user_id, militars.nome_completo')
-      ->join('users', 'users.id', '=', 'militars.user_id')
-      ->join('role_user', 'users.id', '=', 'role_user.user_id')
-      ->join('pelotaos', 'militars.pelotao_id', '=', 'pelotaos.id')
-      ->join('cursos', 'pelotaos.curso_id', '=', 'cursos.id')
-      // ->where('role_user.role_id', 1)
-      ->where('pelotaos.titulo', 'like', '%TURMA%')
-      ->where('pelotaos.id', 'like', (empty($pelotao_id) ? '%' : $pelotao_id))
-      ->where('users.nro_policia', 'like', (empty($nro_policia) ? '%' : $nro_policia))
-      ->where('cursos.id', 'like', (empty($curso) ? '%' : $curso));
+    $militares = Militar::selectRaw('
+        militars.id, 
+        militars.pgrad_id, 
+        militars.pelotao_id, 
+        militars.user_id, 
+        militars.nome_completo
+    ')
+        ->join('users', 'users.id', '=', 'militars.user_id')
+        ->join('role_user', 'users.id', '=', 'role_user.user_id')
+        ->join('pelotaos', 'militars.pelotao_id', '=', 'pelotaos.id')
+        ->join('cursos', 'pelotaos.curso_id', '=', 'cursos.id')
+        // ->where('role_user.role_id', 1)
+        ->where('pelotaos.titulo', 'like', '%PELOT%')
+        ->where('pelotaos.id', 'like', (empty($pelotao_id) ? '%' : $pelotao_id))
+        ->where('users.nro_policia', 'like', (empty($nro_policia) ? '%' : $nro_policia))
+        ->where('cursos.id', 'like', (empty($curso) ? '%' : $curso));
 
     // $searchWords = explode(' ',$nome);
     // $militares = $militares->where(function($query) use($searchWords){
@@ -322,7 +369,7 @@ class MilitarController extends Controller
       $query->orWhere('militars.nome_completo', 'LIKE', '%' . $nome . '%');
       $query->orWhere('users.nome', 'LIKE', '%' . $nome . '%');
     })
-      ->distinct()->paginate(15); //busca todos os discentes do curso informado
+      ->distinct()->paginate(10); //busca todos os discentes do curso informado
 
     return view('militar.index', compact('militares', 'curso', 'pelotao_id', 'nro_policia', 'nome'));
   }
@@ -335,7 +382,7 @@ class MilitarController extends Controller
       ->join('users', 'users.id', '=', 'militars.user_id')
       ->join('role_user', 'users.id', '=', 'role_user.user_id')
       ->where('role_user.role_id', 1)
-      ->get(); //busca todos os discentes da efsd
+      ->get();
 
     return view('militar.index', compact('militares'));
   }

@@ -26,10 +26,12 @@ class DadosMilitarController extends Controller
     $dm->escolaridade_id = $request->escolaridade_id;
     $dm->formacao_academica = $request->formacao_academica;
     $dm->naturalidade = $request->naturalidade;
+    
     $dm->endereco_origem = $request->endereco_origem;
     $dm->complemento_origem = $request->complemento_origem;
     $dm->bairro_origem = $request->bairro_origem;
     $dm->cidade_origem_id = $request->cidade_origem_id;
+    
     $dm->opm_origem = $request->opm_origem;
     $dm->endereco_atual = $request->endereco_atual;
     $dm->bairro_atual = $request->bairro_atual;

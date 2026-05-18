@@ -6,7 +6,7 @@
 			@endforeach
 		],
 		datasets: [{
-			label: 'Alfa',
+			label: 'Alferes',
 			backgroundColor: '#1a237e',
 			data: [
 			@foreach( $camposAvaliadosAlfa as $lc)
@@ -14,18 +14,10 @@
 			@endforeach
 			]
 		}, {
-			label: 'Bravo',
+			label: 'Tiradentes',
 			backgroundColor: '#fbc02d',
 			data: [
 			@foreach( $camposAvaliadosBravo as $lc)
-				'{{ $lc->qtd }}',
-			@endforeach
-			]
-		}, {
-			label: 'Charlie',
-			backgroundColor: '#b71c1c',
-			data: [
-			@foreach( $camposAvaliadosCharlie as $lc)
 				'{{ $lc->qtd }}',
 			@endforeach
 			]

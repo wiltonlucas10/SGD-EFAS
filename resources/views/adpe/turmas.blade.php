@@ -22,7 +22,12 @@
   <div class="col-sm-12 col-md-10">
   </div>
   <div class="col-sm-12 col-md-2 ">
-    <a class="btn btn-primary float-right" href="{{ route('adpe', $adpe->id) }}">Voltar</a>
+    <a 
+      class="btn btn-primary float-right" 
+      href="{{ route('adpe', $adpe->id) }}"
+    >
+      Voltar
+    </a>
   </div>
 </div>
 <br>
@@ -44,7 +49,14 @@
                 @forelse($pelotoes as $p)
                   <tr>
                     <td>{{ $count++ }}°</td>
-                    <td> <a href="{{ route('adpe-turma', ['pelotao_id' => $p->id, 'adpe_id' => $adpe->id ]) }}" class="text-black"><strong>{{ $p->titulo }}</strong></a> </td>
+                    <td> 
+                      <a 
+                        href="{{ route('adpe-turma', ['pelotao_id' => $p->id, 'adpe_id' => $adpe->id ]) }}" 
+                        class="text-black"
+                      >
+                        <strong>{{ $p->titulo }}</strong>
+                      </a> 
+                    </td>
                     <td>{{ number_format($p->nota_media, 2, '.', '') }}</td>
                   </tr>
                 @empty
@@ -66,10 +78,7 @@
         </div>
       </div>
   </div>
-
-
 @stop
-
 @section('js')
   <script type="text/javascript">
 

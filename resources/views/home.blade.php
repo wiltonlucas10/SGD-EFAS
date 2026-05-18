@@ -7,7 +7,7 @@
 @stop
 
 @section('content2')
-    <p>Bem vindo ao SGD da EFSD</p>
+    <p>Sistema em Evolução</p>
     <div class="card">
 
     </div>

@@ -10,7 +10,7 @@ class Ata extends Model
   use SoftDeletes;
   protected $table = 'atas';
 
-  protected $dates = ['data_hora', 'created_at', 'updated_at', 'deleted_at'];
+  // protected $dates = ['data_hora', 'created_at', 'updated_at', 'deleted_at'];
 
   public function redator()
   {

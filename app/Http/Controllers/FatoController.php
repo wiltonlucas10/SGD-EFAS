@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use App\User;
 use App\Militar;
 use App\Fato;
@@ -86,7 +87,7 @@ class FatoController extends Controller
 
     $tipos_fato = TipoFato::all();
     $status_fatos = StatusFato::all();
-    $pelotoes = Pelotao::where('titulo', 'like', '%turma%')->where('curso_id', 'like', ($user->militar == null || $user->militar->curso_id == null) ? '%' : $user->militar->curso_id)->get();
+    $pelotoes = Pelotao::where('titulo', 'like', '%pelot%')->where('curso_id', 'like', ($user->militar == null || $user->militar->curso_id == null) ? '%' : $user->militar->curso_id)->get();
 
     return view(
       'cfa.index',
@@ -115,30 +116,53 @@ class FatoController extends Controller
     $search_militar = $request->search_militar;
     $search_tipo_fato_id = $request->search_tipo_fato_id;
     $regPages = 15;
+    
     if (Gate::denies('fato-manager')) { // testa se tem permissão de gerenciar os fatos
-      $queryPel = ResponsavelPelotao::where('responsavel_id', $user->militar->id)->get();
-      foreach ($queryPel as $p) {
-        $pelotoes[] = $p->pelotao_id; // se não tem pega os pelotoes que é responsável
-      }
+        
+        $queryPel = ResponsavelPelotao::where(
+            'responsavel_id', $user->militar->id
+        )->get();
+        
+        foreach ($queryPel as $p) {
+            $pelotoes[] = $p->pelotao_id; // se não tem pega os pelotoes que é responsável
+        }
 
       if (!isset($pelotoes))
         $pelotoes = [];
-      $fatos = Fato::selectRaw('fatos.id, fatos.comunicado_id, fatos.tipo_fato_id, fatos.comunicante_id, fatos.data_hora')
+        $fatos = Fato::selectRaw('
+            fatos.id, 
+            fatos.comunicado_id, 
+            fatos.tipo_fato_id, 
+            fatos.comunicante_id, 
+            fatos.data_hora,
+            users.nro_policia as nro_policia
+        ')
         ->join('militars', 'fatos.comunicado_id', '=', 'militars.id')
         ->join('users', 'users.id', '=', 'militars.user_id')
         ->join('pelotaos', 'militars.pelotao_id', '=', 'pelotaos.id')
         ->whereIn('pelotao_id', $pelotoes)
-        ->where('militars.pelotao_id', 'like', empty($search_pelotao_id) ? '%' : $search_pelotao_id)
+        ->where('militars.pelotao_id', 'like', empty($search_pelotao_id) 
+            ? '%' 
+            : $search_pelotao_id
+        )
         ->where('users.nome', 'like', empty($search_militar) ? '%' : '%' . $search_militar . '%')
         ->where('fatos.tipo_fato_id', 'like', empty($search_tipo_fato_id) ? '%' : '%' . $search_tipo_fato_id . '%')
         ->where('status_fato_id', 1)
         ->where('status_fato_id', '<>', 10)
         ->where('tipo_fato_id', '<', 4)
+        ->orderBy('fatos.data_hora', 'desc')
         ->paginate($regPages); // se tiver mostra todos os viagems
 
-      $pelotoes = Pelotao::where('titulo', 'like', '%turma%')->whereIn('id', $pelotoes)->get();
+      $pelotoes = Pelotao::where('titulo', 'like', '%pelot%')->whereIn('id', $pelotoes)->get();
     } else {
-      $fatos = Fato::selectRaw('fatos.id, fatos.comunicado_id, fatos.tipo_fato_id, fatos.comunicante_id, fatos.data_hora')
+        $fatos = Fato::selectRaw('
+            fatos.id, 
+            fatos.comunicado_id, 
+            fatos.tipo_fato_id, 
+            fatos.comunicante_id, 
+            fatos.data_hora,
+            users.nro_policia as nro_policia
+        ')
         ->join('militars', 'fatos.comunicado_id', '=', 'militars.id')
         ->join('users', 'users.id', '=', 'militars.user_id')
         ->join('pelotaos', 'militars.pelotao_id', '=', 'pelotaos.id')
@@ -149,15 +173,26 @@ class FatoController extends Controller
         ->where('status_fato_id', '<>', 10)
         ->where('tipo_fato_id', '<', 4)
         ->where('militars.curso_id', 'like', ($user->militar == null || $user->militar->curso_id == null) ? '%' : $user->militar->curso_id)
+        ->orderBy('fatos.data_hora', 'desc')
         ->paginate($regPages); // se tiver mostra todos os viagems
-      $pelotoes = Pelotao::where('titulo', 'like', '%turma%')->where('curso_id', 'like', ($user->militar == null || $user->militar->curso_id == null) ? '%' : $user->militar->curso_id)->get();
+      $pelotoes = Pelotao::where('titulo', 'like', '%pelot%')->where('curso_id', 'like', ($user->militar == null || $user->militar->curso_id == null) ? '%' : $user->militar->curso_id)->get();
     }
+
     $decisoes = DecisaoFato::all();
     // exit();
 
     $route = 'validar-fato';
 
     return view('cfa.validar-cfa', compact('fatos', 'decisoes', 'pelotoes', 'search_tipo_fato_id', 'search_pelotao_id', 'search_militar', 'route'));
+  }
+
+  public function getUrlFoto($nro_policia)
+  {
+    if (Storage::disk('local')->exists('public/avatar/' . $nro_policia . '.jpg')) {
+      return Storage::disk('local')->url('public/avatar/' . $nro_policia . '.jpg');
+    } else {
+      return 'img/default-user-image.png';
+    }
   }
 
   public function validarTodosOsCAs(Request $request)
@@ -170,7 +205,7 @@ class FatoController extends Controller
     $search_tipo_fato_id = $request->search_tipo_fato_id;
     $regPages = 15;
 
-    $fatos = Fato::selectRaw('fatos.id, comunicado_id, tipo_fato_id, comunicante_id, fatos.data_hora ')
+    $fatos = Fato::selectRaw('fatos.id, comunicado_id, tipo_fato_id, comunicante_id, fatos.data_hora')
       ->join('militars as comunicado', 'fatos.comunicado_id', 'comunicado.id')
       ->join('users', 'users.id', 'comunicado.user_id')
       ->where('status_fato_id', 1)
@@ -180,10 +215,11 @@ class FatoController extends Controller
       ->where('fatos.tipo_fato_id', 'like', empty($search_tipo_fato_id) ? '%' : '%' . $search_tipo_fato_id . '%')
       ->where('tipo_fato_id', '<', 4)
       ->where('comunicado.curso_id', 'like', ($user->militar == null || $user->militar->curso_id == null) ? '%' : $user->militar->curso_id)
+      ->orderBy('fatos.data_hora', 'desc')
       ->paginate($regPages); // se tiver mostra todos os viagems
 
     $route = 'validar-fato-cas';
-    $pelotoes = Pelotao::where('titulo', 'like', '%turma%')->where('curso_id', 'like', ($user->militar == null || $user->militar->curso_id == null) ? '%' : $user->militar->curso_id)->get();
+    $pelotoes = Pelotao::where('titulo', 'like', '%pelot%')->where('curso_id', 'like', ($user->militar == null || $user->militar->curso_id == null) ? '%' : $user->militar->curso_id)->get();
     return view('cfa.validar-cfa', compact('fatos', 'decisoes', 'pelotoes', 'search_tipo_fato_id', 'search_pelotao_id', 'search_militar', 'route'));
   }
 
@@ -528,23 +564,87 @@ class FatoController extends Controller
     // }
     // echo ($fato->comunicante);
     // exit();
+    
     if ($fato == null) {
       abort(404);
     }
-    $historico = HistoricoFato::where('fato_id', $fato->id)->get();
-    return view('cfa/view', compact('fato', 'historico'));
+
+    $militarComunicado = $fato->comunicado->nome_completo . ', ' . $fato->comunicado->pgrad->sigla;
+    $militarComunicante = $fato->comunicante->nome_completo . ', ' . $fato->comunicante->pgrad->sigla;
+
+    // $historico = HistoricoFato::where('fato_id', $fato->id)->get();
+
+    $historico = \App\HistoricoFato::with([
+        'statusAntigo',
+        'statusNovo',
+        'quem.militar.pgrad'
+    ])
+    ->where('fato_id', $fato->id)
+    ->get();
+    
+
+    return view('cfa/view', compact('fato', 'historico', 'militarComunicado', 'militarComunicante'));
   }
 
+// funcao para enviar a justificativa do comunicado
+public function justificativa() {
+  $id = request('id');
+  $justificativa = request('justificativa');
+  $dataJustificativa = now();
+
+  try {
+
+      $result = \App\Fato:: atualizarJustificativa($id, $justificativa, $dataJustificativa);
+
+      if ($result) {
+          return redirect() -> route('view-fato', ['id' => $id])
+              ->with ('success', 'Justificativa enviada com sucesso');
+      }
+      return redirect() -> route('view-fato', ['id' => $id])
+          ->with ('error', 'Erro ao enviar justificativa');
+  } catch (\Exception $e) {
+      return redirect() -> route('view-fato', ['id' => $id])
+          ->with ('error', 'Erro ao enviar justificativa: por favor, entre em contato com o suporte.');
+  }
+}
+
+/*
+  public function destroy($id)
+  {
+    $fato = Fato::find($id);
+
+    if (!$fato) {
+      return redirect()->back()->with('error', 'Fato não encontrado.');
+    }
+
+    $user = Auth::user();
+    $fato->update([
+      'decisao_fato_id' => 7,
+      'status_fato_id' => 10,
+      'deleted_at' => now(),
+      'data_despacho' => now(),
+      'despachante_id' => $user->id
+    ]);
+
+    #$fato->save();
+    
+    return redirect()->back()->with('success', 'Fato removido com sucesso!');
+  }
+*/
+  # Modificação feita no dia 03/03/25 [Giovanelli, Alexsander]
+  # Correção do botão de excluir.  
   public function destroy($id)
   {
     $fato = Fato::find($id);
     $user = Auth::user();
+    $militar = Militar::where('user_id', $user->id)->first();
+   
 
     $fato->decisao_fato_id = 7;
     $fato->status_fato_id = 10;
     $fato->deleted_at = now();
     $fato->data_despacho = now();
-    $fato->despachante_id = $user->id;
+    $fato->despachante_id = $militar->id;
 
     $fato->save();
 
@@ -581,7 +681,7 @@ class FatoController extends Controller
         ->where('tipo_fato_id', '>', 3)
         ->paginate($regPages); // se tiver mostra todos os viagems
 
-      $pelotoes = Pelotao::where('titulo', 'like', '%turma%')->whereIn('id', $pelotoes)->get();
+      $pelotoes = Pelotao::where('titulo', 'like', '%pelot%')->whereIn('id', $pelotoes)->get();
     } else {
       $fatos = Fato::selectRaw('fatos.id, fatos.comunicado_id, fatos.tipo_fato_id, fatos.comunicante_id, fatos.data_hora')
         ->join('militars', 'fatos.comunicado_id', '=', 'militars.id')
@@ -593,7 +693,7 @@ class FatoController extends Controller
         ->where('status_fato_id', 1)
         ->where('tipo_fato_id', '>', 3)
         ->paginate($regPages); // se tiver mostra todos os viagems
-      $pelotoes = Pelotao::where('titulo', 'like', '%turma%')->get();
+      $pelotoes = Pelotao::where('titulo', 'like', '%pelot%')->get();
     }
     $decisoes = DecisaoFato::all();
     // exit();

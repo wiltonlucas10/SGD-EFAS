@@ -1,215 +1,358 @@
 <style>
-  @page {
-    /* margin: 100px 25px 25px 25px; */
-  }
+  
+/* Container principal */
+.container {
+  width: 100%;
+}
 
-  td {
-    padding: 10px 10px 10px 5px;
-    text-align: center;
-    font-size: 10px;
-  }
+.header {
+  position: relative;
+}
+/* clearfix: evita colapso da altura devido a floats */
+.header::after {              
+  content: "";
+  display: block;
+  clear: both;
+}
 
-  table {
-    width: 100%;
-    border-style: solid;
-    border-width: thin;
-    border-collapse: collapse;
-  }
+/* Bloco central do cabeçalho (texto) */
+.cabecalho {
+  display: block;
+  width: 400px;               
+  height: 150px;
+  float: left;                
+  text-align: center;
+  margin-top: 15px;
+  padding-top: 4px;
+}
 
-  th,
-  td {
-    border: 1px solid #ddd;
-  }
+.cabecalho p {
+  line-height: 1.8;
+  font-weight: bold;
+  font-size: 17px;
+}
 
-  .container {
-    width: 100%;
-  }
+.logo-apm,
+.logo-efas {
+  display: block;
+  background-color: #FFFFFF;
+  width: 150px;
+  height: 150px;
+}
 
-  .header {
-    position: relative;
-  }
+/* Lado esquerdo: flutua à esquerda */
+.logo-apm {
+  float: left;
+}
 
-  .cabecalho {
-    display: block;
-    width: 380px;
-    height: 150px;
-    float: left;
-    text-align: center;
-    margin-top: 15px;
-    padding-top: 4px;
-  }
+/* Lado direito: flutua à direita */
+.logo-efas {
+  float: right;
+}
 
-  .cabecalho p {
-    line-height: 1.8;
-  }
 
-  .cabecalho p {
-    font-weight: bold;
-    font-size: 17px;
-  }
+.logo-apm img,
+.logo-efas img {
+  margin-top: 25px;
+  width: 150px;
+  height: auto; /* evita distorção da imagem */
+  display: block;
+}
 
-  .logo-apm {
-    display: block;
-    background-color: #FFFFFF;
-    width: 150px;
-    height: 150px;
-    float: left;
-  }
+footer {
+  position: fixed;
+  bottom: -30px;          
+  left: 0px;
+  right: 0px;
+  height: 50px;
 
-  .logo-pmmg {
-    display: block;
-    background-color: #FFFFFF;
-    width: 300;
-    height: 150px;
-    float: left;
-  }
+  /* Estilos visuais */
+  text-align: center;
+  line-height: 35px;
+  background: #FFFFFF; /* evita transparência sobre o conteúdo */
+}
 
-  .logo-efsd {
-    display: block;
-    background-color: #FFFFFF;
-    width: 150px;
-    height: 150px;
-    float: left;
-  }
+.profile-user-img {
+  width: 70px;
+  object-fit: cover; /* preenche sem distorcer (suportado amplamente) */
+}
 
-  .logo-efsd img {
-    width: 150px;
-  }
+/* 
+  =====================
+   Tabelas
+  ===================== 
+*/
 
-  .logo-apm img {
-    width: 150px;
-  }
+table {
+  background-color: #FFF;
+  border-color: #FFF;
+  border-bottom-width: medium;
 
-  .logo-pmmg img {
-    width: 200px;
-  }
+  width: 100%;
+  border-style: solid;
+  border-width: thin;
+  border-collapse: collapse;  /* bordas colapsadas: layout consistente */
+}
 
-  header {
-    position: fixed;
-    top: -60px;
-    left: 0px;
-    right: 0px;
-    height: 50px;
+table tbody tr td{
+  font-family: Arial, Helvetica, sans-serif;
+  border: 2px solid;
+  background-color: #CCCCCC;
+  border-color: #FFF;
+  text-align:center;
+  padding: 10px 10px 10px 5px;
+  font-size: 10px;
+}
 
-    /** Extra personal styles **/
-    background-color: #03a9f4;
-    color: white;
-    text-align: center;
-    line-height: 35px;
-  }
+/* 
+  Regra genérica de borda para th/td (mantida),
+  mas com especificidade menor que a de tbody td acima — não conflita. 
+*/
+th,
+td {
+  border: 1px solid #ddd;
+}
 
-  footer {
-    position: fixed;
-    bottom: -50px;
-    left: 0px;
-    right: 0px;
-    height: 50px;
+/* Cabeçalho da tabela: mantém seu design */
+table thead tr th{
+  border: 2px solid #FFF;
+  background-color: #555555;
+  color: white;
+  padding-top: 3px;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
 
-    /** Extra personal styles **/
-    text-align: center;
-    line-height: 35px;
-  }
+/* =====================
+   (Opcional) Ajuste de impressão
+   Se você gera PDF/print e precisa do rodapé deslocado,
+   deixe como está. Para telas, pode neutralizar o offset:
+====================== */
+/*
+@media screen {
+  footer { bottom: 0; line-height: 50px; }
+}
+*/
 
-  .profile-user-img {
-    width: 70px
-  }
+
 </style>
 
 <body>
 
   <footer>
-    Gerado por {{ \Illuminate\Support\Facades\Auth::user()->militar->pgrad->sigla }} {!! \App\Util::negritoFuncional(
-    \Illuminate\Support\Facades\Auth::user()->militar->nome_completo, \Illuminate\Support\Facades\Auth::user()->nome )
-    !!} - {{ strftime('%d%H%M', strtotime('now')).''.ucwords(strftime('%b', strtotime('now'))).''.strftime('%y-',
-    strtotime('now')).''.ucwords(strftime('%a', strtotime('now'))) }} - SGD EFSd
+    Gerado por 
+    {{ \Illuminate\Support\Facades\Auth::user()->militar->pgrad->sigla }} 
+    {!! 
+      \App\Util::negritoFuncional(
+        \Illuminate\Support\Facades\Auth::user()->militar->nome_completo, 
+        \Illuminate\Support\Facades\Auth::user()->nome 
+      )
+    !!} 
+    - 
+    {{ 
+      strftime('%d%H%M', strtotime('now')).''.
+      ucwords(strftime('%b', strtotime('now'))).''.
+      strftime('%y-', strtotime('now')).''.
+      ucwords(strftime('%a', strtotime('now'))) 
+    }} 
+    - SGD EFAS
   </footer>
 
 
   <div class="container">
-    <!--<div class="header">
+    <div class="header">
       <div class="logo-apm">
-        <img src="{{ asset('img/logo-apm.png')}}" alt="">
+        <img src="{{ public_path('img/logo_apm.png') }}" alt="">
       </div>
-      <div class="logo-pmmg cabecalho">
-        <img src="{{ asset('img/logo-pmmg.png') }}" alt="">
+      <div class="cabecalho" style="text-transform:UPPERCASE">
+        <p> 
+          Polícia Militar de Minas Gerais
+          <br> 
+          <span> Academia de Polícia Militar</span>
+          <br> 
+          <span style="font-size: 16px;">
+            Escola de Formação e Aperfeiçoamento de Sargentos
+          </span>
+        </p>
       </div>
-      <div class="logo-efsd">
-        <img src="{{ asset('img/logo-efsd.png')}}" alt="">
+      <div class="logo-efas">
+        <img src="{{ public_path('img/logo_efas.png') }}" alt="">
       </div>
-    </div>-->
+    </div>
 
     <div style="clear: both;"></div>
-
+    <br><br>
     <div>
+      
       <table>
         <tr>
+
           <td class="profile-user-img">
-            <img class="profile-user-img" id="foto" style="margin:0 auto;" src="{{ asset($discente->getUrlFoto()) }}"
-              alt="User profile picture">
+            <img 
+              class="profile-user-img" 
+              id="foto" 
+              style="margin:0 auto;" 
+              src="{{ $discente->getUrlFoto() }}"
+              alt="User profile picture"
+            />
           </td>
+
           <td>
+            
             <table>
               <tr>
-                <th>
-                  Nome:
-                </th>
-                <td style="font-size:14px">{{ $discente->pgrad->sigla }} {!!
-                  \App\Util::negritoFuncional($discente->nome_completo, $discente->user->nome) !!}</td>
-                <th>{{ $discente->pelotao != null?$discente->pelotao->titulo:'Nenhum pelotão' }}</th>
+                <td style="font-size:14px">
+                  <span 
+                    style="font-weight: bold; text-transform:uppercase"
+                  >
+                    Nome:
+                  </span> 
+                  {{ $discente->pgrad->sigla }} 
+                  {!!
+                    \App\Util::negritoFuncional(
+                      $discente->nome_completo, 
+                      $discente->user->nome
+                    ) 
+                  !!}
+                </td>
+                
+                <td>
+                  {{ 
+                    $discente->pelotao != null
+                      ? $discente->pelotao->titulo
+                      : 'Nenhum pelotão' 
+                  }}
+                </td>
+              
               </tr>
             </table>
+
             <table>
               <tr>
-                <th>Fatos positivos:</th>
-                <td>{{ $discente->fatos->where('data_hora', '>', $data_inicio)->where('data_hora', '<', $data_final)->
-                    where('tipo_fato_id', 1)->where('status_fato_id', '<>', 1)->count() }}</td>
-                <th>Fatos negativos:</th>
-                <td>{{ $discente->fatos->where('data_hora', '>', $data_inicio)->where('data_hora', '<', $data_final)->
-                    where('tipo_fato_id', 2)->where('status_fato_id', '<>', 1)->count() }}</td>
-                <th>Fatos neutros:</th>
-                <td>{{ $discente->fatos->where('data_hora', '>', $data_inicio)->where('data_hora', '<', $data_final)->
-                    where('tipo_fato_id', 3)->where('status_fato_id', '<>', 1)->count() }}</td>
+                <td>
+                  Fatos positivos:
+                  {{ 
+                    $discente->fatos
+                      ->where('data_hora', '>', $data_inicio)
+                      ->where('data_hora', '<', $data_final)
+                      ->where('tipo_fato_id', 1)
+                      ->where('status_fato_id', '<>', 1)
+                      ->count() 
+                  }}
+                </td>
+                
+                
+                <td>
+                  Fatos negativos:
+                  {{ 
+                    $discente->fatos
+                      ->where('data_hora', '>', $data_inicio)
+                      ->where('data_hora', '<', $data_final)
+                      ->where('tipo_fato_id', 2)
+                      ->where('status_fato_id', '<>', 1)
+                      ->count() 
+                  }}
+                </td>
+                <td>
+                  Fatos neutros:
+                  {{ 
+                    $discente->fatos
+                      ->where('data_hora', '>', $data_inicio)
+                      ->where('data_hora', '<', $data_final)
+                      ->where('tipo_fato_id', 3)
+                      ->where('status_fato_id', '<>', 1)
+                      ->count() 
+                  }}
+                </td>
               </tr>
             </table>
           </td>
         </tr>
       </table>
 
+      <br>
+      
       <table class="table">
         <thead>
+          
           <tr>
-            <th colspan="5" style="text-align:center; text-transform:UPPERCASE"> Relatório de fatos acadêmicos </th>
+            <th 
+              colspan="6" 
+              style="text-align:center; text-transform:UPPERCASE"
+            > 
+              <h3>
+                Relatório de fatos acadêmicos
+                <br> 
+                De: {{ $data_inicio->format('d/m/Y') }} 
+                até: {{ $data_final->format('d/m/Y') }} 
+                @if($limit != null) 
+                  limitado em {{ $limit }} registros 
+                @endif
+              </h3>
+            </th>
           </tr>
+          
           <tr>
-            <td colspan="5" style="text-align:right; font-size:10px"> De: {{ $data_inicio->format('d/m/Y') }} até: {{
-              $data_final->format('d/m/Y') }} @if($limit != null) limitado em {{ $limit }} registros @endif</td>
-          </tr>
-          <tr>
-            <th></th>
+            <th>#</th>
             <th>Comunicante</th>
             <th>Data</th>
-            <th>descricao</th>
-            <th></th>
+            <th>Descricao</th>
+            <th>Tipo Fato</th>
+            <th>Status Fato</th>
           </tr>
         </thead>
         <tbody>
           @forelse($fatos as $f)
           <tr>
-            <th>{{ $count++ }}</th>
-            <td>
-              <p>{{ $f->comunicante->pgrad->sigla }} {!! \App\Util::negritoFuncional($f->comunicante->nome_completo,
-                $f->comunicante->user->nome) !!}</p>
+            <td width="5%">{{ $count++ }}</td>
+            <td width="15%">
+              <p>
+                {{ $f->comunicante->pgrad->sigla }} 
+                {!! 
+                  \App\Util::negritoFuncional(
+                    $f->comunicante->nome_completo,
+                    $f->comunicante->user->nome
+                  ) 
+                !!}
+              </p>
             </td>
-            <td>{{ $f->data_hora->format('d/m/Y') }}</td>
-            <td style="text-transform:UPPERCASE">{{ $f->descricao }}</td>
-            <td></td>
+            <td 
+              width="5%" 
+              style="text-transform: uppercase; font-weight: bold;"
+            >
+              {{ $f->data_hora->format('d/m/Y') }}
+            </td>
+            <td
+              width="45%" 
+              style="text-transform: uppercase; text-align: justify" 
+            >
+              {{ $f->descricao }}
+            </td>
+            <td 
+              width="12%" 
+              style="text-transform: uppercase; font-weight: bold;"
+            >
+              {{$f->tipo_fato->titulo}}
+            </td>
+            <td 
+              width="18%" 
+              style="text-transform: uppercase; font-weight: bold;"
+            >
+              {{$f->status->titulo}}
+            </td>
           </tr>
           @empty
           <tr>
             <th colspan="5">Nenhum fato encontrado.</th>
           </tr>
+         
           @endforelse
         </tbody>
       </table>
     </div>
+    {{--
+      Imprime o que está chegando na view, variável ($fatos) 
+      <pre>{{ json_encode($fatos, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) }}</pre> 
+    --}}
 </body>

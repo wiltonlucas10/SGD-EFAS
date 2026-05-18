@@ -82,7 +82,7 @@
         <span class="info-box-icon bg-primary elevation-1 box-icones btn-painel">  <i class="far fa-times-circle"></i></span>
 
         <div class="info-box-content">
-          <span class="info-box-text">AAC ABONADAS</span>
+          <span class="info-box-text">ACACs ABONADAS</span>
           <span class="info-box-number">
             {{ \App\Fato::where('status_fato_id', 7)->count() }}
             <small>cadastrados</small>
@@ -157,7 +157,7 @@
         <span class="info-box-icon bg-primary elevation-1 box-icones btn-painel"> <i class="fas fa-users"></i></span>
 
         <div class="info-box-content">
-          <span class="info-box-text">TURMAS</span>
+          <span class="info-box-text">PELOTÕES</span>
         </div>
         <!-- /.info-box-content -->
       </div>

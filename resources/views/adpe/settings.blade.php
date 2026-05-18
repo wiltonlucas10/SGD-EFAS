@@ -3,18 +3,29 @@
 @section('content')
 
 <div class="row">
-  <div class="col-sm-12 col-md-10">
-  </div>
-  <div class="col-sm-12 col-md-2 ">
-    <a class="btn btn-primary float-right" href="{{ route('adpes') }}">Voltar</a>
+  
+  <div class="col-sm-10 col-md-2 mb-2">
+    <a 
+      class="btn btn-primary float-left" 
+      href="{{ route('adpes') }}"
+    >
+      <i class="fa fa-arrow-left mr-2"></i>
+      <span class="font-weight-bold">Voltar</span>
+    </a>
   </div>
   <br>
   <br>
 </div>
 
   <div class="card">
-    <div class="card-header" style="background-color:#616161 ;color:#FFF">
-      <span class="card-title" >Configurações</span>
+    <!-- 
+      Trabalhar a ideia do gradiente para as cores heráldicas 
+      style="background: linear-gradient(to right, blue, yellow, red);
+    -->
+    <div class="card-header bg-primary">
+      <span class="card-title font-weight-bold text-uppercase text-white">
+        Configurações
+      </span>
     </div>
     <div class="card-body">
       <table class="table">

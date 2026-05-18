@@ -18,16 +18,31 @@
       {{ session()->get('success') }}
     </div><br />
   @endif
-
-    <h1>Configurações</h1>
 @stop
 
 @section('content2')
-<div class="col-sm-12 col-md-8">
-  <div class="box box-info">
-    <div class="box-header with-border">
-      <h3 class="box-title">Alterar senha</h3>
-    </div>
+
+<div class="row">
+  <div class="col-12 d-flex justify-content-between">
+    <a href="{{ url()->previous() }}">
+      <button class="btn btn-primary font-weight-bold">
+        <i class="fa fa-arrow-left mr-2"></i> Voltar
+      </button>
+    </a>
+  </div>
+</div>
+<br>
+<div class="d-flex justify-content-center">
+  <div class="card w-50">
+  <div class="card-header bg-primary">
+    <h3 class="text-center text-uppercase font-weight-bold text-white">
+      Alterar senha
+    </h3>
+  </div>
+
+  <div class="card-body">
+
+
     <!-- /.box-header -->
     <!-- form start -->
     <form class="form-horizontal" method="post" id="form-altera-senha" action="{{ route('altera-senha') }}">
@@ -35,9 +50,9 @@
       @csrf
       <div class="box-body">
         <div class="form-group">
-          <label for="nova_senha" class="col-sm-2 col-md-3 control-label">Nova Senha</label>
+          <label for="nova_senha" control-label">Nova Senha</label>
 
-          <div class="col-sm-10 col-md-9">
+          <div>
             <input type="password" class="form-control" id="nova_senha" name="nova_senha" placeholder="Nova Senha">
             <span class="help-block hide"></span>
 
@@ -45,10 +60,10 @@
         </div>
 
         <div class="form-group">
-          <label for="confirma_senha" class="col-sm-2 col-md-3 control-label">Confirmar Senha</label>
+          <label for="confirma_senha"  control-label">Confirmar Senha</label>
 
-          <div class="col-sm-10 col-md-9">
-            <input type="password" class="form-control" id="confirma_senha" name="confirma_senha" placeholder="Confirmar nova Senha"/>
+          <div>
+            <input type="password" class="form-control" id="confirma_senha" name="confirma_senha" placeholder="Confirmar Nova Senha"/>
             <span class="help-block hide"></span>
           </div>
 
@@ -56,13 +71,15 @@
 
       </div>
       <!-- /.box-body -->
-      <div class="box-footer">
-        <a class="btn btn-success pull-right" id="btn-altera-senha">Alterar Senha</a>
+      <div class="box-footer d-flex justify-content-center mt-3">
+        <a class="btn btn-salvar pull-right" id="btn-altera-senha">Alterar Senha</a>
       </div>
       <!-- /.box-footer -->
     </form>
   </div>
 </div>
+</div>
+
 @stop
 
 

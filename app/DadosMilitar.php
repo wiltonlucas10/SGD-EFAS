@@ -18,6 +18,7 @@ class DadosMilitar extends Model
 
   public function cidadeOrigem()
   {
-    return $this->belongsto('\App\Cidade', 'cidade_origem_id');
+    return $this->belongsTo('\App\Cidade', 'cidade_origem_id');
   }
+
 }

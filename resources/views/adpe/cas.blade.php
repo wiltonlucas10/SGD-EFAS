@@ -57,7 +57,7 @@
                   <th>Campos Avaliados</th>
                   <th>Alfa</th>
                   <th>Bravo</th>
-                  <th>Charlie</th>
+                  <!-- <th>Charlie</th> -->
                 </tr>
               </thead>
               <tbody>
@@ -66,7 +66,7 @@
                     <td>{{ $ca->campo->titulo }}</td>
                     <td><a href="{{ route('adpe-cas-itens-avaliados', array( $adpe->id , 1, $camposAvaliadosAlfa->where('id', $ca->campo->id)->first()->id) ) }}">{{ $camposAvaliadosAlfa->where('id', $ca->campo->id)->first()->qtd }}</a></td>
                     <td><a href="{{ route('adpe-cas-itens-avaliados', array( $adpe->id , 2, $camposAvaliadosBravo->where('id', $ca->campo->id)->first()->id) ) }}">{{ $camposAvaliadosBravo->where('id', $ca->campo->id)->first()->qtd }}</a></td>
-                    <td><a href="{{ route('adpe-cas-itens-avaliados', array( $adpe->id , 3, $camposAvaliadosCharlie->where('id', $ca->campo->id)->first()->id) ) }}">{{ $camposAvaliadosCharlie->where('id', $ca->campo->id)->first()->qtd }}</a></td>
+                    <!-- <td><a href="{{ route('adpe-cas-itens-avaliados', array( $adpe->id , 3, $camposAvaliadosCharlie->where('id', $ca->campo->id)->first()->id) ) }}">{{ $camposAvaliadosCharlie->where('id', $ca->campo->id)->first()->qtd }}</a></td> -->
                   </tr>
                 @endforeach
               </tbody>

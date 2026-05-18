@@ -35,6 +35,26 @@ class User extends Authenticatable
         return $this->hasOne('App\Militar');
     }
 
+    public static function buscar_nome_por_id($id)
+    {
+        $registro = self::find($id);
+        return $registro ? $registro->nome : null;
+    }
+
+    public static function buscar_nome_completo_por_id($id)
+    {
+      $registro = self::find($id);
+      return $registro ? $registro->militar->nome_completo : null;
+    }
+
+    public static function buscar_pgrad_por_id($id)
+    {
+      $registro = self::with('militar.pgrad')->find($id);
+      return $registro && $registro->militar && $registro->militar->pgrad
+        ? $registro->militar->pgrad->sigla
+        : null;
+    }
+
     public function roles()
     {
         return $this->belongsToMany(Role::class);

@@ -28,7 +28,7 @@ class PelotaoController extends Controller
       return view('pelotao.form', compact('pelotao', 'cas', 'cursos'));
     }
 
-    public function form($id) //edição de pelotão / turma
+    public function form($id) //edição de pelotão / PELOTÃO
     {
       $pelotao = Pelotao::find($id);
       $cas = CA::orderBy('titulo', 'DESC')->get();
@@ -39,7 +39,7 @@ class PelotaoController extends Controller
     public function store(Request $request)
     {
       $pelotao = new Pelotao();
-      $pelotao->titulo = "TURMA ". str_pad($request->titulo, 2, "0", STR_PAD_LEFT);;
+      $pelotao->titulo = "PELOTÃO ". str_pad($request->titulo, 2, "0", STR_PAD_LEFT);;
       $pelotao->c_a_id = $request->ca;
       $pelotao->curso_id = $request->curso;
       $pelotao->save();
@@ -50,7 +50,7 @@ class PelotaoController extends Controller
     {
       $pelotao = Pelotao::find($request->pelotao_id);
       if($pelotao->titulo != "ADM"){
-        $pelotao->titulo = "TURMA ". str_pad($request->titulo, 2, "0", STR_PAD_LEFT);;
+        $pelotao->titulo = "PELOTÃO ". str_pad($request->titulo, 2, "0", STR_PAD_LEFT);;
       }
       $pelotao->c_a_id = $request->ca;
       $pelotao->curso_id = $request->curso;
@@ -66,7 +66,7 @@ class PelotaoController extends Controller
 
 
 
-      $rota = 'turmas';
+      $rota = 'PELOTÃOs';
       //Seleciona o curso que o militar está ligado, se não estiver ligado a nenhum curso mostra o formulario para selecionar o curso desejado
       $user = Auth::user();
       if($user->militar != null && $user->militar->curso_id != null){ //para liberar acesso a todos os cursos o militar nao deve estar ligado a nenhum curso, ou seja na tabela militar coluna curso_id = null;
@@ -79,7 +79,7 @@ class PelotaoController extends Controller
       }
       // Fim da seleção de curso
 
-      $pelotoes = Pelotao::where('pelotaos.titulo', 'like', '%Turma%')
+      $pelotoes = Pelotao::where('pelotaos.titulo', 'like', '%Pelot%')
       // ->join('c_a_s', 'c_a_s.id', '=', 'pelotaos.c_a_id')
       // ->orderBy('c_a_s.descricao', 'asc')
       // ->orderBy('c_a_s.titulo', 'asc')
@@ -130,7 +130,7 @@ class PelotaoController extends Controller
 
     }
 
-    public function removerMilitarTurma(Request $request)
+    public function removerMilitarPELOTÃO(Request $request)
     {
       /*$militar->pelotao_id = 37;
       $militar->pgrad_id = 20;
@@ -143,7 +143,7 @@ class PelotaoController extends Controller
       $role_user = \App\RoleUser::where('role_id', 1)->where('user_id', $militar->user_id)->first();
       $role_user->delete();
       
-      return redirect()->back()->with('success', 'Militar removido da turma com sucesso!');
+      return redirect()->back()->with('success', 'Militar removido da PELOTÃO com sucesso!');
     }
 
     public function json(Request $request)

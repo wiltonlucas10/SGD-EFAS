@@ -89,12 +89,12 @@
                     &nbsp
                   @endcan
                   @can('excluir-fato')
-                    <!-- <form action="{{ route('delete-fato', $fato->id)}}" method="post">
+                    <form action="{{ route('delete-fato', $fato->id)}}" method="post">
                       @csrf
                       @method('DELETE')
                       <a href="#" class="button delete"><span class="fas fa-trash fa-lg"></span></a>
                     </form>
-                    &nbsp -->
+                    &nbsp                   
                   @endcan
                 @endif
 

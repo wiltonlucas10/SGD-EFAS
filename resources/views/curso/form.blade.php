@@ -1,23 +1,29 @@
 
 @extends('sgd-page')
 
-@section('content_header')
-    <h1>Curso <small></small></h1>
-@stop
 
 @section('content')
 
 <div class="row">
-  <div class="col-sm-12 col-md-10">
-  </div>
-  <div class="col-sm-12 col-md-2 ">
-    <a class="btn btn-primary float-right" href="{{ URL::previous() }}">Voltar</a>
+  <div class="col-12 d-flex justify-content-between">
+    <a href="{{ url()->previous() }}" >
+          <button 
+            class="btn btn-primary font-weight-bold" 
+          >
+            <i class="fa fa-arrow-left mr-2"></i> Voltar
+          </button>
+    </a>
   </div>
 </div>
-
+<br>
+<div class="card-header bg-primary">
+    <h3 class="text-center text-uppercase font-weight-bold">
+      Adicionar Novo Curso
+    </h3>
+</div>
+<div>
   <div class="card">
-    <div class="card-header">
-      Dados do curso
+
       @if ($errors->any())
         <div class="alert alert-danger">
           <ul>
@@ -25,9 +31,8 @@
                 <li>{{ $error }}</li>
               @endforeach
           </ul>
-        </div><br />
+        </div>
       @endif
-    </div>
 
     <div class="card-body">
 
@@ -40,7 +45,7 @@
             <div class="form-group col-md-4">
               <label for="nome" class="col-sm-12 control-label">Curso</label>
               <div class="col-sm-12">
-                <input required type="text" class="form-control" id="titulo" name="titulo" placeholder="Nome do curso Ex: CFSd 2020" value="{{ $curso->titulo }}">
+                <input required type="text" class="form-control" id="titulo" name="titulo" placeholder="Nome do curso Ex: CFS 2025" value="{{ $curso->titulo }}">
               </div>
             </div>
 
@@ -54,23 +59,22 @@
             <div class="form-group col-md-6">
               <label for="nome" class="col-sm-12 control-label">Descrição</label>
               <div class="col-sm-12">
-                <input required type="text" class="form-control" id="descricao" name="descricao" placeholder="Descrição, ex: Curso de formação de soldados 2020 RMBH" value="{{ $curso->descricao }}">
+                <input required type="text" class="form-control" id="descricao" name="descricao" placeholder="Descrição, ex: Curso de formação de Sargentos" value="{{ $curso->descricao }}">
               </div>
             </div>
 
 
-          <div class="box-footer">
-            <!-- <a href="{{ route('users') }}" class="btn btn-default">Cancelar</a> -->
-            <button type="submit" class="btn btn-primary">Salvar</a>
-          </div>
+            <div class="box-footer ml-3">
+                <button type="reset" class="btn btn-cancelar mr-2">Limpar</button>
+                <button type="submit" class="btn btn-salvar">Salvar</button>
+            </div>
       </form>
 
     </div>
   </div>
-
+</div>
 @stop
 
-@section('js')
 <script type="text/javascript">
 
 
@@ -79,4 +83,3 @@ $(document).ready(function() {
 
 });
 </script>
-@stop

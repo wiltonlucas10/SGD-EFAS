@@ -30,9 +30,11 @@
            <div class="card card-primary card-outline">
              <div class="card-body box-profile">
                <div class="text-center">
-                 <img class="profile-user-img img-fluid img-circle"
-                      src="https://www.unipulse.tokyo/en/wp-content/plugins/all-in-one-seo-pack/images/default-user-image.png"
-                      alt="User profile picture">
+                 <img 
+                    class="profile-user-img img-fluid img-circle"
+                    src="https://www.unipulse.tokyo/en/wp-content/plugins/all-in-one-seo-pack/images/default-user-image.png"
+                    alt="User profile picture"
+                  />
                </div>
 
                <h3 class="profile-username text-center">{{ $militar->pgrad->sigla }} {{ $militar->user->nome }}</h3>
@@ -68,7 +70,11 @@
                <ul class="nav nav-pills">
                  <!-- <li class="nav-item"><a class="nav-link " href="#dados" data-toggle="tab">Dados</a></li> -->
                  <li class="nav-item"><a class="nav-link active" href="#timeline" data-toggle="tab">Linha do Tempo</a></li>
-                 @can('edit-user')<li class="nav-item"><a class="nav-link" href="#settings" data-toggle="tab">Configurações</a></li>@endcan
+                @can('edit-user')
+                  <li class="nav-item">
+                    <a class="nav-link" href="#settings" data-toggle="tab">Configurações</a>
+                  </li>
+                @endcan
                </ul>
              </div><!-- /.card-header -->
              <div class="card-body">

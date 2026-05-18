@@ -16,6 +16,8 @@ return [
     */
 
     'paths' => ['api/*'],
+    // 'paths' => ['aac/*'],
+    
 
     'allowed_methods' => ['*'],
 

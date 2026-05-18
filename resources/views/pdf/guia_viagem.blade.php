@@ -27,7 +27,8 @@
 
   .cabecalho {
     display: block;
-    width: 380px;
+    /*width: 380px;*/
+    width: 400px;
     height: 150px;
     float: left;
     text-align: center;
@@ -52,19 +53,21 @@
     float: left;
   }
 
-  .logo-efsd {
+  .logo-efas {
     display: block;
     background-color: #FFFFFF;
     width: 150px;
     height: 150px;
-    float: left;
+    float: right;
   }
 
-  .logo-efsd img {
+  .logo-efas img {
+    margin-top: 25px;
     width: 150px;
   }
 
   .logo-apm img {
+    margin-top: 25px;
     width: 150px;
   }
 
@@ -73,51 +76,74 @@
     background-color: #DDD
   }
 
+  .observation {
+    background: #ffc107;
+    padding: 5px 0 5px 0;
+    
+    text-transform: uppercase;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+
+    border: 1px solid black;
+    border-radius: 10px;
+
+  }
+
   footer {
     position: fixed;
-    bottom: -50px;
+    bottom: -30px;
     left: 0px;
     right: 0px;
     height: 50px;
+    margin-bottom: 10px;
 
     /** Extra personal styles **/
-    background-color: #03a9f4;
-    color: white;
+    /*background-color: #03a9f4;*/
+    /*background: gray;*/
+    /*color: white;*/
     text-align: center;
     line-height: 35px;
   }
 </style>
 
 <body>
-
   <footer>
+      <hr>
       Gerado por {{ \Illuminate\Support\Facades\Auth::user()->militar->pgrad->sigla }} {!!
       \App\Util::negritoFuncional( \Illuminate\Support\Facades\Auth::user()->militar->nome_completo,
       \Illuminate\Support\Facades\Auth::user()->nome ) !!} -
       {{ strftime('%d%H%M', strtotime('now')).''.ucwords(strftime('%b', strtotime('now'))).''.strftime('%y-', strtotime('now')).''.ucwords(strftime('%a', strtotime('now'))) }}
-      - SGD EFSd
+      - SGD EFAS
   </footer>
 
   <div class="container">
-    <!--<div class="header">
+    <div class="header">
       <div class="logo-apm">
         <img src="{{ asset('img/logo-apm.png')}}" alt="">
       </div>
       <div class="cabecalho" style="text-transform:UPPERCASE">
-        <p> Polícia Militar de Minas Gerais
-          <br> Academia de Polícia Militar
-          <br> Escola de Formação de Soldados
+        <p> 
+          Polícia Militar de Minas Gerais
+          <br> 
+          <span> Academia de Polícia Militar</span>
+          <br> 
+          <span style="font-size: 16px;">Escola de Formação e Aperfeiçoamento de Sargentos</span>
         </p>
       </div>
-      <div class="logo-efsd">
-        <img src="{{ asset('img/logo-efsd.png')}}" alt="">
+      <div class="logo-efas">
+        <img src="{{ asset('img/logo_efas_red.png')}}" alt="">
       </div>
-    </div>-->
+    </div>
 
     <div style="clear: both;"></div>
 
     <div>
-      <table style="margin-top: 50px">
+      <br>
+       <p class="observation">
+        A autorização não isenta o militar de conferir as escalas publicadas!
+      </p>
+      <table style="margin-top: 30px">
         <tr>
           <th colspan="2" class="header-table"> Dados da Solicitação</th>
         </tr>
@@ -212,14 +238,8 @@
       </table>
     </div>
 
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-
     @if($viagem->data_destino == null)
-      <p style="font-size:12px;">*obs: No Campo Militar Contactado, deverá constar o N°PM e o Nome Funcional do Militar.</p>
+      <p style="font-size:12px; font-weight: bold">Obs.: No campo "Militar Contactado", deverá constar o Nº PM e o nome funcional do militar.</p>
       <br>
     @endif
   </div>

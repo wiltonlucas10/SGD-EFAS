@@ -4,7 +4,7 @@
 @section('content')
   <div class="card">
     <div class="card-header bg-primary text-center">
-      <h3>TURMA</h3>
+      <h3>PELOTÃO</h3>
       <div class="float-right">
         <strong>Nota Média: {{ number_format($nota_media / 10, 2, ',', '.') }}<span id="nota"></span> </strong>
       </div>

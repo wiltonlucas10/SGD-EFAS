@@ -1,46 +1,188 @@
+/* Importando Fonte Teko */
+@import url('https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600&display=swap');
+
 /* Navegação Lateral */
-.main-sidebar {
-  background-color: #FFF !important;
-}
-.nav-link.active{
-  background-color: #28689F !important;
-  color:#FFF !important;
-}
-.nav-treeview .nav-item .nav-link{
-  background-color: rgba(0,0,0,.1) !important;
-  color:#212529 !important;
+body .main-sidebar {
+  background-color: #A08F63 !important; /* marrom dourado */
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+  font-family: 'Teko', sans-serif;
 }
 
-.nav-treeview .nav-item .nav-link.active{
-  background-color: #b71c1c !important;
-  color:#FFF !important;
+body .nav-link {
+  border-radius: 8px;
+  margin: 4px 8px;
+  padding: 10px 14px;
+  color: #373435 !important; /* texto escuro como original */
+  font-weight: 500;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+  font-family: 'Teko', sans-serif;
+}
+
+body .nav-link:hover {
+  background-color: rgba(55, 52, 53, 0.15) !important;
+  color: #BD3539 !important; /* destaque vermelho */
+  transform: scale(1.03);
+}
+
+body .nav-link.active {
+  background-color: #373435 !important;
+  color: #fff !important;
+  border-left: 4px solid #BD3539;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.25);
+  transform: none;
+}
+
+body .nav-treeview .nav-item .nav-link {
+  background-color: rgba(0, 0, 0, 0.1) !important;
+  color: #373435 !important;
+  font-family: 'Teko', sans-serif;
+}
+
+body .nav-treeview .nav-item .nav-link.active {
+  background-color: #BD3539 !important;
+  color: #fff !important;
 }
 
 /* Navegação Topo */
-.main-header {
-  background-color: #74c7eb !important;
-  background-image: linear-gradient(90deg, #74c7eb 0%, #274ee9 100%) !important;
-}
-.main-header ul li a{
-  color: #FFFFFF !important;
-  font-size: 17px;
-}
-.user-footer a{
-  background-color: #28689F !important;
-}
-.user-header{
-  background-color: #28689F !important;
+body .main-header {
+  background-image: linear-gradient(90deg, #A08F63 0%, #373435 50%, #BD3539 100%) !important;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+  color: #fff !important;
+  font-family: 'Teko', sans-serif;
+  padding: 0.4rem 1rem; /* reduz altura geral */
+  height: 57.5px; /* deixa altura se ajustar ao conteúdo */
 }
 
-/*Utility*/
-.content-wrapper{
-  background-color: #EEE;
+
+/* Itens da navegação */
+body .main-header ul li a {
+  color: #fff !important;
+  font-size: 16px; /* menor que 17px */
+  font-weight: 500;
+  padding: 0.5rem 1rem; /* reduz espaço interno */
+  font-family: 'Teko', sans-serif;
+  line-height: 1.2; /* reduz espaçamento vertical */
+  transition: color 0.3s ease;
 }
 
-.btn-primary{
-  background-color: #28689F !important;
+/* Hover */
+body .main-header ul li a:hover {
+  color: #FFD580 !important;
 }
 
-.bg-primary{
-  background-color: #28689F !important;
+/* Dropdown - Rodapé do usuário */
+body .user-footer a {
+  background-color: #373435 !important;
+  color: #fff !important;
+  border-radius: 6px;
+  font-family: 'Teko', sans-serif;
+  padding: 0.4rem 1rem; /* ajusta tamanho do botão */
 }
+
+/* Cabeçalho do dropdown */
+body .user-header {
+  background-color: #373435 !important;
+  color: #fff !important;
+  font-family: 'Teko', sans-serif;
+  padding: 0.6rem 1rem;
+}
+
+/* Utility */
+body .content-wrapper {
+  background-color: #f7f6f3 !important;
+  padding: 20px;
+  border-radius: 8px;
+  font-family: 'Teko', sans-serif;
+}
+
+body .btn-primary {
+  background-color: #BD3539 !important;
+  border-radius: 6px;
+  border: none !important;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+  font-weight: 600;
+  font-family: 'Teko', sans-serif;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+body .btn-primary:hover {
+  background-color: #a62c2f !important;
+  transform: translateY(-2px);
+}
+
+body .btn-salvar {
+  background-color: #317D25 !important;
+  color: #FFF;
+  border-radius: 6px;
+  border: none !important;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+  font-weight: 600;
+  font-family: 'Teko', sans-serif;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+body .btn-salvar:hover {
+  background-color: #317D25 !important;
+  color: #FFF;
+  transform: translateY(-2px);
+}
+
+body .btn-cancelar {
+  background-color: #BD3539 !important;
+  color: #FFF;
+  border-radius: 6px;
+  border: none !important;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+  font-weight: 600;
+  font-family: 'Teko', sans-serif;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+body .btn-cancelar:hover {
+  background-color: #a62c2f !important;
+  color: #FFF;
+  transform: translateY(-2px);
+}
+
+body .btn-adicionar {
+  background-color: #1B0BE2 !important;
+  color: #FFF;
+  border-radius: 6px;
+  border: none !important;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+  font-weight: 600;
+  font-family: 'Teko', sans-serif;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+body .btn-adicionar:hover {
+  background-color: #1B0BE2 !important;
+  color: #FFF;
+  transform: translateY(-2px);
+}
+
+body .bg-titulo {
+  background-color: #373435;
+  color: #fff !important;
+  font-family: 'Teko', sans-serif;
+}
+
+body .bg-primary {
+  background-color: #373435 !important;
+  color: #fff !important;
+  font-family: 'Teko', sans-serif;
+}
+
+/* Tipografia Global */
+body {
+  font-family: 'Teko', sans-serif;
+  letter-spacing: 0.4px;
+  background-color: #e9e8e4;
+  font-size: 16px;
+  color: #373435;
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+}
+
